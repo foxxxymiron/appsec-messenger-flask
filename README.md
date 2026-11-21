@@ -4,7 +4,7 @@
 
 Server-side messenger built with Python and Flask. Part of a self-paced AppSec learning roadmap.
 
-This is the main project of the roadmap, where vulnerabilities are intentionally introduced, exploited, and then mitigated. **Stages 1-15 are completed.**
+This is the main project of the roadmap, where vulnerabilities are intentionally introduced, exploited, and then mitigated. **Stages 1-16 are completed.**
 
 ## 🎯 Roadmap Progress
 
@@ -23,6 +23,7 @@ This is the main project of the roadmap, where vulnerabilities are intentionally
 - [x] **Stage 13:** Path Traversal & Mitigation
 - [x] **Stage 14:** File Inclusion (LFI) & Mitigation
 - [x] **Stage 15:** Clickjacking & Mitigation
+- [x] **Stage 16:** XML External Entity (XXE) & Mitigation
 
 ## 📝 Security Writeups
 - [Stage 6: SQL Injection](writeups/stage-6-sqli.md)
@@ -34,6 +35,7 @@ This is the main project of the roadmap, where vulnerabilities are intentionally
 - [Stage 13: Path Traversal](writeups/stage-13-dt.md)
 - [Stage 14: File Inclusion](writeups/stage-14-lfi.md)
 - [Stage 15: Clickjacking](writeups/stage-15-clickjacking.md)
+- [Stage 16: XXE](writeups/stage-16-xxe.md)
 
 👉 **[View all PortSwigger labs and external writeups in the appsec-writeups repository](https://github.com/foxxxymiron/appsec-writeups)**
 
@@ -79,6 +81,8 @@ This is the main project of the roadmap, where vulnerabilities are intentionally
   - `GET /view-file` — view files from the static directory (protected from Directory Traversal)
 - **Dynamic Pages**:
   - `GET /page` — render dynamic pages (protected from File Inclusion with an allowlist)
+- **XML Import**:
+  - `POST /xml-import` — import XML data (protected from XXE)
 - **Security Labs (Intentionally Vulnerable):**
   - SQL Injection (UNION-based) in `/login` and `/search` (Mitigated).
   - Blind SQL Injection in `/login` (Mitigated).
@@ -90,6 +94,7 @@ This is the main project of the roadmap, where vulnerabilities are intentionally
   - Directory Traversal in `/view-file` (Mitigated with path normalization).
   - File Inclusion in `/page` (Mitigated with allowlist).
   - Clickjacking on UI actions (Mitigated with HTTP security headers).
+  - XXE in `/xml-import` (Mitigated with safe XML parser settings).
 
 ## Limitations (by design)
 
@@ -133,7 +138,8 @@ appsec-messenger-flask/
 │       ├── blv/                    Stage 12 PoC screenshots
 │       ├── dt/                     Stage 13 PoC screenshots
 │       ├── lfi/                    Stage 14 PoC screenshots
-│       └── clickjacking/           Stage 15 PoC screenshots
+│       ├── clickjacking/           Stage 15 PoC screenshots
+│       └── xxe/                    Stage 16 PoC screenshots
 ├── writeups/
 │   ├── stage-6-sqli.md             SQL Injection report (Stage 6)
 │   ├── stage-8-xss.md              Stored XSS report (Stage 8)
@@ -143,7 +149,8 @@ appsec-messenger-flask/
 │   ├── stage-12-business-logic.md  Business Logic report (Stage 12)
 │   ├── stage-13-dt.md              Directory Traversal report (Stage 13)
 │   ├── stage-14-lfi.md             File Inclusion report (Stage 14)
-│   └── stage-15-clickjacking.md    Clickjacking report (Stage 15)
+│   ├── stage-15-clickjacking.md    Clickjacking report (Stage 15)
+│   └── stage-16-xxe.md             XXE report (Stage 16)
 └── venv/                           (not tracked)
 ```
 
@@ -162,6 +169,7 @@ appsec-messenger-flask/
 | GET / POST | `/wallet` | Wallet (protected, logic flaw mitigated) |
 | GET | `/view-file` | File viewer (protected, Directory Traversal mitigated) |
 | GET | `/page` | Dynamic pages (protected, LFI mitigated) |
+| POST | `/xml-import` | XML import (protected, XXE mitigated) |
 
 ## How to Run
 
@@ -204,6 +212,7 @@ All vulnerabilities introduced during the roadmap have been patched using best p
 - **Directory Traversal:** Prevented by using **path normalization** (`os.path.realpath`) and **prefix validation** to ensure files are accessed only within the allowed directory.
 - **File Inclusion:** Prevented by implementing a **strict allowlist** of permitted pages (`about`, `rules`, `chat`).
 - **Clickjacking:** Prevented by implementing **HTTP Security Headers** (`X-Frame-Options: DENY` and `Content-Security-Policy: frame-ancestors 'none'`), which instruct the browser to block the application from being embedded in any iframe.
+- **XXE:** Prevented by configuring the XML parser with **`load_dtd=False`**, **`resolve_entities=False`**, and **`no_network=True`**, which disables the processing of external entities.
 
 *The malicious XSS payload remains in the database to demonstrate that safe rendering prevents execution even if malicious data is stored.*
 

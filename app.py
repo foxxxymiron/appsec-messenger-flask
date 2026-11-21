@@ -6,6 +6,7 @@ import secrets
 import os
 import urllib.request
 from urllib.parse import urlparse
+from lxml import etree
 
 app = Flask(__name__)
 app.secret_key = 'dev-secret-key-change-me'
@@ -236,6 +237,26 @@ def page():
         return "Ошибка: Страница не найдена (защита от LFI)!", 404
         
     return render_template(f'{page_name}.html', username=session['username'])
+
+
+@app.route('/xml-import', methods=['POST'])
+def xml_import():
+    if 'username' not in session:
+        return redirect(url_for('index'))
+    
+    xml_data = request.data
+    if not xml_data:
+        return "Отправьте XML данные", 400
+    
+    try:
+        parser = etree.XMLParser(load_dtd=False, resolve_entities=False, no_network=True)
+        root = etree.fromstring(xml_data, parser=parser)
+        name = root.find('name')
+        return f"<h1>Импорт успешен</h1><p>Имя: {name.text if name is not None else 'не найдено'}</p><a href='/chat'>Назад</a>"
+    except Exception as e:
+        return f"Ошибка парсинга: {e}"
+
+
 @app.route('/view-file')
 def view_file():
     if 'username' not in session:
@@ -318,18 +339,16 @@ def api_messages():
     return jsonify(result)
 
 
-@app.route('/logout', methods=['GET', 'POST'])
+@app.route('/logout', methods=['POST'])
 def logout():
-    if request.method == 'POST':
-        token_from_form = request.form.get('csrf_token')
-        token_from_session = session.get('csrf_token')
+    token_from_form = request.form.get('csrf_token')
+    token_from_session = session.get('csrf_token')
+    
+    if not token_from_form or token_from_form != token_from_session:
+        return "Ошибка CSRF: Недействительный токен!", 403
         
-        if not token_from_form or token_from_form != token_from_session:
-            return "Ошибка CSRF: Недействительный токен!", 403
-            
     session.pop('username', None)
     return redirect(url_for('index'))
-
 
 if __name__ == '__main__':
     if not os.environ.get("WERKZEUG_RUN_MAIN"):
