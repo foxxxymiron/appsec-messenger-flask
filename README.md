@@ -4,7 +4,7 @@
 
 Server-side messenger built with Python and Flask. Part of a self-paced AppSec learning roadmap.
 
-This is the main project of the roadmap, where vulnerabilities are intentionally introduced, exploited, and then mitigated. **Stages 1-16 are completed.**
+This is the main project of the roadmap, where vulnerabilities are intentionally introduced, exploited, and then mitigated. **Stages 1-17 are completed.**
 
 ## 🎯 Roadmap Progress
 
@@ -24,6 +24,7 @@ This is the main project of the roadmap, where vulnerabilities are intentionally
 - [x] **Stage 14:** File Inclusion (LFI) & Mitigation
 - [x] **Stage 15:** Clickjacking & Mitigation
 - [x] **Stage 16:** XML External Entity (XXE) & Mitigation
+- [x] **Stage 17:** Race Condition & Mitigation
 
 ## 📝 Security Writeups
 - [Stage 6: SQL Injection](writeups/stage-6-sqli.md)
@@ -36,6 +37,7 @@ This is the main project of the roadmap, where vulnerabilities are intentionally
 - [Stage 14: File Inclusion](writeups/stage-14-lfi.md)
 - [Stage 15: Clickjacking](writeups/stage-15-clickjacking.md)
 - [Stage 16: XXE](writeups/stage-16-xxe.md)
+- [Stage 17: Race Condition](writeups/stage-17-race-condition.md)
 
 👉 **[View all PortSwigger labs and external writeups in the appsec-writeups repository](https://github.com/foxxxymiron/appsec-writeups)**
 
@@ -76,7 +78,7 @@ This is the main project of the roadmap, where vulnerabilities are intentionally
 - **Avatar Fetching**:
   - `GET/POST /fetch-avatar` — fetch an avatar from a URL (protected from SSRF)
 - **Wallet**:
-  - `GET/POST /wallet` — transfer coins between users (protected from logic flaws)
+  - `GET/POST /wallet` — transfer coins between users (protected from logic flaws and race conditions)
 - **File Viewer**:
   - `GET /view-file` — view files from the static directory (protected from Directory Traversal)
 - **Dynamic Pages**:
@@ -95,6 +97,7 @@ This is the main project of the roadmap, where vulnerabilities are intentionally
   - File Inclusion in `/page` (Mitigated with allowlist).
   - Clickjacking on UI actions (Mitigated with HTTP security headers).
   - XXE in `/xml-import` (Mitigated with safe XML parser settings).
+  - Race Condition in `/wallet` (Mitigated with atomic SQL UPDATE).
 
 ## Limitations (by design)
 
@@ -111,10 +114,12 @@ appsec-messenger-flask/
 ├── init_db.py                      Database initialization script
 ├── inject_xss.py                   Script to inject XSS payload into DB (Stage 8)
 ├── inject_clickjacking.py          Script to inject malicious link into DB (Stage 15)
+├── exploit_rc.py                   Script to exploit Race Condition (Stage 17)
 ├── requirements.txt                Python dependencies
 ├── app.db                          SQLite database (not tracked)
 ├── attack/
-│   └── clickjacking_realisation.html   Clickjacking exploit PoC (Stage 15)
+│   ├── clickjacking_realisation.html   Clickjacking exploit PoC (Stage 15)
+│   └── xxe_realisation.xml             XXE exploit payload (Stage 16)
 ├── templates/
 │   ├── index.html                  Registration page
 │   ├── login.html                  Login page
@@ -139,7 +144,8 @@ appsec-messenger-flask/
 │       ├── dt/                     Stage 13 PoC screenshots
 │       ├── lfi/                    Stage 14 PoC screenshots
 │       ├── clickjacking/           Stage 15 PoC screenshots
-│       └── xxe/                    Stage 16 PoC screenshots
+│       ├── xxe/                    Stage 16 PoC screenshots
+│       └── rc/                     Stage 17 PoC screenshots
 ├── writeups/
 │   ├── stage-6-sqli.md             SQL Injection report (Stage 6)
 │   ├── stage-8-xss.md              Stored XSS report (Stage 8)
@@ -150,7 +156,8 @@ appsec-messenger-flask/
 │   ├── stage-13-dt.md              Directory Traversal report (Stage 13)
 │   ├── stage-14-lfi.md             File Inclusion report (Stage 14)
 │   ├── stage-15-clickjacking.md    Clickjacking report (Stage 15)
-│   └── stage-16-xxe.md             XXE report (Stage 16)
+│   ├── stage-16-xxe.md             XXE report (Stage 16)
+│   └── stage-17-race-condition.md  Race Condition report (Stage 17)
 └── venv/                           (not tracked)
 ```
 
@@ -166,7 +173,7 @@ appsec-messenger-flask/
 | GET / POST | `/api/messages` | Messages API (protected) |
 | GET / POST | `/change-password` | Change password (protected, CSRF mitigated) |
 | GET / POST | `/fetch-avatar` | Fetch avatar (protected, SSRF mitigated) |
-| GET / POST | `/wallet` | Wallet (protected, logic flaw mitigated) |
+| GET / POST | `/wallet` | Wallet (protected, logic flaw and race condition mitigated) |
 | GET | `/view-file` | File viewer (protected, Directory Traversal mitigated) |
 | GET | `/page` | Dynamic pages (protected, LFI mitigated) |
 | POST | `/xml-import` | XML import (protected, XXE mitigated) |
@@ -213,6 +220,7 @@ All vulnerabilities introduced during the roadmap have been patched using best p
 - **File Inclusion:** Prevented by implementing a **strict allowlist** of permitted pages (`about`, `rules`, `chat`).
 - **Clickjacking:** Prevented by implementing **HTTP Security Headers** (`X-Frame-Options: DENY` and `Content-Security-Policy: frame-ancestors 'none'`), which instruct the browser to block the application from being embedded in any iframe.
 - **XXE:** Prevented by configuring the XML parser with **`load_dtd=False`**, **`resolve_entities=False`**, and **`no_network=True`**, which disables the processing of external entities.
+- **Race Condition:** Prevented by replacing the non-atomic check-and-update logic with a **single atomic SQL UPDATE** (`WHERE coins >= ?`), which performs the check and the debit in one database operation.
 
 *The malicious XSS payload remains in the database to demonstrate that safe rendering prevents execution even if malicious data is stored.*
 

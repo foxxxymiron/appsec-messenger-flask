@@ -193,25 +193,39 @@ def wallet():
         
         if recipient and amount:
             if amount <= 0:
+                conn.close()
                 return "Ошибка: Сумма перевода должна быть больше нуля! <a href='/wallet'>Назад</a>"
             
-            current_user = conn.execute('SELECT coins FROM users WHERE username = ?', (session['username'],)).fetchone()
-            if current_user['coins'] < amount:
+            cursor = conn.execute(
+                'UPDATE users SET coins = coins - ? WHERE username = ? AND coins >= ?',
+                (amount, session['username'], amount)
+            )
+            
+            if cursor.rowcount == 0:
+                conn.close()
                 return "Ошибка: Недостаточно монет на балансе! <a href='/wallet'>Назад</a>"
 
-            conn.execute(
-                'UPDATE users SET coins = coins - ? WHERE username = ?',
-                (amount, session['username'])
-            )
             conn.execute(
                 'UPDATE users SET coins = coins + ? WHERE username = ?',
                 (amount, recipient)
             )
             conn.commit()
+            conn.close()
             return "Перевод выполнен! <a href='/wallet'>Назад</a>"
             
     user = conn.execute('SELECT coins FROM users WHERE username = ?', (session['username'],)).fetchone()
     conn.close()
+    
+    return f"""
+    <h1>Кошелек</h1>
+    <p>Ваш баланс: {user['coins']} монет</p>
+    <form method="POST">
+        <input type="text" name="recipient" placeholder="Кому (логин)">
+        <input type="number" name="amount" placeholder="Сумма">
+        <button type="submit">Перевести</button>
+    </form>
+    <p><a href="/chat">Вернуться в чат</a></p>
+    """
     
     return f"""
     <h1>Кошелек</h1>
