@@ -123,6 +123,10 @@ def change_password():
         if not token_from_form or token_from_form != token_from_session:
             return "Ошибка CSRF: Недействительный токен!", 403
 
+        target_user = request.form.get('username')
+        if target_user and target_user != session['username']:
+            return "Ошибка: попытка изменить чужой пароль отклонена (IDOR заблокирован)!", 403
+
         new_password = request.form.get('new_password')
         if new_password:
             conn = get_db_connection()
@@ -137,7 +141,9 @@ def change_password():
     if 'csrf_token' not in session:
         session['csrf_token'] = secrets.token_hex(16)
         
-    return render_template('change_password.html', csrf_token=session['csrf_token'])
+    return render_template('change_password.html',
+                           csrf_token=session['csrf_token'],
+                           username=session['username'])
 
 
 @app.route('/fetch-avatar', methods=['GET', 'POST'])
