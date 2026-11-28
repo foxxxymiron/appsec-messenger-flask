@@ -4,7 +4,7 @@
 
 Серверная часть мессенджера на Python и Flask. Часть самостоятельного учебного плана по AppSec.
 
-Это основной проект роудмапа, в котором уязвимости намеренно внедряются, эксплуатируются, а затем исправляются. **Этапы 1-17 завершены.**
+Это основной проект роудмапа, в котором уязвимости намеренно внедряются, эксплуатируются, а затем исправляются. **Этапы 1-18 завершены.**
 
 ## 🎯 Прогресс по роудмапу
 
@@ -25,6 +25,7 @@
 - [x] **Этап 15:** Clickjacking и защита
 - [x] **Этап 16:** XML External Entity (XXE) и защита
 - [x] **Этап 17:** Race Condition и защита
+- [x] **Этап 18:** Insecure Direct Object Reference (IDOR) и защита
 
 ## 📝 Отчеты по безопасности
 - [Этап 6: SQL Injection](writeups/stage-6-sqli.ru.md)
@@ -38,6 +39,7 @@
 - [Этап 15: Clickjacking](writeups/stage-15-clickjacking.ru.md)
 - [Этап 16: XXE](writeups/stage-16-xxe.ru.md)
 - [Этап 17: Race Condition](writeups/stage-17-race-condition.ru.md)
+- [Этап 18: IDOR](writeups/stage-18-idor.ru.md)
 
 👉 **[Все отчеты по лабораториям PortSwigger лежат в репозитории appsec-writeups](https://github.com/foxxxymiron/appsec-writeups)**
 
@@ -74,7 +76,7 @@
   - `GET /api/messages` — получение истории сообщений
   - `POST /api/messages` — отправка нового сообщения
 - **Смена пароля**:
-  - `GET/POST /change-password` — смена пароля пользователя (защищено CSRF-токеном)
+  - `GET/POST /change-password` — смена пароля пользователя (защищено CSRF-токеном и проверкой авторизации)
 - **Загрузка аватара**:
   - `GET/POST /fetch-avatar` — скачивание аватара по URL (защищено от SSRF)
 - **Кошелек**:
@@ -98,6 +100,7 @@
   - Clickjacking на UI-действиях (Исправлено с помощью HTTP-заголовков безопасности).
   - XXE в `/xml-import` (Исправлено с помощью безопасных настроек XML-парсера).
   - Race Condition в `/wallet` (Исправлено с помощью атомарного SQL UPDATE).
+  - IDOR в `/change-password` (Исправлено с помощью проверки авторизации).
 
 ## Ограничения (специально)
 
@@ -145,7 +148,8 @@ appsec-messenger-flask/
 │       ├── lfi/                    Скриншоты PoC для Этапа 14
 │       ├── clickjacking/           Скриншоты PoC для Этапа 15
 │       ├── xxe/                    Скриншоты PoC для Этапа 16
-│       └── rc/                     Скриншоты PoC для Этапа 17
+│       ├── rc/                     Скриншоты PoC для Этапа 17
+│       └── idor/                   Скриншоты PoC для Этапа 18
 ├── writeups/
 │   ├── stage-6-sqli.ru.md          Отчет по SQL Injection (Этап 6)
 │   ├── stage-8-xss.ru.md           Отчет по Stored XSS (Этап 8)
@@ -157,7 +161,8 @@ appsec-messenger-flask/
 │   ├── stage-14-lfi.ru.md          Отчет по File Inclusion (Этап 14)
 │   ├── stage-15-clickjacking.ru.md Отчет по Clickjacking (Этап 15)
 │   ├── stage-16-xxe.ru.md          Отчет по XXE (Этап 16)
-│   └── stage-17-race-condition.ru.md Отчет по Race Condition (Этап 17)
+│   ├── stage-17-race-condition.ru.md Отчет по Race Condition (Этап 17)
+│   └── stage-18-idor.ru.md         Отчет по IDOR (Этап 18)
 └── venv/                           (не отслеживается)
 ```
 
@@ -171,7 +176,7 @@ appsec-messenger-flask/
 | GET | `/search` | Поиск сообщений (защищен, SQLi исправлен) |
 | GET / POST | `/logout` | Выход (требуется POST с CSRF-токеном) |
 | GET / POST | `/api/messages` | API сообщений (защищен) |
-| GET / POST | `/change-password` | Смена пароля (защищен, CSRF исправлен) |
+| GET / POST | `/change-password` | Смена пароля (защищен, CSRF и IDOR исправлены) |
 | GET / POST | `/fetch-avatar` | Загрузка аватара (защищен, SSRF исправлен) |
 | GET / POST | `/wallet` | Кошелек (защищен, ошибка логики и Race Condition исправлены) |
 | GET | `/view-file` | Просмотр файлов (защищен, DT исправлен) |
@@ -221,6 +226,7 @@ appsec-messenger-flask/
 - **Clickjacking:** Защищен с помощью **HTTP-заголовков безопасности** (`X-Frame-Options: DENY` и `Content-Security-Policy: frame-ancestors 'none'`), которые дают браузеру указание блокировать встраивание приложения в любой iframe.
 - **XXE:** Защищен с помощью настройки XML-парсера с параметрами **`load_dtd=False`**, **`resolve_entities=False`** и **`no_network=True`**, что отключает обработку внешних сущностей.
 - **Race Condition:** Защищена с помощью замены неатомарной логики проверки и обновления на **один атомарный SQL UPDATE** (`WHERE coins >= ?`), который выполняет проверку и списание за одну операцию базы данных.
+- **IDOR:** Защищен с помощью удаления клиентского параметра `username` и всегда определения целевого аккаунта из `session['username']`. Явная проверка авторизации отклоняет любой запрос, где `username` не совпадает с пользователем сессии.
 
 *Вредоносный пейлоад XSS остается в базе данных, чтобы продемонстрировать, что безопасный рендеринг предотвращает выполнение, даже если вредоносные данные сохранены.*
 
