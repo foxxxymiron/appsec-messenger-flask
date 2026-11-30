@@ -288,8 +288,8 @@ def view_file():
             base_dir = os.path.realpath('static')
             filepath = os.path.realpath(os.path.join(base_dir, filename))
             
-            if not filepath.startswith(base_dir):
-                return "Ошибка: Доступ запрещен (защита от Directory Traversal)!", 403
+            if not (filepath == base_dir or filepath.startswith(base_dir + os.sep)):
+                return "Доступ запрещен", 403
             
             if filename.endswith(('.png', '.jpg', '.jpeg', '.gif', '.webp')):
                 return f'<h3>File: {filename}</h3><img src="/static/{filename}" style="max-width: 600px;"><br><a href="/chat">Назад</a>'

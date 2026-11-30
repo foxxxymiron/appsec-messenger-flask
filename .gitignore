@@ -21,3 +21,4 @@ Thumbs.db
 # Database
 *.db
 static/img/avatar.jpg
+static_old/
