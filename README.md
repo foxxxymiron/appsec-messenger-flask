@@ -4,7 +4,7 @@
 
 Server-side messenger built with Python and Flask. Part of a self-paced AppSec learning roadmap.
 
-This is the main project of the roadmap, where vulnerabilities are intentionally introduced, exploited, and then mitigated. **Stages 1-19 are completed.**
+This is the main project of the roadmap, where vulnerabilities are intentionally introduced, exploited, and then mitigated. **Stages 1-20 are completed.**
 
 ## 🎯 Roadmap Progress
 
@@ -27,6 +27,7 @@ This is the main project of the roadmap, where vulnerabilities are intentionally
 - [x] **Stage 17:** Race Condition & Mitigation
 - [x] **Stage 18:** Insecure Direct Object Reference (IDOR) & Mitigation
 - [x] **Stage 19:** Path Traversal Edge Cases (Sibling-Prefix Bypass) & Mitigation
+- [x] **Stage 20:** API Security (Rate Limiting & BOLA) & Mitigation
 
 ## 📝 Security Writeups
 - [Stage 6: SQL Injection](writeups/stage-6-sqli.md)
@@ -42,6 +43,7 @@ This is the main project of the roadmap, where vulnerabilities are intentionally
 - [Stage 17: Race Condition](writeups/stage-17-race-condition.md)
 - [Stage 18: IDOR](writeups/stage-18-idor.md)
 - [Stage 19: Path Traversal Edge Cases](writeups/stage-19-pt-edge.md)
+- [Stage 20: API Security](writeups/stage-20-api-security.md)
 
 👉 **[View all PortSwigger labs and external writeups in the appsec-writeups repository](https://github.com/foxxxymiron/appsec-writeups)**
 
@@ -84,7 +86,7 @@ This is the main project of the roadmap, where vulnerabilities are intentionally
 - **Wallet**:
   - `GET/POST /wallet` — transfer coins between users (protected from logic flaws and race conditions)
 - **File Viewer**:
-  - `GET /view-file` — view files from the static directory (protected from Directory Traversal)
+  - `GET /view-file` — view files from the static directory (protected from Directory Traversal and Edge Cases)
 - **Dynamic Pages**:
   - `GET /page` — render dynamic pages (protected from File Inclusion with an allowlist)
 - **XML Import**:
@@ -104,6 +106,7 @@ This is the main project of the roadmap, where vulnerabilities are intentionally
   - Race Condition in `/wallet` (Mitigated with atomic SQL UPDATE).
   - IDOR in `/change-password` (Mitigated with authorization check).
   - Path Traversal Edge Case (Sibling-Prefix) in `/view-file` (Mitigated with path separator in prefix check).
+  - API Security: Missing Rate Limiting in `/login` (Mitigated with Flask-Limiter).
 
 ## Limitations (by design)
 
@@ -121,6 +124,7 @@ appsec-messenger-flask/
 ├── inject_xss.py                   Script to inject XSS payload into DB (Stage 8)
 ├── inject_clickjacking.py          Script to inject malicious link into DB (Stage 15)
 ├── exploit_rc.py                   Script to exploit Race Condition (Stage 17)
+├── bruteforce_test.py              Script to brute-force login (Stage 20)
 ├── requirements.txt                Python dependencies
 ├── app.db                          SQLite database (not tracked)
 ├── attack/
@@ -153,7 +157,8 @@ appsec-messenger-flask/
 │       ├── xxe/                    Stage 16 PoC screenshots
 │       ├── rc/                     Stage 17 PoC screenshots
 │       ├── idor/                   Stage 18 PoC screenshots
-│       └── pt/                     Stage 19 PoC screenshots
+│       ├── pt/                     Stage 19 PoC screenshots
+│       └── api/                    Stage 20 PoC screenshots
 ├── writeups/
 │   ├── stage-6-sqli.md             SQL Injection report (Stage 6)
 │   ├── stage-8-xss.md              Stored XSS report (Stage 8)
@@ -167,7 +172,8 @@ appsec-messenger-flask/
 │   ├── stage-16-xxe.md             XXE report (Stage 16)
 │   ├── stage-17-race-condition.md  Race Condition report (Stage 17)
 │   ├── stage-18-idor.md            IDOR report (Stage 18)
-│   └── stage-19-pt-edge.md         Path Traversal Edge Cases report (Stage 19)
+│   ├── stage-19-pt-edge.md         Path Traversal Edge Cases report (Stage 19)
+│   └── stage-20-api-security.md    API Security report (Stage 20)
 └── venv/                           (not tracked)
 ```
 
@@ -176,7 +182,7 @@ appsec-messenger-flask/
 | Method | URL | Description |
 |--------|-----|-------------|
 | GET / POST | `/` | Registration |
-| GET / POST | `/login` | Login |
+| GET / POST | `/login` | Login (rate-limited) |
 | GET | `/chat` | Chat (protected) |
 | GET | `/search` | Search messages (protected, SQLi mitigated) |
 | GET / POST | `/logout` | Logout (POST required with CSRF token) |
@@ -233,6 +239,7 @@ All vulnerabilities introduced during the roadmap have been patched using best p
 - **Race Condition:** Prevented by replacing the non-atomic check-and-update logic with a **single atomic SQL UPDATE** (`WHERE coins >= ?`), which performs the check and the debit in one database operation.
 - **IDOR:** Prevented by removing the client-controlled `username` parameter and always deriving the target account from `session['username']`. An explicit authorization check rejects any request where the `username` does not match the session user.
 - **Path Traversal Edge Cases:** Prevented by appending the path separator (`os.sep`) to the base directory during prefix validation. This prevents sibling directories (like `static_old`) from bypassing the check.
+- **API Security (Rate Limiting):** Prevented by integrating **Flask-Limiter**. The `/login` endpoint is limited to 5 requests per minute per IP address, blocking brute-force attacks.
 
 *The malicious XSS payload remains in the database to demonstrate that safe rendering prevents execution even if malicious data is stored.*
 

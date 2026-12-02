@@ -7,9 +7,19 @@ import os
 import urllib.request
 from urllib.parse import urlparse
 from lxml import etree
+from flask_limiter import Limiter
+from flask_limiter.util import get_remote_address
 
 app = Flask(__name__)
 app.secret_key = 'dev-secret-key-change-me'
+
+
+limiter = Limiter(
+    get_remote_address,
+    app=app,
+    default_limits=["200 per day", "50 per hour"],
+    storage_uri="memory://"
+)
 
 
 @app.after_request
@@ -73,6 +83,7 @@ def index():
 
 
 @app.route('/login', methods=['GET', 'POST'])
+@limiter.limit("5 per minute")
 def login():
     if request.method == 'GET' and 'username' in session:
         return redirect(url_for('chat'))
