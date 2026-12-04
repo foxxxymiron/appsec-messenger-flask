@@ -4,32 +4,34 @@
 
 Server-side messenger built with Python and Flask. Part of a self-paced AppSec learning roadmap.
 
-This is the main project of the roadmap, where vulnerabilities are intentionally introduced, exploited, and then mitigated. **Stages 1-20 are completed.**
+This is the main project of the roadmap, where vulnerabilities are intentionally introduced, exploited, and then mitigated. Stages 1-21 are completed.
 
 ## 🎯 Roadmap Progress
 
-- [x] **Stage 1:** Introduction to AppSec (Theory)
-- [x] **Stage 2:** Python Basics (Theory & Practice)
-- [x] **Stage 3:** Client-side (HTML/CSS/JS)
-- [x] **Stage 4:** Flask Backend & Auth
-- [x] **Stage 5:** SQLite Database & CRUD
-- [x] **Stage 6:** SQL Injection (UNION-based) & Mitigation
-- [x] **Stage 7:** Blind SQL Injection (Time, Boolean, Error) & Mitigation
-- [x] **Stage 8:** Cross-Site Scripting (Stored XSS) & Mitigation
-- [x] **Stage 9:** Cross-Site Scripting (DOM XSS) & Mitigation
-- [x] **Stage 10:** Cross-Site Request Forgery (CSRF) & Mitigation
-- [x] **Stage 11:** Server-Side Request Forgery (SSRF) & Mitigation
-- [x] **Stage 12:** Business Logic Vulnerabilities & Mitigation
-- [x] **Stage 13:** Path Traversal & Mitigation
-- [x] **Stage 14:** File Inclusion (LFI) & Mitigation
-- [x] **Stage 15:** Clickjacking & Mitigation
-- [x] **Stage 16:** XML External Entity (XXE) & Mitigation
-- [x] **Stage 17:** Race Condition & Mitigation
-- [x] **Stage 18:** Insecure Direct Object Reference (IDOR) & Mitigation
-- [x] **Stage 19:** Path Traversal Edge Cases (Sibling-Prefix Bypass) & Mitigation
-- [x] **Stage 20:** API Security (Rate Limiting & BOLA) & Mitigation
+- [x] Stage 1: Introduction to AppSec (Theory)
+- [x] Stage 2: Python Basics (Theory & Practice)
+- [x] Stage 3: Client-side (HTML/CSS/JS)
+- [x] Stage 4: Flask Backend & Auth
+- [x] Stage 5: SQLite Database & CRUD
+- [x] Stage 6: SQL Injection (UNION-based) & Mitigation
+- [x] Stage 7: Blind SQL Injection (Time, Boolean, Error) & Mitigation
+- [x] Stage 8: Cross-Site Scripting (Stored XSS) & Mitigation
+- [x] Stage 9: Cross-Site Scripting (DOM XSS) & Mitigation
+- [x] Stage 10: Cross-Site Request Forgery (CSRF) & Mitigation
+- [x] Stage 11: Server-Side Request Forgery (SSRF) & Mitigation
+- [x] Stage 12: Business Logic Vulnerabilities & Mitigation
+- [x] Stage 13: Path Traversal & Mitigation
+- [x] Stage 14: File Inclusion (LFI) & Mitigation
+- [x] Stage 15: Clickjacking & Mitigation
+- [x] Stage 16: XML External Entity (XXE) & Mitigation
+- [x] Stage 17: Race Condition & Mitigation
+- [x] Stage 18: Insecure Direct Object Reference (IDOR) & Mitigation
+- [x] Stage 19: Path Traversal Edge Cases (Sibling-Prefix Bypass) & Mitigation
+- [x] Stage 20: API Security (Rate Limiting & BOLA) & Mitigation
+- [x] Stage 21: SQLmap Automation (Profile Endpoint) & Mitigation
 
 ## 📝 Security Writeups
+
 - [Stage 6: SQL Injection](writeups/stage-6-sqli.md)
 - [Stage 8: Stored XSS](writeups/stage-8-xss.md)
 - [Stage 9: DOM XSS](writeups/stage-9-dom-xss.md)
@@ -44,14 +46,13 @@ This is the main project of the roadmap, where vulnerabilities are intentionally
 - [Stage 18: IDOR](writeups/stage-18-idor.md)
 - [Stage 19: Path Traversal Edge Cases](writeups/stage-19-pt-edge.md)
 - [Stage 20: API Security](writeups/stage-20-api-security.md)
+- [Stage 21: SQLmap Automation](writeups/stage-21-sqlmap.md)
 
-👉 **[View all PortSwigger labs and external writeups in the appsec-writeups repository](https://github.com/foxxxymiron/appsec-writeups)**
+👉 [View all PortSwigger labs and external writeups in the appsec-writeups repository](https://github.com/foxxxymiron/appsec-writeups)
 
 ## Screenshots
 
-### Login & Chat Interface
-![Login page](static/screenshots/login.png)
-![Chat page](static/screenshots/chat.png)
+Login & Chat Interface
 
 ## Tech Stack
 
@@ -63,7 +64,7 @@ This is the main project of the roadmap, where vulnerabilities are intentionally
 
 ## Features
 
-- User registration with **server-side validation**:
+- User registration with server-side validation:
   - Username (min 3 characters)
   - Email format
   - Password (min 6 characters)
@@ -73,114 +74,122 @@ This is the main project of the roadmap, where vulnerabilities are intentionally
 - Session-based authentication (Flask sessions with signed cookies)
 - Protected `/chat` route — accessible only to logged-in users
 - Logout (protected by CSRF token and POST requirement)
-- **Persistent storage** in SQLite:
+- Persistent storage in SQLite:
   - `users` table — credentials and coin balance
   - `messages` table — chat history
-- **Messages API**:
+- Messages API:
   - `GET /api/messages` — fetch message history
   - `POST /api/messages` — send a new message
-- **Password Change**:
+- Password Change:
   - `GET/POST /change-password` — change user password (protected by CSRF token and authorization check)
-- **Avatar Fetching**:
+- Avatar Fetching:
   - `GET/POST /fetch-avatar` — fetch an avatar from a URL (protected from SSRF)
-- **Wallet**:
+- Wallet:
   - `GET/POST /wallet` — transfer coins between users (protected from logic flaws and race conditions)
-- **File Viewer**:
+- File Viewer:
   - `GET /view-file` — view files from the static directory (protected from Directory Traversal and Edge Cases)
-- **Dynamic Pages**:
+- Dynamic Pages:
   - `GET /page` — render dynamic pages (protected from File Inclusion with an allowlist)
-- **XML Import**:
+- XML Import:
   - `POST /xml-import` — import XML data (protected from XXE)
-- **Security Labs (Intentionally Vulnerable):**
-  - SQL Injection (UNION-based) in `/login` and `/search` (Mitigated).
-  - Blind SQL Injection in `/login` (Mitigated).
-  - Stored XSS in `chat.js` via `innerHTML` (Mitigated).
-  - DOM XSS in `chat.html` via `innerHTML` (Mitigated).
-  - CSRF in `/change-password` and `/logout` (Mitigated with CSRF tokens and POST enforcement).
-  - SSRF in `/fetch-avatar` (Mitigated with URL validation).
-  - Business Logic Flaw in `/wallet` (Mitigated with server-side validation).
-  - Directory Traversal in `/view-file` (Mitigated with path normalization).
-  - File Inclusion in `/page` (Mitigated with allowlist).
-  - Clickjacking on UI actions (Mitigated with HTTP security headers).
-  - XXE in `/xml-import` (Mitigated with safe XML parser settings).
-  - Race Condition in `/wallet` (Mitigated with atomic SQL UPDATE).
-  - IDOR in `/change-password` (Mitigated with authorization check).
-  - Path Traversal Edge Case (Sibling-Prefix) in `/view-file` (Mitigated with path separator in prefix check).
-  - API Security: Missing Rate Limiting in `/login` (Mitigated with Flask-Limiter).
+- User Profile:
+  - `GET /profile` — look up a user by username and display public fields (protected from SQL Injection)
+
+### Security Labs (Intentionally Vulnerable)
+
+- SQL Injection (UNION-based) in `/login` and `/search` (Mitigated).
+- Blind SQL Injection in `/login` (Mitigated).
+- Stored XSS in `chat.js` via `innerHTML` (Mitigated).
+- DOM XSS in `chat.html` via `innerHTML` (Mitigated).
+- CSRF in `/change-password` and `/logout` (Mitigated with CSRF tokens and POST enforcement).
+- SSRF in `/fetch-avatar` (Mitigated with URL validation).
+- Business Logic Flaw in `/wallet` (Mitigated with server-side validation).
+- Directory Traversal in `/view-file` (Mitigated with path normalization).
+- File Inclusion in `/page` (Mitigated with allowlist).
+- Clickjacking on UI actions (Mitigated with HTTP security headers).
+- XXE in `/xml-import` (Mitigated with safe XML parser settings).
+- Race Condition in `/wallet` (Mitigated with atomic SQL UPDATE).
+- IDOR in `/change-password` (Mitigated with authorization check).
+- Path Traversal Edge Case (Sibling-Prefix) in `/view-file` (Mitigated with path separator in prefix check).
+- API Security: Missing Rate Limiting in `/login` (Mitigated with Flask-Limiter).
+- SQL Injection in `/profile` (Mitigated with parameterized queries).
 
 ## Limitations (by design)
 
-- Passwords are stored **in plaintext**.
+- Passwords are stored in plaintext.
   → Hashing — Stage 45.
-- Client-side validation is **for UX only** — the server duplicates every check.
+- Client-side validation is for UX only — the server duplicates every check.
 - Messages are broadcast to all users (no private conversations yet).
 
 ## Project Structure
 
-```text
+```
 appsec-messenger-flask/
-├── app.py                          Flask application
-├── init_db.py                      Database initialization script
-├── inject_xss.py                   Script to inject XSS payload into DB (Stage 8)
-├── inject_clickjacking.py          Script to inject malicious link into DB (Stage 15)
-├── exploit_rc.py                   Script to exploit Race Condition (Stage 17)
-├── bruteforce_test.py              Script to brute-force login (Stage 20)
-├── requirements.txt                Python dependencies
-├── app.db                          SQLite database (not tracked)
-├── attack/
-│   ├── clickjacking_realisation.html   Clickjacking exploit PoC (Stage 15)
-│   └── xxe_realisation.xml             XXE exploit payload (Stage 16)
-├── templates/
-│   ├── index.html                  Registration page
-│   ├── login.html                  Login page
-│   ├── search.html                 Search page (Vulnerable to SQLi in Stage 6)
-│   ├── chat.html                   Chat page (Fixed DOM XSS in Stage 9)
-│   ├── change_password.html        Password change page (Fixed CSRF in Stage 10)
-│   ├── about.html                  About page (LFI test)
-│   └── rules.html                  Rules page (LFI test)
-├── static/
-│   ├── css/
-│   │   └── style.css               Styles
-│   ├── js/
-│   │   ├── auth.js                 Registration form validation
-│   │   └── chat.js                 Chat logic (Fixed Stored XSS in Stage 8)
-│   ├── img/
-│   │   └── fox.png                 Background image
-│   └── screenshots/
-│       ├── dom-xss/                Stage 9 PoC screenshots
-│       ├── csrf/                   Stage 10 PoC screenshots
-│       ├── ssrf/                   Stage 11 PoC screenshots
-│       ├── blv/                    Stage 12 PoC screenshots
-│       ├── dt/                     Stage 13 PoC screenshots
-│       ├── lfi/                    Stage 14 PoC screenshots
-│       ├── clickjacking/           Stage 15 PoC screenshots
-│       ├── xxe/                    Stage 16 PoC screenshots
-│       ├── rc/                     Stage 17 PoC screenshots
-│       ├── idor/                   Stage 18 PoC screenshots
-│       ├── pt/                     Stage 19 PoC screenshots
-│       └── api/                    Stage 20 PoC screenshots
-├── writeups/
-│   ├── stage-6-sqli.md             SQL Injection report (Stage 6)
-│   ├── stage-8-xss.md              Stored XSS report (Stage 8)
-│   ├── stage-9-dom-xss.md          DOM XSS report (Stage 9)
-│   ├── stage-10-csrf.md            CSRF report (Stage 10)
-│   ├── stage-11-ssrf.md            SSRF report (Stage 11)
-│   ├── stage-12-business-logic.md  Business Logic report (Stage 12)
-│   ├── stage-13-dt.md              Directory Traversal report (Stage 13)
-│   ├── stage-14-lfi.md             File Inclusion report (Stage 14)
-│   ├── stage-15-clickjacking.md    Clickjacking report (Stage 15)
-│   ├── stage-16-xxe.md             XXE report (Stage 16)
-│   ├── stage-17-race-condition.md  Race Condition report (Stage 17)
-│   ├── stage-18-idor.md            IDOR report (Stage 18)
-│   ├── stage-19-pt-edge.md         Path Traversal Edge Cases report (Stage 19)
-│   └── stage-20-api-security.md    API Security report (Stage 20)
-└── venv/                           (not tracked)
+ ├── app.py                          Flask application
+ ├── init_db.py                      Database initialization script
+ ├── inject_xss.py                   Script to inject XSS payload into DB (Stage 8)
+ ├── inject_clickjacking.py          Script to inject malicious link into DB (Stage 15)
+ ├── exploit_rc.py                   Script to exploit Race Condition (Stage 17)
+ ├── bruteforce_test.py              Script to brute-force login (Stage 20)
+ ├── requirements.txt                Python dependencies
+ ├── app.db                          SQLite database (not tracked)
+ ├── attack/
+ │   ├── clickjacking_realisation.html   Clickjacking exploit PoC (Stage 15)
+ │   └── xxe_realisation.xml             XXE exploit payload (Stage 16)
+ ├── templates/
+ │   ├── index.html                  Registration page
+ │   ├── login.html                  Login page
+ │   ├── search.html                 Search page (Vulnerable to SQLi in Stage 6)
+ │   ├── chat.html                   Chat page (Fixed DOM XSS in Stage 9)
+ │   ├── change_password.html        Password change page (Fixed CSRF in Stage 10)
+ │   ├── profile.html                User profile page (Fixed SQLi in Stage 21)
+ │   ├── about.html                  About page (LFI test)
+ │   └── rules.html                  Rules page (LFI test)
+ ├── static/
+ │   ├── css/
+ │   │   └── style.css               Styles
+ │   ├── js/
+ │   │   ├── auth.js                 Registration form validation
+ │   │   └── chat.js                 Chat logic (Fixed Stored XSS in Stage 8)
+ │   ├── img/
+ │   │   └── fox.png                 Background image
+ │   └── screenshots/
+ │       ├── dom-xss/                Stage 9 PoC screenshots
+ │       ├── csrf/                   Stage 10 PoC screenshots
+ │       ├── ssrf/                   Stage 11 PoC screenshots
+ │       ├── blv/                    Stage 12 PoC screenshots
+ │       ├── dt/                     Stage 13 PoC screenshots
+ │       ├── lfi/                    Stage 14 PoC screenshots
+ │       ├── clickjacking/           Stage 15 PoC screenshots
+ │       ├── xxe/                    Stage 16 PoC screenshots
+ │       ├── rc/                     Stage 17 PoC screenshots
+ │       ├── idor/                   Stage 18 PoC screenshots
+ │       ├── pt/                     Stage 19 PoC screenshots
+ │       ├── api/                    Stage 20 PoC screenshots
+ │       └── stage-21-sqlmap/        Stage 21 PoC screenshots
+ ├── writeups/
+ │   ├── stage-6-sqli.md             SQL Injection report (Stage 6)
+ │   ├── stage-8-xss.md              Stored XSS report (Stage 8)
+ │   ├── stage-9-dom-xss.md          DOM XSS report (Stage 9)
+ │   ├── stage-10-csrf.md            CSRF report (Stage 10)
+ │   ├── stage-11-ssrf.md            SSRF report (Stage 11)
+ │   ├── stage-12-business-logic.md  Business Logic report (Stage 12)
+ │   ├── stage-13-dt.md              Directory Traversal report (Stage 13)
+ │   ├── stage-14-lfi.md             File Inclusion report (Stage 14)
+ │   ├── stage-15-clickjacking.md    Clickjacking report (Stage 15)
+ │   ├── stage-16-xxe.md             XXE report (Stage 16)
+ │   ├── stage-17-race-condition.md  Race Condition report (Stage 17)
+ │   ├── stage-18-idor.md            IDOR report (Stage 18)
+ │   ├── stage-19-pt-edge.md         Path Traversal Edge Cases report (Stage 19)
+ │   ├── stage-20-api-security.md    API Security report (Stage 20)
+ │   └── stage-21-sqlmap.md          SQLmap Automation report (Stage 21)
+ └── venv/                           (not tracked)
 ```
 
 ## Routes
 
 | Method | URL | Description |
-|--------|-----|-------------|
+| --- | --- | --- |
 | GET / POST | `/` | Registration |
 | GET / POST | `/login` | Login (rate-limited) |
 | GET | `/chat` | Chat (protected) |
@@ -193,10 +202,11 @@ appsec-messenger-flask/
 | GET | `/view-file` | File viewer (protected, Directory Traversal and Edge Cases mitigated) |
 | GET | `/page` | Dynamic pages (protected, LFI mitigated) |
 | POST | `/xml-import` | XML import (protected, XXE mitigated) |
+| GET | `/profile` | User profile (protected, SQLi mitigated) |
 
 ## How to Run
 
-1. Install **Python 3.10+**.
+1. Install Python 3.10+.
 2. Clone the repository:
    ```bash
    git clone https://github.com/foxxxymiron/appsec-messenger-flask.git
@@ -226,30 +236,32 @@ appsec-messenger-flask/
 ## Mitigation Notes
 
 All vulnerabilities introduced during the roadmap have been patched using best practices:
-- **SQL Injection:** Prevented by using **Parameterized Queries** (`?` placeholders), which strictly separate SQL code from user input.
-- **Stored XSS:** Prevented by using **Safe DOM APIs** (`textContent` instead of `innerHTML`), which treat user input as plain text and prevent HTML/JS execution.
-- **DOM XSS:** Prevented by using **Safe DOM APIs** (`textContent`) for handling URL parameters on the client-side.
-- **CSRF:** Prevented by implementing the **Synchronizer Token Pattern**. A unique token is generated per session, embedded in forms, and validated on the server. State-changing routes (like `/logout`) strictly require POST requests.
-- **SSRF:** Prevented by implementing **strict URL validation**. Only `http/https` protocols are allowed, and requests to localhost/internal IPs are blocked.
-- **Business Logic:** Prevented by implementing **strict server-side validation**. Transfer amounts are checked to be positive and within the available balance.
-- **Directory Traversal:** Prevented by using **path normalization** (`os.path.realpath`) and **prefix validation** to ensure files are accessed only within the allowed directory.
-- **File Inclusion:** Prevented by implementing a **strict allowlist** of permitted pages (`about`, `rules`, `chat`).
-- **Clickjacking:** Prevented by implementing **HTTP Security Headers** (`X-Frame-Options: DENY` and `Content-Security-Policy: frame-ancestors 'none'`), which instruct the browser to block the application from being embedded in any iframe.
-- **XXE:** Prevented by configuring the XML parser with **`load_dtd=False`**, **`resolve_entities=False`**, and **`no_network=True`**, which disables the processing of external entities.
-- **Race Condition:** Prevented by replacing the non-atomic check-and-update logic with a **single atomic SQL UPDATE** (`WHERE coins >= ?`), which performs the check and the debit in one database operation.
+
+- **SQL Injection:** Prevented by using Parameterized Queries (`?` placeholders), which strictly separate SQL code from user input.
+- **Stored XSS:** Prevented by using Safe DOM APIs (`textContent` instead of `innerHTML`), which treat user input as plain text and prevent HTML/JS execution.
+- **DOM XSS:** Prevented by using Safe DOM APIs (`textContent`) for handling URL parameters on the client-side.
+- **CSRF:** Prevented by implementing the Synchronizer Token Pattern. A unique token is generated per session, embedded in forms, and validated on the server. State-changing routes (like `/logout`) strictly require POST requests.
+- **SSRF:** Prevented by implementing strict URL validation. Only `http/https` protocols are allowed, and requests to localhost/internal IPs are blocked.
+- **Business Logic:** Prevented by implementing strict server-side validation. Transfer amounts are checked to be positive and within the available balance.
+- **Directory Traversal:** Prevented by using path normalization (`os.path.realpath`) and prefix validation to ensure files are accessed only within the allowed directory.
+- **File Inclusion:** Prevented by implementing a strict allowlist of permitted pages (`about`, `rules`, `chat`).
+- **Clickjacking:** Prevented by implementing HTTP Security Headers (`X-Frame-Options: DENY` and `Content-Security-Policy: frame-ancestors 'none'`), which instruct the browser to block the application from being embedded in any iframe.
+- **XXE:** Prevented by configuring the XML parser with `load_dtd=False`, `resolve_entities=False`, and `no_network=True`, which disables the processing of external entities.
+- **Race Condition:** Prevented by replacing the non-atomic check-and-update logic with a single atomic SQL UPDATE (`WHERE coins >= ?`), which performs the check and the debit in one database operation.
 - **IDOR:** Prevented by removing the client-controlled `username` parameter and always deriving the target account from `session['username']`. An explicit authorization check rejects any request where the `username` does not match the session user.
 - **Path Traversal Edge Cases:** Prevented by appending the path separator (`os.sep`) to the base directory during prefix validation. This prevents sibling directories (like `static_old`) from bypassing the check.
-- **API Security (Rate Limiting):** Prevented by integrating **Flask-Limiter**. The `/login` endpoint is limited to 5 requests per minute per IP address, blocking brute-force attacks.
+- **API Security (Rate Limiting):** Prevented by integrating Flask-Limiter. The `/login` endpoint is limited to 5 requests per minute per IP address, blocking brute-force attacks.
+- **SQL Injection (Stage 21):** Prevented by replacing the raw f-string query in `/profile` with a parameterized query (`?` placeholder and tuple), ensuring user input is treated strictly as data.
 
-*The malicious XSS payload remains in the database to demonstrate that safe rendering prevents execution even if malicious data is stored.*
+The malicious XSS payload remains in the database to demonstrate that safe rendering prevents execution even if malicious data is stored.
 
 ## Notes
 
-Client-side validation is intended for UX only — it can be bypassed via DevTools. Real validation is implemented **on the server** (see `app.py`). This is the core principle of AppSec: **never trust the client**.
-
-Security headers like `HttpOnly` cookies, safe DOM rendering, and frame-embedding restrictions provide Defense in Depth against session hijacking, XSS, and Clickjacking.
+- Client-side validation is intended for UX only — it can be bypassed via DevTools. Real validation is implemented on the server (see `app.py`). This is the core principle of AppSec: never trust the client.
+- Security headers like `HttpOnly` cookies, safe DOM rendering, and frame-embedding restrictions provide Defense in Depth against session hijacking, XSS, and Clickjacking.
 
 ## Author
 
-- **Ivantsov Maxim**
-- GitHub: [@foxxxymiron](https://github.com/foxxxymiron)
+Ivantsov Maxim
+
+GitHub: [@foxxxymiron](https://github.com/foxxxymiron)

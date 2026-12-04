@@ -11,7 +11,7 @@
 ## Доказательства
 
 ### Sibling-Prefix Bypass (До исправления)
-![Обход](../static/screenshots/pt-edge/01-sibling-bypass.png)
+![Обход](../static/screenshots/pt/01-sibling-bypass.png)
 
 ## Меры защиты
 Проверка префикса в `app.py` обновлена для включения разделителя пути:

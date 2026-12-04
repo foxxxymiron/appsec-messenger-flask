@@ -17,7 +17,7 @@ app.secret_key = 'dev-secret-key-change-me'
 limiter = Limiter(
     get_remote_address,
     app=app,
-    default_limits=["200 per day", "50 per hour"],
+    default_limits=[],
     storage_uri="memory://"
 )
 
@@ -329,6 +329,23 @@ def search():
     conn.close()
 
     return render_template('search.html', query=query, messages=messages)
+
+
+@app.route('/profile')
+def profile():
+    if 'username' not in session:
+        return redirect(url_for('index'))
+
+    user = request.args.get('user', '')
+    conn = get_db_connection()
+    query = "SELECT username, email, coins FROM users WHERE username = ?"
+    user_data = conn.execute(query, (user,)).fetchone()
+    conn.close()
+
+    if not user_data:
+        return "Пользователь не найден", 404
+
+    return render_template('profile.html', user=user_data)
 
 
 @app.route('/api/messages', methods=['GET', 'POST'])

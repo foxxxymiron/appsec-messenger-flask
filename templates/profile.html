@@ -1,0 +1,17 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <title>Профиль — Мессенджер</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body class="chat-page">
+    <div class="auth-container" style="max-width: 500px; margin-top: 50px;">
+        <h1>Профиль</h1>
+        <p><strong>Логин:</strong> {{ user['username'] }}</p>
+        <p><strong>Email:</strong> {{ user['email'] }}</p>
+        <p><strong>Монеты:</strong> {{ user['coins'] }}</p>
+        <p style="margin-top: 20px;"><a href="/chat">Вернуться в чат</a></p>
+    </div>
+</body>
+</html>
