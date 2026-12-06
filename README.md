@@ -4,7 +4,7 @@
 
 Server-side messenger built with Python and Flask. Part of a self-paced AppSec learning roadmap.
 
-This is the main project of the roadmap, where vulnerabilities are intentionally introduced, exploited, and then mitigated. Stages 1-21 are completed.
+This is the main project of the roadmap, where vulnerabilities are intentionally introduced, exploited, and then mitigated. Stages 1-22 are completed.
 
 ## 🎯 Roadmap Progress
 
@@ -29,6 +29,7 @@ This is the main project of the roadmap, where vulnerabilities are intentionally
 - [x] Stage 19: Path Traversal Edge Cases (Sibling-Prefix Bypass) & Mitigation
 - [x] Stage 20: API Security (Rate Limiting & BOLA) & Mitigation
 - [x] Stage 21: SQLmap Automation (Profile Endpoint) & Mitigation
+- [x] Stage 22: XSStrike Automation (Negative Result) & Mitigation
 
 ## 📝 Security Writeups
 
@@ -47,6 +48,7 @@ This is the main project of the roadmap, where vulnerabilities are intentionally
 - [Stage 19: Path Traversal Edge Cases](writeups/stage-19-pt-edge.md)
 - [Stage 20: API Security](writeups/stage-20-api-security.md)
 - [Stage 21: SQLmap Automation](writeups/stage-21-sqlmap.md)
+- [Stage 22: XSStrike Automation](writeups/stage-22-xsstrike-negative.md)
 
 👉 [View all PortSwigger labs and external writeups in the appsec-writeups repository](https://github.com/foxxxymiron/appsec-writeups)
 
@@ -113,6 +115,7 @@ Login & Chat Interface
 - Path Traversal Edge Case (Sibling-Prefix) in `/view-file` (Mitigated with path separator in prefix check).
 - API Security: Missing Rate Limiting in `/login` (Mitigated with Flask-Limiter).
 - SQL Injection in `/profile` (Mitigated with parameterized queries).
+- XSStrike Automation on `/search` (Negative Result, protected by Jinja2 output encoding).
 
 ## Limitations (by design)
 
@@ -166,7 +169,8 @@ appsec-messenger-flask/
  │       ├── idor/                   Stage 18 PoC screenshots
  │       ├── pt/                     Stage 19 PoC screenshots
  │       ├── api/                    Stage 20 PoC screenshots
- │       └── stage-21-sqlmap/        Stage 21 PoC screenshots
+ │       ├── stage-21-sqlmap/        Stage 21 PoC screenshots
+ │       └── xsstriker/              Stage 22 PoC screenshots
  ├── writeups/
  │   ├── stage-6-sqli.md             SQL Injection report (Stage 6)
  │   ├── stage-8-xss.md              Stored XSS report (Stage 8)
@@ -182,7 +186,8 @@ appsec-messenger-flask/
  │   ├── stage-18-idor.md            IDOR report (Stage 18)
  │   ├── stage-19-pt-edge.md         Path Traversal Edge Cases report (Stage 19)
  │   ├── stage-20-api-security.md    API Security report (Stage 20)
- │   └── stage-21-sqlmap.md          SQLmap Automation report (Stage 21)
+ │   ├── stage-21-sqlmap.md          SQLmap Automation report (Stage 21)
+ │   └── stage-22-xsstrike-negative.md XSStrike Automation report (Stage 22)
  └── venv/                           (not tracked)
 ```
 
@@ -252,6 +257,7 @@ All vulnerabilities introduced during the roadmap have been patched using best p
 - **Path Traversal Edge Cases:** Prevented by appending the path separator (`os.sep`) to the base directory during prefix validation. This prevents sibling directories (like `static_old`) from bypassing the check.
 - **API Security (Rate Limiting):** Prevented by integrating Flask-Limiter. The `/login` endpoint is limited to 5 requests per minute per IP address, blocking brute-force attacks.
 - **SQL Injection (Stage 21):** Prevented by replacing the raw f-string query in `/profile` with a parameterized query (`?` placeholder and tuple), ensuring user input is treated strictly as data.
+- **XSStrike Automation (Stage 22):** The XSStrike scan returned a negative result (`No reflection found`), confirming that Jinja2 output encoding (`{{ query }}`) successfully prevents Reflected XSS.
 
 The malicious XSS payload remains in the database to demonstrate that safe rendering prevents execution even if malicious data is stored.
 
