@@ -401,4 +401,4 @@ def logout():
 if __name__ == '__main__':
     if not os.environ.get("WERKZEUG_RUN_MAIN"):
         Timer(1, lambda: webbrowser.open('http://127.0.0.1:5000')).start()
-    app.run(debug=True, use_reloader=True)
+app.run(debug=False, use_reloader=False, host='0.0.0.0')

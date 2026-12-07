@@ -4,7 +4,7 @@
 
 Server-side messenger built with Python and Flask. Part of a self-paced AppSec learning roadmap.
 
-This is the main project of the roadmap, where vulnerabilities are intentionally introduced, exploited, and then mitigated. Stages 1-22 are completed.
+This is the main project of the roadmap, where vulnerabilities are intentionally introduced, exploited, and then mitigated. Stages 1-24 are completed.
 
 ## 🎯 Roadmap Progress
 
@@ -30,6 +30,8 @@ This is the main project of the roadmap, where vulnerabilities are intentionally
 - [x] Stage 20: API Security (Rate Limiting & BOLA) & Mitigation
 - [x] Stage 21: SQLmap Automation (Profile Endpoint) & Mitigation
 - [x] Stage 22: XSStrike Automation (Negative Result) & Mitigation
+- [x] Stage 23: Secure Git Practices (Documentation)
+- [x] Stage 24: Docker Containerization & Security
 
 ## 📝 Security Writeups
 
@@ -49,6 +51,8 @@ This is the main project of the roadmap, where vulnerabilities are intentionally
 - [Stage 20: API Security](writeups/stage-20-api-security.md)
 - [Stage 21: SQLmap Automation](writeups/stage-21-sqlmap.md)
 - [Stage 22: XSStrike Automation](writeups/stage-22-xsstrike-negative.md)
+- [Stage 23: Secure Git Practices](writeups/stage-23-git-security.md)
+- [Stage 24: Docker Containerization](writeups/stage-24-docker.md)
 
 👉 [View all PortSwigger labs and external writeups in the appsec-writeups repository](https://github.com/foxxxymiron/appsec-writeups)
 
@@ -63,6 +67,7 @@ Login & Chat Interface
 - Jinja2 (templates)
 - SQLite (database)
 - HTML5, CSS3, Vanilla JavaScript
+- Docker (containerization)
 
 ## Features
 
@@ -136,6 +141,9 @@ appsec-messenger-flask/
  ├── bruteforce_test.py              Script to brute-force login (Stage 20)
  ├── requirements.txt                Python dependencies
  ├── app.db                          SQLite database (not tracked)
+ ├── Dockerfile                      Docker build instructions
+ ├── .dockerignore                   Docker context exclusions
+ ├── README.docker.md                Docker run instructions
  ├── attack/
  │   ├── clickjacking_realisation.html   Clickjacking exploit PoC (Stage 15)
  │   └── xxe_realisation.xml             XXE exploit payload (Stage 16)
@@ -170,7 +178,8 @@ appsec-messenger-flask/
  │       ├── pt/                     Stage 19 PoC screenshots
  │       ├── api/                    Stage 20 PoC screenshots
  │       ├── stage-21-sqlmap/        Stage 21 PoC screenshots
- │       └── xsstriker/              Stage 22 PoC screenshots
+ │       ├── xsstriker/              Stage 22 PoC screenshots
+ │       └── docker/                 Stage 24 PoC screenshots
  ├── writeups/
  │   ├── stage-6-sqli.md             SQL Injection report (Stage 6)
  │   ├── stage-8-xss.md              Stored XSS report (Stage 8)
@@ -187,7 +196,9 @@ appsec-messenger-flask/
  │   ├── stage-19-pt-edge.md         Path Traversal Edge Cases report (Stage 19)
  │   ├── stage-20-api-security.md    API Security report (Stage 20)
  │   ├── stage-21-sqlmap.md          SQLmap Automation report (Stage 21)
- │   └── stage-22-xsstrike-negative.md XSStrike Automation report (Stage 22)
+ │   ├── stage-22-xsstrike-negative.md XSStrike Automation report (Stage 22)
+ │   ├── stage-23-git-security.md    Secure Git Practices report (Stage 23)
+ │   └── stage-24-docker.md          Docker Containerization report (Stage 24)
  └── venv/                           (not tracked)
 ```
 
@@ -238,6 +249,22 @@ appsec-messenger-flask/
    ```
 9. Open `http://127.0.0.1:5000` in your browser.
 
+### Alternative: Run with Docker
+
+You can also run the application using the pre-built Docker image:
+
+1. Pull the image:
+   ```bash
+   docker pull foxxxymiron/appsec-messenger:latest
+   ```
+2. Run the container:
+   ```bash
+   docker run -p 5000:5000 foxxxymiron/appsec-messenger:latest
+   ```
+3. Open `http://127.0.0.1:5000` in your browser.
+
+Docker Hub Repository: [foxxxymiron/appsec-messenger](https://hub.docker.com/r/foxxxymiron/appsec-messenger)
+
 ## Mitigation Notes
 
 All vulnerabilities introduced during the roadmap have been patched using best practices:
@@ -258,6 +285,7 @@ All vulnerabilities introduced during the roadmap have been patched using best p
 - **API Security (Rate Limiting):** Prevented by integrating Flask-Limiter. The `/login` endpoint is limited to 5 requests per minute per IP address, blocking brute-force attacks.
 - **SQL Injection (Stage 21):** Prevented by replacing the raw f-string query in `/profile` with a parameterized query (`?` placeholder and tuple), ensuring user input is treated strictly as data.
 - **XSStrike Automation (Stage 22):** The XSStrike scan returned a negative result (`No reflection found`), confirming that Jinja2 output encoding (`{{ query }}`) successfully prevents Reflected XSS.
+- **Docker Security (Stage 24):** Implemented a non-root user (`appuser`), minimal Alpine base image, and `.dockerignore` to reduce the attack surface and prevent secrets leakage.
 
 The malicious XSS payload remains in the database to demonstrate that safe rendering prevents execution even if malicious data is stored.
 

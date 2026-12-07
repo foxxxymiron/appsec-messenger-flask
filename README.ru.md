@@ -4,7 +4,7 @@
 
 Серверный мессенджер на Python и Flask. Часть самостоятельного плана обучения AppSec.
 
-Это основной проект плана, в котором уязвимости намеренно внедряются, эксплуатируются, а затем устраняются. Этапы 1–22 завершены.
+Это основной проект плана, в котором уязвимости намеренно внедряются, эксплуатируются, а затем устраняются. Этапы 1–24 завершены.
 
 ## 🎯 Прогресс по плану
 
@@ -30,6 +30,8 @@
 - [x] Этап 20: Безопасность API (Rate Limiting и BOLA) и защита
 - [x] Этап 21: Автоматизация SQLmap (эндпоинт /profile) и защита
 - [x] Этап 22: Автоматизация XSStrike (отрицательный результат) и защита
+- [x] Этап 23: Безопасные практики работы с Git (Документация)
+- [x] Этап 24: Контейнеризация и безопасность Docker
 
 ## 📝 Отчеты по безопасности
 
@@ -49,6 +51,8 @@
 - [Этап 20: Безопасность API](writeups/stage-20-api-security.md)
 - [Этап 21: Автоматизация SQLmap](writeups/stage-21-sqlmap.md)
 - [Этап 22: Автоматизация XSStrike](writeups/stage-22-xsstrike-negative.md)
+- [Этап 23: Безопасные практики работы с Git](writeups/stage-23-git-security.md)
+- [Этап 24: Контейнеризация Docker](writeups/stage-24-docker.md)
 
 👉 [Посмотреть все лаборатории PortSwigger и внешние отчеты в репозитории appsec-writeups](https://github.com/foxxxymiron/appsec-writeups)
 
@@ -63,6 +67,7 @@
 - Jinja2 (шаблоны)
 - SQLite (база данных)
 - HTML5, CSS3, Vanilla JavaScript
+- Docker (контейнеризация)
 
 ## Возможности
 
@@ -136,6 +141,9 @@ appsec-messenger-flask/
  ├── bruteforce_test.py              Скрипт брутфорса логина (Этап 20)
  ├── requirements.txt                Зависимости Python
  ├── app.db                          База данных SQLite (не отслеживается)
+ ├── Dockerfile                      Инструкции для сборки Docker
+ ├── .dockerignore                   Исключения для контекста Docker
+ ├── README.docker.md                Инструкция по запуску в Docker
  ├── attack/
  │   ├── clickjacking_realisation.html   PoC кликджекинга (Этап 15)
  │   └── xxe_realisation.xml             Payload XXE (Этап 16)
@@ -170,7 +178,8 @@ appsec-messenger-flask/
  │       ├── pt/                     Скриншоты Этапа 19
  │       ├── api/                    Скриншоты Этапа 20
  │       ├── stage-21-sqlmap/        Скриншоты Этапа 21
- │       └── xsstriker/              Скриншоты Этапа 22
+ │       ├── xsstriker/              Скриншоты Этапа 22
+ │       └── docker/                 Скриншоты Этапа 24
  ├── writeups/
  │   ├── stage-6-sqli.md             Отчет по SQL-инъекциям (Этап 6)
  │   ├── stage-8-xss.md              Отчет по Stored XSS (Этап 8)
@@ -187,7 +196,9 @@ appsec-messenger-flask/
  │   ├── stage-19-pt-edge.md         Отчет по пограничным случаям Path Traversal (Этап 19)
  │   ├── stage-20-api-security.md    Отчет по безопасности API (Этап 20)
  │   ├── stage-21-sqlmap.md          Отчет по автоматизации SQLmap (Этап 21)
- │   └── stage-22-xsstrike-negative.md Отчет по автоматизации XSStrike (Этап 22)
+ │   ├── stage-22-xsstrike-negative.md Отчет по автоматизации XSStrike (Этап 22)
+ │   ├── stage-23-git-security.md    Отчет по безопасным практикам Git (Этап 23)
+ │   └── stage-24-docker.md          Отчет по контейнеризации Docker (Этап 24)
  └── venv/                           (не отслеживается)
 ```
 
@@ -238,6 +249,22 @@ appsec-messenger-flask/
    ```
 9. Откройте `http://127.0.0.1:5000` в браузере.
 
+### Альтернативный запуск (Docker)
+
+Вы также можете запустить приложение, используя готовый Docker-образ:
+
+1. Скачайте образ:
+   ```bash
+   docker pull foxxxymiron/appsec-messenger:latest
+   ```
+2. Запустите контейнер:
+   ```bash
+   docker run -p 5000:5000 foxxxymiron/appsec-messenger:latest
+   ```
+3. Откройте `http://127.0.0.1:5000` в браузере.
+
+Репозиторий на Docker Hub: [foxxxymiron/appsec-messenger](https://hub.docker.com/r/foxxxymiron/appsec-messenger)
+
 ## Примечания по защите
 
 Все уязвимости, внедренные в ходе обучения, были устранены с использованием лучших практик:
@@ -258,6 +285,7 @@ appsec-messenger-flask/
 - **Безопасность API (Rate Limiting):** Предотвращена интеграцией Flask-Limiter. Эндпоинт `/login` ограничен 5 запросами в минуту с одного IP, блокируя брутфорс.
 - **SQL-инъекция (Этап 21):** Предотвращена заменой f-string запроса в `/profile` на параметризованный (`?` и кортеж), гарантируя, что ввод обрабатывается строго как данные.
 - **Автоматизация XSStrike (Этап 22):** Сканирование XSStrike дало отрицательный результат (`No reflection found`), подтверждая, что экранирование вывода Jinja2 (`{{ query }}`) успешно предотвращает Reflected XSS.
+- **Безопасность Docker (Этап 24):** Реализован непривилегированный пользователь (`appuser`), минимальный базовый образ Alpine и `.dockerignore` для уменьшения поверхности атаки и предотвращения утечки секретов.
 
 Вредоносный XSS-payload остается в базе данных, чтобы продемонстрировать, что безопасный рендеринг предотвращает выполнение, даже если вредоносные данные сохранены.
 

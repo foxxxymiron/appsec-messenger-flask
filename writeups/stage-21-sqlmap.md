@@ -31,9 +31,9 @@ sqlmap extracted the full `users` table, including the plaintext passwords of al
 
 Evidence
 Manual UNION Injection
-![Manual UNION Injection](../static/screenshots/stage-21-sqlmap/01-manual-union.png)
+![Manual UNION Injection](/static/screenshots/sqlmap/01-manual-union.png)
 Automated Database Dump
-![Automated Database Dump](../static/screenshots/stage-21-sqlmap/02-sqlmap-dump.png)
+![Automated Database Dump](/static/screenshots/sqlmap/02-sqlmap-dump.png)
 
 Mitigation
 The raw f-string query was replaced with a parameterized query (prepared statement), so SQL logic and user input are transmitted separately.
