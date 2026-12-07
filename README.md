@@ -285,6 +285,7 @@ All vulnerabilities introduced during the roadmap have been patched using best p
 - **API Security (Rate Limiting):** Prevented by integrating Flask-Limiter. The `/login` endpoint is limited to 5 requests per minute per IP address, blocking brute-force attacks.
 - **SQL Injection (Stage 21):** Prevented by replacing the raw f-string query in `/profile` with a parameterized query (`?` placeholder and tuple), ensuring user input is treated strictly as data.
 - **XSStrike Automation (Stage 22):** The XSStrike scan returned a negative result (`No reflection found`), confirming that Jinja2 output encoding (`{{ query }}`) successfully prevents Reflected XSS.
+- **Secure Git Practices (Stage 23):** Implemented a strict `.gitignore` to prevent secrets leakage (excluding `venv/`, `app.db`, `.env`). Used branch isolation and meaningful commit messages to maintain a clean audit trail, ensuring that no sensitive data or accidental vulnerabilities are pushed to the main branch.
 - **Docker Security (Stage 24):** Implemented a non-root user (`appuser`), minimal Alpine base image, and `.dockerignore` to reduce the attack surface and prevent secrets leakage.
 
 The malicious XSS payload remains in the database to demonstrate that safe rendering prevents execution even if malicious data is stored.
