@@ -1,0 +1,11 @@
+venv/
+__pycache__/
+*.pyc
+*.pyo
+*.pyd
+.Python
+app.db
+.git/
+.vscode/
+.idea/
+secrets/

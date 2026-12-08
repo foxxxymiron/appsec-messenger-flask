@@ -4,7 +4,7 @@
 
 Server-side messenger built with Python and Flask. Part of a self-paced AppSec learning roadmap.
 
-This is the main project of the roadmap, where vulnerabilities are intentionally introduced, exploited, and then mitigated. Stages 1-24 are completed.
+This is the main project of the roadmap, where vulnerabilities are intentionally introduced, exploited, and then mitigated. Stages 1-25 are completed.
 
 ## 🎯 Roadmap Progress
 
@@ -32,6 +32,7 @@ This is the main project of the roadmap, where vulnerabilities are intentionally
 - [x] Stage 22: XSStrike Automation (Negative Result) & Mitigation
 - [x] Stage 23: Secure Git Practices (Documentation)
 - [x] Stage 24: Docker Containerization & Security
+- [x] Stage 25: Docker Compose — Multi-Container Architecture & Network Segmentation
 
 ## 📝 Security Writeups
 
@@ -53,6 +54,7 @@ This is the main project of the roadmap, where vulnerabilities are intentionally
 - [Stage 22: XSStrike Automation](writeups/stage-22-xsstrike-negative.md)
 - [Stage 23: Secure Git Practices](writeups/stage-23-git-security.md)
 - [Stage 24: Docker Containerization](writeups/stage-24-docker.md)
+- [Stage 25: Docker Compose](writeups/stage-25-docker-compose.md)
 
 👉 [View all PortSwigger labs and external writeups in the appsec-writeups repository](https://github.com/foxxxymiron/appsec-writeups)
 
@@ -66,8 +68,10 @@ Login & Chat Interface
 - Flask 3.1
 - Jinja2 (templates)
 - SQLite (database)
+- PostgreSQL (database container, Stage 25)
 - HTML5, CSS3, Vanilla JavaScript
 - Docker (containerization)
+- Docker Compose (multi-container orchestration)
 
 ## Features
 
@@ -121,6 +125,7 @@ Login & Chat Interface
 - API Security: Missing Rate Limiting in `/login` (Mitigated with Flask-Limiter).
 - SQL Injection in `/profile` (Mitigated with parameterized queries).
 - XSStrike Automation on `/search` (Negative Result, protected by Jinja2 output encoding).
+- Insecure Multi-Container Configuration (Mitigated with Docker Compose network segmentation and Docker secrets).
 
 ## Limitations (by design)
 
@@ -128,6 +133,7 @@ Login & Chat Interface
   → Hashing — Stage 45.
 - Client-side validation is for UX only — the server duplicates every check.
 - Messages are broadcast to all users (no private conversations yet).
+- The app continues to use SQLite internally; the PostgreSQL container is used solely to demonstrate multi-container architecture, network isolation, and secure orchestration.
 
 ## Project Structure
 
@@ -143,7 +149,10 @@ appsec-messenger-flask/
  ├── app.db                          SQLite database (not tracked)
  ├── Dockerfile                      Docker build instructions
  ├── .dockerignore                   Docker context exclusions
+ ├── docker-compose.yml              Multi-container orchestration (Stage 25)
  ├── README.docker.md                Docker run instructions
+ ├── secrets/
+ │   └── db_password.txt             PostgreSQL password (not tracked, Stage 25)
  ├── attack/
  │   ├── clickjacking_realisation.html   Clickjacking exploit PoC (Stage 15)
  │   └── xxe_realisation.xml             XXE exploit payload (Stage 16)
@@ -179,7 +188,8 @@ appsec-messenger-flask/
  │       ├── api/                    Stage 20 PoC screenshots
  │       ├── stage-21-sqlmap/        Stage 21 PoC screenshots
  │       ├── xsstriker/              Stage 22 PoC screenshots
- │       └── docker/                 Stage 24 PoC screenshots
+ │       ├── docker/                 Stage 24 PoC screenshots
+ │       └── docker-compose/         Stage 25 PoC screenshots
  ├── writeups/
  │   ├── stage-6-sqli.md             SQL Injection report (Stage 6)
  │   ├── stage-8-xss.md              Stored XSS report (Stage 8)
@@ -198,7 +208,8 @@ appsec-messenger-flask/
  │   ├── stage-21-sqlmap.md          SQLmap Automation report (Stage 21)
  │   ├── stage-22-xsstrike-negative.md XSStrike Automation report (Stage 22)
  │   ├── stage-23-git-security.md    Secure Git Practices report (Stage 23)
- │   └── stage-24-docker.md          Docker Containerization report (Stage 24)
+ │   ├── stage-24-docker.md          Docker Containerization report (Stage 24)
+ │   └── stage-25-docker-compose.md  Docker Compose report (Stage 25)
  └── venv/                           (not tracked)
 ```
 
@@ -265,6 +276,25 @@ You can also run the application using the pre-built Docker image:
 
 Docker Hub Repository: [foxxxymiron/appsec-messenger](https://hub.docker.com/r/foxxxymiron/appsec-messenger)
 
+### Alternative: Run with Docker Compose
+
+To run the application alongside a PostgreSQL container with network segmentation and secure secrets:
+
+1. Ensure you have a `secrets/db_password.txt` file with the password (excluded from Git).
+2. Start the services:
+   ```bash
+   docker compose up -d
+   ```
+3. Check status:
+   ```bash
+   docker compose ps
+   ```
+4. Access the app at `http://127.0.0.1:5000`.
+5. To stop and remove containers and volumes:
+   ```bash
+   docker compose down -v
+   ```
+
 ## Mitigation Notes
 
 All vulnerabilities introduced during the roadmap have been patched using best practices:
@@ -285,8 +315,13 @@ All vulnerabilities introduced during the roadmap have been patched using best p
 - **API Security (Rate Limiting):** Prevented by integrating Flask-Limiter. The `/login` endpoint is limited to 5 requests per minute per IP address, blocking brute-force attacks.
 - **SQL Injection (Stage 21):** Prevented by replacing the raw f-string query in `/profile` with a parameterized query (`?` placeholder and tuple), ensuring user input is treated strictly as data.
 - **XSStrike Automation (Stage 22):** The XSStrike scan returned a negative result (`No reflection found`), confirming that Jinja2 output encoding (`{{ query }}`) successfully prevents Reflected XSS.
-- **Secure Git Practices (Stage 23):** Implemented a strict `.gitignore` to prevent secrets leakage (excluding `venv/`, `app.db`, `.env`). Used branch isolation and meaningful commit messages to maintain a clean audit trail, ensuring that no sensitive data or accidental vulnerabilities are pushed to the main branch.
+- **Secure Git Practices (Stage 23):** Implemented a strict `.gitignore` to prevent secrets leakage (excluding `venv/`, `app.db`, `.env`, and `secrets/`). Used branch isolation and meaningful commit messages to maintain a clean audit trail, ensuring that no sensitive data or accidental vulnerabilities are pushed to the main branch.
 - **Docker Security (Stage 24):** Implemented a non-root user (`appuser`), minimal Alpine base image, and `.dockerignore` to reduce the attack surface and prevent secrets leakage.
+- **Docker Compose Security (Stage 25):**
+  - **Network Segmentation:** The database container is not exposed to the host network (no `ports` mapping). It is only reachable within the internal Docker network by its service name.
+  - **Secrets Management:** The PostgreSQL password is passed via Docker secrets (`POSTGRES_PASSWORD_FILE`), not environment variables, preventing leakage via `docker inspect` or logs.
+  - **Least Privilege:** The `app` service drops all Linux capabilities (`cap_drop: ALL`) and prevents privilege escalation (`no-new-privileges:true`).
+  - **Startup Dependency:** `depends_on` with `condition: service_healthy` ensures the app starts only after the database passes its healthcheck.
 
 The malicious XSS payload remains in the database to demonstrate that safe rendering prevents execution even if malicious data is stored.
 
