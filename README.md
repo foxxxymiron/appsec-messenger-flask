@@ -4,7 +4,7 @@
 
 Server-side messenger built with Python and Flask. Part of a self-paced AppSec learning roadmap.
 
-This is the main project of the roadmap, where vulnerabilities are intentionally introduced, exploited, and then mitigated. Stages 1-25 are completed.
+This is the main project of the roadmap, where vulnerabilities are intentionally introduced, exploited, and then mitigated. Stages 1-26 are completed.
 
 ## 🎯 Roadmap Progress
 
@@ -33,6 +33,7 @@ This is the main project of the roadmap, where vulnerabilities are intentionally
 - [x] Stage 23: Secure Git Practices (Documentation)
 - [x] Stage 24: Docker Containerization & Security
 - [x] Stage 25: Docker Compose — Multi-Container Architecture & Network Segmentation
+- [x] Stage 26: SAST — Introduction to Semgrep
 
 ## 📝 Security Writeups
 
@@ -55,6 +56,7 @@ This is the main project of the roadmap, where vulnerabilities are intentionally
 - [Stage 23: Secure Git Practices](writeups/stage-23-git-security.md)
 - [Stage 24: Docker Containerization](writeups/stage-24-docker.md)
 - [Stage 25: Docker Compose](writeups/stage-25-docker-compose.md)
+- [Stage 26: Semgrep Basics](writeups/stage-26-semgrep-basics.md)
 
 👉 [View all PortSwigger labs and external writeups in the appsec-writeups repository](https://github.com/foxxxymiron/appsec-writeups)
 
@@ -72,6 +74,7 @@ Login & Chat Interface
 - HTML5, CSS3, Vanilla JavaScript
 - Docker (containerization)
 - Docker Compose (multi-container orchestration)
+- Semgrep (SAST tool, Stage 26)
 
 ## Features
 
@@ -126,6 +129,7 @@ Login & Chat Interface
 - SQL Injection in `/profile` (Mitigated with parameterized queries).
 - XSStrike Automation on `/search` (Negative Result, protected by Jinja2 output encoding).
 - Insecure Multi-Container Configuration (Mitigated with Docker Compose network segmentation and Docker secrets).
+- SAST Integration: Semgrep is used to demonstrate how static analysis detects SQL injection and command injection. The lab also highlights the limitations of standard rules (false negatives).
 
 ## Limitations (by design)
 
@@ -134,6 +138,7 @@ Login & Chat Interface
 - Client-side validation is for UX only — the server duplicates every check.
 - Messages are broadcast to all users (no private conversations yet).
 - The app continues to use SQLite internally; the PostgreSQL container is used solely to demonstrate multi-container architecture, network isolation, and secure orchestration.
+- Semgrep is used exclusively for educational purposes (Stage 26) and is not integrated into a CI/CD pipeline yet.
 
 ## Project Structure
 
@@ -153,6 +158,10 @@ appsec-messenger-flask/
  ├── README.docker.md                Docker run instructions
  ├── secrets/
  │   └── db_password.txt             PostgreSQL password (not tracked, Stage 25)
+ ├── semgrep-labs/
+ │   ├── vulnerable.py               Sample vulnerable code for Semgrep (Stage 26, not tracked)
+ │   ├── sneaky.py                   Sample code for false-negative test (Stage 26, not tracked)
+ │   └── result.json                 Semgrep output file (Stage 26, not tracked)
  ├── attack/
  │   ├── clickjacking_realisation.html   Clickjacking exploit PoC (Stage 15)
  │   └── xxe_realisation.xml             XXE exploit payload (Stage 16)
@@ -189,7 +198,8 @@ appsec-messenger-flask/
  │       ├── stage-21-sqlmap/        Stage 21 PoC screenshots
  │       ├── xsstriker/              Stage 22 PoC screenshots
  │       ├── docker/                 Stage 24 PoC screenshots
- │       └── docker-compose/         Stage 25 PoC screenshots
+ │       ├── docker-compose/         Stage 25 PoC screenshots
+ │       └── semgrep/                Stage 26 PoC screenshots
  ├── writeups/
  │   ├── stage-6-sqli.md             SQL Injection report (Stage 6)
  │   ├── stage-8-xss.md              Stored XSS report (Stage 8)
@@ -209,7 +219,8 @@ appsec-messenger-flask/
  │   ├── stage-22-xsstrike-negative.md XSStrike Automation report (Stage 22)
  │   ├── stage-23-git-security.md    Secure Git Practices report (Stage 23)
  │   ├── stage-24-docker.md          Docker Containerization report (Stage 24)
- │   └── stage-25-docker-compose.md  Docker Compose report (Stage 25)
+ │   ├── stage-25-docker-compose.md  Docker Compose report (Stage 25)
+ │   └── stage-26-semgrep-basics.md  Semgrep Basics report (Stage 26)
  └── venv/                           (not tracked)
 ```
 
@@ -322,6 +333,7 @@ All vulnerabilities introduced during the roadmap have been patched using best p
   - **Secrets Management:** The PostgreSQL password is passed via Docker secrets (`POSTGRES_PASSWORD_FILE`), not environment variables, preventing leakage via `docker inspect` or logs.
   - **Least Privilege:** The `app` service drops all Linux capabilities (`cap_drop: ALL`) and prevents privilege escalation (`no-new-privileges:true`).
   - **Startup Dependency:** `depends_on` with `condition: service_healthy` ensures the app starts only after the database passes its healthcheck.
+- **SAST Introduction (Stage 26):** Semgrep is used to demonstrate static analysis. Standard rules detected SQL injection but missed command injection, and completely missed a data-flow vulnerability split across two functions. This highlights the importance of custom rules and manual review.
 
 The malicious XSS payload remains in the database to demonstrate that safe rendering prevents execution even if malicious data is stored.
 
