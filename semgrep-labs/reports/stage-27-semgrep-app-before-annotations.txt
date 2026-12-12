@@ -1,0 +1,193 @@
+PS C:\файлы Ms code\appsec-messenger-flask> semgrep scan --config auto app.py
+
+┌──── ○○○ ────┐
+│ Semgrep CLI │
+└─────────────┘
+
+⠋ Loading rules from registry...                                                                                        Scanning 1 file (only git-tracked) with:
+
+✔ Semgrep OSS
+  ✔ Basic security coverage for first-party code vulnerabilities.
+
+✘ Semgrep Code (SAST)
+  ✘ Find and fix vulnerabilities in the code you write with advanced scanning and expert security rules.
+
+✘ Semgrep Supply Chain (SCA)
+  ✘ Find and fix the reachable vulnerabilities in your OSS dependencies.
+
+💎 Get started with all Semgrep products via `semgrep login`.
+✨ Learn more at https://sg.run/cloud.
+
+  ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 100% 0:00:00                                                                 
+
+
+┌──────────────────┐
+│ 14 Code Findings │
+└──────────────────┘
+
+    app.py
+    ❯❱ python.lang.security.audit.dynamic-urllib-use-detected.dynamic-urllib-use-detected
+          ❰❰ Blocking ❱❱
+          Detected a dynamic value being used with urllib. urllib supports 'file://' schemes, so a dynamic
+          value controlled by a malicious actor may allow them to read arbitrary files. Audit uses of urllib
+          calls to ensure user data cannot control the URLs, or consider using the 'requests' library instead.
+          Details: https://sg.run/dKZZ
+
+          177┆ with urllib.request.urlopen(url) as response:
+
+    ❯❱ python.flask.security.audit.directly-returned-format-string.directly-returned-format-string
+          ❰❰ Blocking ❱❱
+          Detected Flask route directly returning a formatted string. This is subject to cross-site scripting
+          if user input can reach the string. Consider using the template engine instead and rendering pages
+          with 'render_template()'.
+          Details: https://sg.run/Zv6o
+
+          187┆ return f"<h1>РЈСЃРїРµС€РЅРѕ! Р’РѕС‚ С‡С‚Рѕ СЃРєР°С‡Р°Р»
+               СЃРµСЂРІРµСЂ:</h1><pre>{content.decode('utf-8', errors='ignore')}</pre><br><a
+               href='/chat'>РќР°Р·Р°Рґ РІ С‡Р°С‚</a>"
+
+    ❯❱ python.django.security.injection.raw-html-format.raw-html-format
+          ❰❰ Blocking ❱❱
+          Detected user input flowing into a manually constructed HTML string. You may be accidentally
+          bypassing secure methods of rendering HTML by manually constructing HTML and this could create a
+          cross-site scripting vulnerability, which could let attackers steal sensitive user data. To be sure
+          this is safe, check that the HTML is rendered safely. Otherwise, use templates
+          (`django.shortcuts.render`) which will safely render HTML instead.
+          Details: https://sg.run/oYj1
+
+          187┆ return f"<h1>РЈСЃРїРµС€РЅРѕ! Р’РѕС‚ С‡С‚Рѕ СЃРєР°С‡Р°Р»
+               СЃРµСЂРІРµСЂ:</h1><pre>{content.decode('utf-8', errors='ignore')}</pre><br><a
+               href='/chat'>РќР°Р·Р°Рґ РІ С‡Р°С‚</a>"
+
+    ❯❱ python.flask.security.injection.raw-html-concat.raw-html-format
+          ❰❰ Blocking ❱❱
+          Detected user input flowing into a manually constructed HTML string. You may be accidentally
+          bypassing secure methods of rendering HTML by manually constructing HTML and this could create a
+          cross-site scripting vulnerability, which could let attackers steal sensitive user data. To be sure
+          this is safe, check that the HTML is rendered safely. Otherwise, use templates
+          (`flask.render_template`) which will safely render HTML instead.
+          Details: https://sg.run/Pb7e
+
+          187┆ return f"<h1>РЈСЃРїРµС€РЅРѕ! Р’РѕС‚ С‡С‚Рѕ СЃРєР°С‡Р°Р»
+               СЃРµСЂРІРµСЂ:</h1><pre>{content.decode('utf-8', errors='ignore')}</pre><br><a
+               href='/chat'>РќР°Р·Р°Рґ РІ С‡Р°С‚</a>"
+
+    ❯❱ python.django.security.injection.raw-html-format.raw-html-format
+          ❰❰ Blocking ❱❱
+          Detected user input flowing into a manually constructed HTML string. You may be accidentally
+          bypassing secure methods of rendering HTML by manually constructing HTML and this could create a
+          cross-site scripting vulnerability, which could let attackers steal sensitive user data. To be sure
+          this is safe, check that the HTML is rendered safely. Otherwise, use templates
+          (`django.shortcuts.render`) which will safely render HTML instead.
+          Details: https://sg.run/oYj1
+
+          286┆ return f"<h1>Р РјРїРѕСЂС‚ СѓСЃРїРµС€РµРЅ</h1><p>Р РјСЏ: {name.text if name is not None
+               else 'РЅРµ РЅР°Р№РґРµРЅРѕ'}</p><a href='/chat'>РќР°Р·Р°Рґ</a>"
+
+    ❯❱ python.flask.security.injection.raw-html-concat.raw-html-format
+          ❰❰ Blocking ❱❱
+          Detected user input flowing into a manually constructed HTML string. You may be accidentally
+          bypassing secure methods of rendering HTML by manually constructing HTML and this could create a
+          cross-site scripting vulnerability, which could let attackers steal sensitive user data. To be sure
+          this is safe, check that the HTML is rendered safely. Otherwise, use templates
+          (`flask.render_template`) which will safely render HTML instead.
+          Details: https://sg.run/Pb7e
+
+          286┆ return f"<h1>Р РјРїРѕСЂС‚ СѓСЃРїРµС€РµРЅ</h1><p>Р РјСЏ: {name.text if name is not None
+               else 'РЅРµ РЅР°Р№РґРµРЅРѕ'}</p><a href='/chat'>РќР°Р·Р°Рґ</a>"
+
+    ❯❱ python.flask.security.audit.directly-returned-format-string.directly-returned-format-string
+          ❰❰ Blocking ❱❱
+          Detected Flask route directly returning a formatted string. This is subject to cross-site scripting
+          if user input can reach the string. Consider using the template engine instead and rendering pages
+          with 'render_template()'.
+          Details: https://sg.run/Zv6o
+
+          306┆ return f'<h3>File: {filename}</h3><img src="/static/{filename}" style="max-width:
+               600px;"><br><a href="/chat">РќР°Р·Р°Рґ</a>'
+
+    ❯❱ python.django.security.injection.raw-html-format.raw-html-format
+          ❰❰ Blocking ❱❱
+          Detected user input flowing into a manually constructed HTML string. You may be accidentally
+          bypassing secure methods of rendering HTML by manually constructing HTML and this could create a
+          cross-site scripting vulnerability, which could let attackers steal sensitive user data. To be sure
+          this is safe, check that the HTML is rendered safely. Otherwise, use templates
+          (`django.shortcuts.render`) which will safely render HTML instead.
+          Details: https://sg.run/oYj1
+
+          306┆ return f'<h3>File: {filename}</h3><img src="/static/{filename}" style="max-width:
+               600px;"><br><a href="/chat">РќР°Р·Р°Рґ</a>'
+
+    ❯❱ python.flask.security.injection.raw-html-concat.raw-html-format
+          ❰❰ Blocking ❱❱
+          Detected user input flowing into a manually constructed HTML string. You may be accidentally
+          bypassing secure methods of rendering HTML by manually constructing HTML and this could create a
+          cross-site scripting vulnerability, which could let attackers steal sensitive user data. To be sure
+          this is safe, check that the HTML is rendered safely. Otherwise, use templates
+          (`flask.render_template`) which will safely render HTML instead.
+          Details: https://sg.run/Pb7e
+
+          306┆ return f'<h3>File: {filename}</h3><img src="/static/{filename}" style="max-width:
+               600px;"><br><a href="/chat">РќР°Р·Р°Рґ</a>'
+
+    ❯❱ python.flask.security.audit.directly-returned-format-string.directly-returned-format-string
+          ❰❰ Blocking ❱❱
+          Detected Flask route directly returning a formatted string. This is subject to cross-site scripting
+          if user input can reach the string. Consider using the template engine instead and rendering pages
+          with 'render_template()'.
+          Details: https://sg.run/Zv6o
+
+          310┆ return f"<h3>File: {filename}</h3><pre>{content}</pre><br><a href='/chat'>РќР°Р·Р°Рґ</a>"
+
+    ❯❱ python.django.security.injection.raw-html-format.raw-html-format
+          ❰❰ Blocking ❱❱
+          Detected user input flowing into a manually constructed HTML string. You may be accidentally
+          bypassing secure methods of rendering HTML by manually constructing HTML and this could create a
+          cross-site scripting vulnerability, which could let attackers steal sensitive user data. To be sure
+          this is safe, check that the HTML is rendered safely. Otherwise, use templates
+          (`django.shortcuts.render`) which will safely render HTML instead.
+          Details: https://sg.run/oYj1
+
+          310┆ return f"<h3>File: {filename}</h3><pre>{content}</pre><br><a href='/chat'>РќР°Р·Р°Рґ</a>"
+
+    ❯❱ python.flask.security.injection.raw-html-concat.raw-html-format
+          ❰❰ Blocking ❱❱
+          Detected user input flowing into a manually constructed HTML string. You may be accidentally
+          bypassing secure methods of rendering HTML by manually constructing HTML and this could create a
+          cross-site scripting vulnerability, which could let attackers steal sensitive user data. To be sure
+          this is safe, check that the HTML is rendered safely. Otherwise, use templates
+          (`flask.render_template`) which will safely render HTML instead.
+          Details: https://sg.run/Pb7e
+
+          310┆ return f"<h3>File: {filename}</h3><pre>{content}</pre><br><a href='/chat'>РќР°Р·Р°Рґ</a>"
+
+    ❯❱ python.flask.security.audit.app-run-param-config.avoid_app_run_with_bad_host
+          ❰❰ Blocking ❱❱
+          Running flask app with host 0.0.0.0 could expose the server publicly.
+          Details: https://sg.run/eLby
+
+          404┆ app.run(debug=False, use_reloader=False, host='0.0.0.0')
+
+    ❯❱ python.flask.security.audit.app-run-security-config.avoid_using_app_run_directly
+          ❰❰ Blocking ❱❱
+          top-level app.run(...) is ignored by flask. Consider putting app.run(...) behind a guard, like
+          inside a function
+          Details: https://sg.run/vz5b
+
+          404┆ app.run(debug=False, use_reloader=False, host='0.0.0.0')
+
+
+
+┌──────────────┐
+│ Scan Summary │
+└──────────────┘
+✅ Scan completed successfully.
+ • Findings: 14 (14 blocking)
+ • Rules run: 290
+ • Targets scanned: 1
+ • Parsed lines: ~100.0%
+ • No ignore information available
+Ran 290 rules on 1 file: 14 findings.
+💎 Missed out on 1895 pro rules since you aren't logged in!
+⚡ Supercharge Semgrep OSS when you create a free account at https://sg.run/rules.
+PS C:\файлы Ms code\appsec-messenger-flask>
