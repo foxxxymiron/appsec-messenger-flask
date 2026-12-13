@@ -4,7 +4,7 @@
 
 Server-side messenger built with Python and Flask. Part of a self-paced AppSec learning roadmap.
 
-This is the main project of the roadmap, where vulnerabilities are intentionally introduced, exploited, and then mitigated. Stages 1-27 are completed.
+This is the main project of the roadmap, where vulnerabilities are intentionally introduced, exploited, and then mitigated. Stages 1-28 are completed.
 
 ## 🎯 Roadmap Progress
 
@@ -35,6 +35,7 @@ This is the main project of the roadmap, where vulnerabilities are intentionally
 - [x] Stage 25: Docker Compose — Multi-Container Architecture & Network Segmentation
 - [x] Stage 26: SAST — Introduction to Semgrep
 - [x] Stage 27: SAST — Triage and Annotation
+- [x] Stage 28: SAST — Writing Custom Semgrep Rules
 
 ## 📝 Security Writeups
 
@@ -59,6 +60,7 @@ This is the main project of the roadmap, where vulnerabilities are intentionally
 - [Stage 25: Docker Compose](writeups/stage-25-docker-compose.md)
 - [Stage 26: Semgrep Basics](writeups/stage-26-semgrep-basics.md)
 - [Stage 27: Semgrep Annotation](writeups/stage-27-semgrep-annotation.md)
+- [Stage 28: Semgrep Custom Rules](writeups/stage-28-semgrep-custom-rules.md)
 
 👉 [View all PortSwigger labs and external writeups in the appsec-writeups repository](https://github.com/foxxxymiron/appsec-writeups)
 
@@ -76,7 +78,7 @@ Login & Chat Interface
 - HTML5, CSS3, Vanilla JavaScript
 - Docker (containerization)
 - Docker Compose (multi-container orchestration)
-- Semgrep (SAST tool, Stage 26–27)
+- Semgrep (SAST tool, Stage 26–28)
 
 ## Features
 
@@ -133,6 +135,7 @@ Login & Chat Interface
 - Insecure Multi-Container Configuration (Mitigated with Docker Compose network segmentation and Docker secrets).
 - SAST Integration: Semgrep is used to demonstrate how static analysis detects SQL injection and command injection. The lab also highlights the limitations of standard rules (false negatives).
 - SAST Annotation: False positives were triaged and annotated with `# nosemgrep` to suppress noise while maintaining security controls.
+- SAST Custom Rules: Custom YAML rules were written to detect project-specific anti-patterns (SQL f-string concatenation and manual HTML construction), reducing reliance on standard rules and annotations.
 
 ## Limitations (by design)
 
@@ -141,7 +144,7 @@ Login & Chat Interface
 - Client-side validation is for UX only — the server duplicates every check.
 - Messages are broadcast to all users (no private conversations yet).
 - The app continues to use SQLite internally; the PostgreSQL container is used solely to demonstrate multi-container architecture, network isolation, and secure orchestration.
-- Semgrep is used exclusively for educational purposes (Stage 26–27) and is not integrated into a CI/CD pipeline yet.
+- Semgrep is used exclusively for educational purposes (Stage 26–28) and is not integrated into a CI/CD pipeline yet.
 
 ## Project Structure
 
@@ -165,9 +168,14 @@ appsec-messenger-flask/
  │   ├── vulnerable.py               Sample vulnerable code for Semgrep (Stage 26, not tracked)
  │   ├── sneaky.py                   Sample code for false-negative test (Stage 26, not tracked)
  │   ├── result.json                 Semgrep output file (Stage 26, not tracked)
+ │   ├── custom-rules/
+ │   │   ├── rules.yml               Custom Semgrep rules (Stage 28)
+ │   │   └── test_custom.py          Test file for custom rules (Stage 28)
  │   └── reports/
  │       ├── stage-27-semgrep-app-before-annotations.txt
- │       └── stage-27-semgrep-app-after-annotations.txt
+ │       ├── stage-27-semgrep-app-after-annotations.txt
+ │       ├── stage-28-semgrep-custom-test.txt
+ │       └── stage-28-semgrep-custom-app.txt
  ├── attack/
  │   ├── clickjacking_realisation.html   Clickjacking exploit PoC (Stage 15)
  │   └── xxe_realisation.xml             XXE exploit payload (Stage 16)
@@ -205,7 +213,7 @@ appsec-messenger-flask/
  │       ├── xsstriker/              Stage 22 PoC screenshots
  │       ├── docker/                 Stage 24 PoC screenshots
  │       ├── docker-compose/         Stage 25 PoC screenshots
- │       └── semgrep/                Stage 26-27 PoC screenshots
+ │       └── semgrep/                Stage 26-28 PoC screenshots
  ├── writeups/
  │   ├── stage-6-sqli.md             SQL Injection report (Stage 6)
  │   ├── stage-8-xss.md              Stored XSS report (Stage 8)
@@ -227,7 +235,8 @@ appsec-messenger-flask/
  │   ├── stage-24-docker.md          Docker Containerization report (Stage 24)
  │   ├── stage-25-docker-compose.md  Docker Compose report (Stage 25)
  │   ├── stage-26-semgrep-basics.md  Semgrep Basics report (Stage 26)
- │   └── stage-27-semgrep-annotation.md Semgrep Annotation report (Stage 27)
+ │   ├── stage-27-semgrep-annotation.md Semgrep Annotation report (Stage 27)
+ │   └── stage-28-semgrep-custom-rules.md Semgrep Custom Rules report (Stage 28)
  └── venv/                           (not tracked)
 ```
 
@@ -342,6 +351,7 @@ All vulnerabilities introduced during the roadmap have been patched using best p
   - **Startup Dependency:** `depends_on` with `condition: service_healthy` ensures the app starts only after the database passes its healthcheck.
 - **SAST Introduction (Stage 26):** Semgrep is used to demonstrate static analysis. Standard rules detected SQL injection but missed command injection, and completely missed a data-flow vulnerability split across two functions. This highlights the importance of custom rules and manual review.
 - **SAST Triage (Stage 27):** Semgrep generated 14 false positives on the application code. These were manually triaged and annotated with `# nosemgrep` to suppress noise while confirming that the underlying security controls were already in place.
+- **SAST Custom Rules (Stage 28):** Wrote two custom Semgrep rules on YAML. The SQL rule detects unsafe f-string usage in `execute()` calls while ignoring parameterized queries. The HTML rule detects manual HTML construction via `return f"..."`. Both rules were tested against sample code and applied to the real application code, demonstrating their precision and usefulness for CI/CD integration.
 
 The malicious XSS payload remains in the database to demonstrate that safe rendering prevents execution even if malicious data is stored.
 

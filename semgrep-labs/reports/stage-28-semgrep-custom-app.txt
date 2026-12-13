@@ -1,0 +1,86 @@
+PS C:\файлы Ms code\appsec-messenger-flask> semgrep scan --config semgrep-labs/custom-rules/rules.yml --disable-nosem app.py
+
+┌──── ○○○ ────┐
+│ Semgrep CLI │
+└─────────────┘
+
+Scanning 1 file (only git-tracked) with 2 Code rules:
+
+  CODE RULES
+  Scanning 1 file with 2 python rules.
+
+  SUPPLY CHAIN RULES
+
+  No rules to run.
+
+
+  PROGRESS
+
+  ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 100% 0:00:00
+
+
+┌──────────────────┐
+│ 10 Code Findings │
+└──────────────────┘
+
+    app.py
+    ❯❱ semgrep-labs.custom-rules.custom-python-flask-html-fstring
+          ❰❰ Blocking ❱❱
+          Manual HTML construction via f-string detected. Use render_template() to prevent XSS.
+
+          184┆ return f'<h1>РЈСЃРїРµС€РЅРѕ!</h1><img src="/static/img/avatar.jpg" style="max-width:
+               300px;"><br><a href="/chat">РќР°Р·Р°Рґ РІ С‡Р°С‚</a>'
+            ⋮┆----------------------------------------
+          188┆ return f"<h1>РЈСЃРїРµС€РЅРѕ! Р’РѕС‚ С‡С‚Рѕ СЃРєР°С‡Р°Р»
+               СЃРµСЂРІРµСЂ:</h1><pre>{content.decode('utf-8', errors='ignore')}</pre><br><a
+               href='/chat'>РќР°Р·Р°Рґ РІ С‡Р°С‚</a>"
+            ⋮┆----------------------------------------
+          191┆ return f"РћС€РёР±РєР°: {e}"
+            ⋮┆----------------------------------------
+          237┆ return f"""
+          238┆ <h1>РљРѕС€РµР»РµРє</h1>
+          239┆ <p>Р’Р°С€ Р±Р°Р»Р°РЅСЃ: {user['coins']} РјРѕРЅРµС‚</p>
+          240┆ <form method="POST">
+          241┆     <input type="text" name="recipient" placeholder="РљРѕРјСѓ (Р»РѕРіРёРЅ)">
+          242┆     <input type="number" name="amount" placeholder="РЎСѓРјРјР°">
+          243┆     <button type="submit">РџРµСЂРµРІРµСЃС‚Рё</button>
+          244┆ </form>
+          245┆ <p><a href="/chat">Р’РµСЂРЅСѓС‚СЊСЃСЏ РІ С‡Р°С‚</a></p>
+          246┆ """
+            ⋮┆----------------------------------------
+          248┆ return f"""
+          249┆ <h1>РљРѕС€РµР»РµРє</h1>
+          250┆ <p>Р’Р°С€ Р±Р°Р»Р°РЅСЃ: {user['coins']} РјРѕРЅРµС‚</p>
+          251┆ <form method="POST">
+          252┆     <input type="text" name="recipient" placeholder="РљРѕРјСѓ (Р»РѕРіРёРЅ)">
+          253┆     <input type="number" name="amount" placeholder="РЎСѓРјРјР°">
+          254┆     <button type="submit">РџРµСЂРµРІРµСЃС‚Рё</button>
+          255┆ </form>
+          256┆ <p><a href="/chat">Р’РµСЂРЅСѓС‚СЊСЃСЏ РІ С‡Р°С‚</a></p>
+          257┆ """
+            ⋮┆----------------------------------------
+          288┆ return f"<h1>Р�РјРїРѕСЂС‚ СѓСЃРїРµС€РµРЅ</h1><p>Р�РјСЏ: {name.text if name is not None
+               else 'РЅРµ РЅР°Р№РґРµРЅРѕ'}</p><a href='/chat'>РќР°Р·Р°Рґ</a>"
+            ⋮┆----------------------------------------
+          290┆ return f"РћС€РёР±РєР° РїР°СЂСЃРёРЅРіР°: {e}"
+            ⋮┆----------------------------------------
+          309┆ return f'<h3>File: {filename}</h3><img src="/static/{filename}" style="max-width:
+               600px;"><br><a href="/chat">РќР°Р·Р°Рґ</a>'
+            ⋮┆----------------------------------------
+          314┆ return f"<h3>File: {filename}</h3><pre>{content}</pre><br><a href='/chat'>РќР°Р·Р°Рґ</a>"
+            ⋮┆----------------------------------------
+          317┆ return f"РћС€РёР±РєР°: {e}"
+
+
+
+┌──────────────┐
+│ Scan Summary │
+└──────────────┘
+✅ Scan completed successfully.
+ • Findings: 10 (10 blocking)
+ • Rules run: 2
+ • Targets scanned: 1
+ • Parsed lines: ~100.0%
+ • No ignore information available
+Ran 2 rules on 1 file: 10 findings.
+PS C:\файлы Ms code\appsec-messenger-flask>
