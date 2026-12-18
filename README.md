@@ -4,7 +4,7 @@
 
 Server-side messenger built with Python and Flask. Part of a self-paced AppSec learning roadmap.
 
-This is the main project of the roadmap, where vulnerabilities are intentionally introduced, exploited, and then mitigated. Stages 1-30 are completed.
+This is the main project of the roadmap, where vulnerabilities are intentionally introduced, exploited, and then mitigated. Stages 1-31 are completed.
 
 ## 🎯 Roadmap Progress
 
@@ -38,6 +38,7 @@ This is the main project of the roadmap, where vulnerabilities are intentionally
 - [x] Stage 28: SAST — Writing Custom Semgrep Rules
 - [x] Stage 29: DAST — Modifying HTTP Requests with Burp Suite
 - [x] Stage 30: DAST — OWASP ZAP Scanning and Alert Analysis
+- [x] Stage 31: DAST — OWASP ZAP in Docker Container
 
 ## 📝 Security Writeups
 
@@ -65,6 +66,7 @@ This is the main project of the roadmap, where vulnerabilities are intentionally
 - [Stage 28: Semgrep Custom Rules](writeups/stage-28-semgrep-custom-rules.md)
 - [Stage 29: Burp Suite HTTP Modification](writeups/stage-29-burp-http-modification.md)
 - [Stage 30: OWASP ZAP Scanning](writeups/stage-30-zap-scanning.md)
+- [Stage 31: OWASP ZAP in Docker](writeups/stage-31-zap-container.md)
 
 👉 [View all PortSwigger labs and external writeups in the appsec-writeups repository](https://github.com/foxxxymiron/appsec-writeups-part1)
 
@@ -84,7 +86,7 @@ Login & Chat Interface
 - Docker Compose (multi-container orchestration)
 - Semgrep (SAST tool, Stage 26–28)
 - Burp Suite (DAST tool, Stage 29)
-- OWASP ZAP (DAST tool, Stage 30)
+- OWASP ZAP (DAST tool, Stage 30–31)
 
 ## Features
 
@@ -144,6 +146,7 @@ Login & Chat Interface
 - SAST Custom Rules: Custom YAML rules were written to detect project-specific anti-patterns (SQL f-string concatenation and manual HTML construction), reducing reliance on standard rules and annotations.
 - DAST Integration (Burp): Burp Suite is used to intercept and modify HTTP requests, demonstrating that any client-side data can be tampered before reaching the server.
 - DAST Integration (ZAP): OWASP ZAP performed an automated scan. Alerts included CSP configuration gaps, missing X-Content-Type-Options, server version disclosure, and a false-positive CSRF alert. The scan was limited to public routes because authentication was not configured.
+- DAST Containerization (ZAP): ZAP was deployed as a Docker service alongside the application. Baseline scan ran via `zap-baseline.py` against `http://app:5000` (service name). Result: 6 WARN-NEW, 55 PASS, 0 FAIL. The report was saved to a mounted volume.
 
 ## Limitations (by design)
 
@@ -154,7 +157,7 @@ Login & Chat Interface
 - The app continues to use SQLite internally; the PostgreSQL container is used solely to demonstrate multi-container architecture, network isolation, and secure orchestration.
 - Semgrep is used exclusively for educational purposes (Stage 26–28) and is not integrated into a CI/CD pipeline yet.
 - Burp Suite is used for manual testing (Stage 29) and is not integrated into an automated pipeline.
-- ZAP was run without authentication (Stage 30), so protected routes were not scanned. Authenticated scanning requires Context configuration.
+- ZAP was run without authentication (Stage 30–31), so protected routes were not scanned. Authenticated scanning requires Context configuration.
 
 ## Project Structure
 
@@ -170,10 +173,12 @@ appsec-messenger-flask/
  ├── app.db                          SQLite database (not tracked)
  ├── Dockerfile                      Docker build instructions
  ├── .dockerignore                   Docker context exclusions
- ├── docker-compose.yml              Multi-container orchestration (Stage 25)
+ ├── docker-compose.yml              Multi-container orchestration (Stage 25, 31)
  ├── README.docker.md                Docker run instructions
  ├── secrets/
  │   └── db_password.txt             PostgreSQL password (not tracked, Stage 25)
+ ├── zap-reports/
+ │   └── zap-report.html             ZAP HTML report (Stage 31)
  ├── semgrep-labs/
  │   ├── vulnerable.py               Sample vulnerable code for Semgrep (Stage 26, not tracked)
  │   ├── sneaky.py                   Sample code for false-negative test (Stage 26, not tracked)
@@ -225,7 +230,7 @@ appsec-messenger-flask/
  │       ├── docker-compose/         Stage 25 PoC screenshots
  │       ├── semgrep/                Stage 26–28 PoC screenshots
  │       ├── burp-suite/             Stage 29 PoC screenshots
- │       └── owasp-zap/              Stage 30 PoC screenshots
+ │       └── owasp-zap/              Stage 30–31 PoC screenshots
  ├── writeups/
  │   ├── stage-6-sqli.md             SQL Injection report (Stage 6)
  │   ├── stage-8-xss.md              Stored XSS report (Stage 8)
@@ -250,7 +255,8 @@ appsec-messenger-flask/
  │   ├── stage-27-semgrep-annotation.md Semgrep Annotation report (Stage 27)
  │   ├── stage-28-semgrep-custom-rules.md Semgrep Custom Rules report (Stage 28)
  │   ├── stage-29-burp-http-modification.md Burp Suite HTTP Modification report (Stage 29)
- │   └── stage-30-zap-scanning.md    OWASP ZAP Scanning report (Stage 30)
+ │   ├── stage-30-zap-scanning.md    OWASP ZAP Scanning report (Stage 30)
+ │   └── stage-31-zap-container.md   OWASP ZAP in Docker report (Stage 31)
  └── venv/                           (not tracked)
 ```
 
@@ -319,7 +325,7 @@ Docker Hub Repository: [foxxxymiron/appsec-messenger](https://hub.docker.com/r/f
 
 ### Alternative: Run with Docker Compose
 
-To run the application alongside a PostgreSQL container with network segmentation and secure secrets:
+To run the application alongside a PostgreSQL container with network segmentation, secure secrets, and a ZAP scanner:
 
 1. Ensure you have a `secrets/db_password.txt` file with the password (excluded from Git).
 2. Start the services:
@@ -368,6 +374,7 @@ All vulnerabilities introduced during the roadmap have been patched using best p
 - **SAST Custom Rules (Stage 28):** Wrote two custom Semgrep rules on YAML. The SQL rule detects unsafe f-string usage in `execute()` calls while ignoring parameterized queries. The HTML rule detects manual HTML construction via `return f"..."`. Both rules were tested against sample code and applied to the real application code, demonstrating their precision and usefulness for CI/CD integration.
 - **DAST with Burp Suite (Stage 29):** Intercepted and modified a `POST /api/messages` request using Burp Repeater, demonstrating that client-side data can be tampered before reaching the server. Confirmed the principle that all validation and authorization must be enforced on the server side.
 - **DAST with OWASP ZAP (Stage 30):** Ran an automated scan. Found incomplete CSP directives, missing `X-Content-Type-Options`, and server version disclosure. A CSRF alert on the registration form was marked as a false positive. The scan covered only public routes because authentication was not configured.
+- **DAST with OWASP ZAP in Docker (Stage 31):** Deployed ZAP as a Docker service. Ran `zap-baseline.py` against `http://app:5000` (service name). Result: 6 WARN-NEW, 55 PASS, 0 FAIL. The report was saved to a mounted volume (`zap-reports/`). The `--autooff` and `-P 8080` flags were used to work around ZAP Docker quirks.
 
 The malicious XSS payload remains in the database to demonstrate that safe rendering prevents execution even if malicious data is stored.
 
