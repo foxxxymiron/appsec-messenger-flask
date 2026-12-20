@@ -4,7 +4,7 @@
 
 Server-side messenger built with Python and Flask. Part of a self-paced AppSec learning roadmap.
 
-This is the main project of the roadmap, where vulnerabilities are intentionally introduced, exploited, and then mitigated. Stages 1-31 are completed.
+This is the main project of the roadmap, where vulnerabilities are intentionally introduced, exploited, and then mitigated. Stages 1-32 are completed.
 
 ## 🎯 Roadmap Progress
 
@@ -39,6 +39,7 @@ This is the main project of the roadmap, where vulnerabilities are intentionally
 - [x] Stage 29: DAST — Modifying HTTP Requests with Burp Suite
 - [x] Stage 30: DAST — OWASP ZAP Scanning and Alert Analysis
 - [x] Stage 31: DAST — OWASP ZAP in Docker Container
+- [x] Stage 32: DAST — OWASP ZAP Report Analysis
 
 ## 📝 Security Writeups
 
@@ -67,6 +68,7 @@ This is the main project of the roadmap, where vulnerabilities are intentionally
 - [Stage 29: Burp Suite HTTP Modification](writeups/stage-29-burp-http-modification.md)
 - [Stage 30: OWASP ZAP Scanning](writeups/stage-30-zap-scanning.md)
 - [Stage 31: OWASP ZAP in Docker](writeups/stage-31-zap-container.md)
+- [Stage 32: OWASP ZAP Report Analysis](writeups/stage-32-zap-report-analysis.md)
 
 👉 [View all PortSwigger labs and external writeups in the appsec-writeups repository](https://github.com/foxxxymiron/appsec-writeups-part1)
 
@@ -86,7 +88,7 @@ Login & Chat Interface
 - Docker Compose (multi-container orchestration)
 - Semgrep (SAST tool, Stage 26–28)
 - Burp Suite (DAST tool, Stage 29)
-- OWASP ZAP (DAST tool, Stage 30–31)
+- OWASP ZAP (DAST tool, Stage 30–32)
 
 ## Features
 
@@ -147,6 +149,7 @@ Login & Chat Interface
 - DAST Integration (Burp): Burp Suite is used to intercept and modify HTTP requests, demonstrating that any client-side data can be tampered before reaching the server.
 - DAST Integration (ZAP): OWASP ZAP performed an automated scan. Alerts included CSP configuration gaps, missing X-Content-Type-Options, server version disclosure, and a false-positive CSRF alert. The scan was limited to public routes because authentication was not configured.
 - DAST Containerization (ZAP): ZAP was deployed as a Docker service alongside the application. Baseline scan ran via `zap-baseline.py` against `http://app:5000` (service name). Result: 6 WARN-NEW, 55 PASS, 0 FAIL. The report was saved to a mounted volume.
+- DAST Report Analysis: Analyzed the ZAP HTML report from Stage 31 and triaged 6 WARN-NEW alerts. Recommended header hardening (X-Content-Type-Options, CSP), custom error handling, and hiding the Server header. CSRF alert on registration/login forms was marked as a false positive.
 
 ## Limitations (by design)
 
@@ -157,7 +160,8 @@ Login & Chat Interface
 - The app continues to use SQLite internally; the PostgreSQL container is used solely to demonstrate multi-container architecture, network isolation, and secure orchestration.
 - Semgrep is used exclusively for educational purposes (Stage 26–28) and is not integrated into a CI/CD pipeline yet.
 - Burp Suite is used for manual testing (Stage 29) and is not integrated into an automated pipeline.
-- ZAP was run without authentication (Stage 30–31), so protected routes were not scanned. Authenticated scanning requires Context configuration.
+- ZAP was run without authentication (Stage 30–32), so protected routes were not scanned. Authenticated scanning requires Context configuration.
+- Stage 32 recommendations are deferred to the hardening stages (43–44); no code changes were made.
 
 ## Project Structure
 
@@ -178,7 +182,8 @@ appsec-messenger-flask/
  ├── secrets/
  │   └── db_password.txt             PostgreSQL password (not tracked, Stage 25)
  ├── zap-reports/
- │   └── zap-report.html             ZAP HTML report (Stage 31)
+ │   ├── zap-report.html             ZAP HTML report (Stage 31)
+ │   └── zap.yaml                    ZAP automation plan (Stage 31)
  ├── semgrep-labs/
  │   ├── vulnerable.py               Sample vulnerable code for Semgrep (Stage 26, not tracked)
  │   ├── sneaky.py                   Sample code for false-negative test (Stage 26, not tracked)
@@ -256,7 +261,8 @@ appsec-messenger-flask/
  │   ├── stage-28-semgrep-custom-rules.md Semgrep Custom Rules report (Stage 28)
  │   ├── stage-29-burp-http-modification.md Burp Suite HTTP Modification report (Stage 29)
  │   ├── stage-30-zap-scanning.md    OWASP ZAP Scanning report (Stage 30)
- │   └── stage-31-zap-container.md   OWASP ZAP in Docker report (Stage 31)
+ │   ├── stage-31-zap-container.md   OWASP ZAP in Docker report (Stage 31)
+ │   └── stage-32-zap-report-analysis.md OWASP ZAP Report Analysis report (Stage 32)
  └── venv/                           (not tracked)
 ```
 
@@ -375,6 +381,7 @@ All vulnerabilities introduced during the roadmap have been patched using best p
 - **DAST with Burp Suite (Stage 29):** Intercepted and modified a `POST /api/messages` request using Burp Repeater, demonstrating that client-side data can be tampered before reaching the server. Confirmed the principle that all validation and authorization must be enforced on the server side.
 - **DAST with OWASP ZAP (Stage 30):** Ran an automated scan. Found incomplete CSP directives, missing `X-Content-Type-Options`, and server version disclosure. A CSRF alert on the registration form was marked as a false positive. The scan covered only public routes because authentication was not configured.
 - **DAST with OWASP ZAP in Docker (Stage 31):** Deployed ZAP as a Docker service. Ran `zap-baseline.py` against `http://app:5000` (service name). Result: 6 WARN-NEW, 55 PASS, 0 FAIL. The report was saved to a mounted volume (`zap-reports/`). The `--autooff` and `-P 8080` flags were used to work around ZAP Docker quirks.
+- **DAST Report Analysis (Stage 32):** Analyzed `zap-report.html` and triaged 6 WARN-NEW alerts. Real issues: missing `X-Content-Type-Options`, incomplete CSP, server version leak, 500 error disclosure on `/login`. False positive: CSRF tokens on registration/login forms (state-changing routes already protected). Recommendations deferred to hardening stages (43–44).
 
 The malicious XSS payload remains in the database to demonstrate that safe rendering prevents execution even if malicious data is stored.
 
