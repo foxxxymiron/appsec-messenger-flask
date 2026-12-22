@@ -4,7 +4,7 @@
 
 Server-side messenger built with Python and Flask. Part of a self-paced AppSec learning roadmap.
 
-This is the main project of the roadmap, where vulnerabilities are intentionally introduced, exploited, and then mitigated. Stages 1-32 are completed.
+This is the main project of the roadmap, where vulnerabilities are intentionally introduced, exploited, and then mitigated. Stages 1-33 are completed.
 
 ## 🎯 Roadmap Progress
 
@@ -40,6 +40,7 @@ This is the main project of the roadmap, where vulnerabilities are intentionally
 - [x] Stage 30: DAST — OWASP ZAP Scanning and Alert Analysis
 - [x] Stage 31: DAST — OWASP ZAP in Docker Container
 - [x] Stage 32: DAST — OWASP ZAP Report Analysis
+- [x] Stage 33: DAST — OAST Integration with ZAP
 
 ## 📝 Security Writeups
 
@@ -69,6 +70,7 @@ This is the main project of the roadmap, where vulnerabilities are intentionally
 - [Stage 30: OWASP ZAP Scanning](writeups/stage-30-zap-scanning.md)
 - [Stage 31: OWASP ZAP in Docker](writeups/stage-31-zap-container.md)
 - [Stage 32: OWASP ZAP Report Analysis](writeups/stage-32-zap-report-analysis.md)
+- [Stage 33: OAST Integration with ZAP](writeups/stage-33-oast-zap.md)
 
 👉 [View all PortSwigger labs and external writeups in the appsec-writeups repository](https://github.com/foxxxymiron/appsec-writeups-part1)
 
@@ -88,7 +90,8 @@ Login & Chat Interface
 - Docker Compose (multi-container orchestration)
 - Semgrep (SAST tool, Stage 26–28)
 - Burp Suite (DAST tool, Stage 29)
-- OWASP ZAP (DAST tool, Stage 30–32)
+- OWASP ZAP (DAST tool, Stage 30–33)
+- Interactsh (OAST, Stage 33)
 
 ## Features
 
@@ -150,6 +153,7 @@ Login & Chat Interface
 - DAST Integration (ZAP): OWASP ZAP performed an automated scan. Alerts included CSP configuration gaps, missing X-Content-Type-Options, server version disclosure, and a false-positive CSRF alert. The scan was limited to public routes because authentication was not configured.
 - DAST Containerization (ZAP): ZAP was deployed as a Docker service alongside the application. Baseline scan ran via `zap-baseline.py` against `http://app:5000` (service name). Result: 6 WARN-NEW, 55 PASS, 0 FAIL. The report was saved to a mounted volume.
 - DAST Report Analysis: Analyzed the ZAP HTML report from Stage 31 and triaged 6 WARN-NEW alerts. Recommended header hardening (X-Content-Type-Options, CSP), custom error handling, and hiding the Server header. CSRF alert on registration/login forms was marked as a false positive.
+- DAST OAST Integration: Configured Interactsh in ZAP, verified OAST listener via browser callback and egress check. Ran authenticated Active Scan with an active HTTP session. No application OOB callbacks were recorded; blind SSRF/XXE/command injection/SQLi were not confirmed on the covered surface.
 
 ## Limitations (by design)
 
@@ -160,8 +164,8 @@ Login & Chat Interface
 - The app continues to use SQLite internally; the PostgreSQL container is used solely to demonstrate multi-container architecture, network isolation, and secure orchestration.
 - Semgrep is used exclusively for educational purposes (Stage 26–28) and is not integrated into a CI/CD pipeline yet.
 - Burp Suite is used for manual testing (Stage 29) and is not integrated into an automated pipeline.
-- ZAP was run without authentication (Stage 30–32), so protected routes were not scanned. Authenticated scanning requires Context configuration.
-- Stage 32 recommendations are deferred to the hardening stages (43–44); no code changes were made.
+- ZAP was run with an authenticated session (Stage 33), but blind OAST sinks were not confirmed on the covered surface. The rate limiter on `/login` was temporarily disabled during scanning; it must be re-enabled afterward.
+- Stage 32 recommendations are deferred to the hardening stages (43–44); no code changes were made for header hardening.
 
 ## Project Structure
 
@@ -183,7 +187,8 @@ appsec-messenger-flask/
  │   └── db_password.txt             PostgreSQL password (not tracked, Stage 25)
  ├── zap-reports/
  │   ├── zap-report.html             ZAP HTML report (Stage 31)
- │   └── zap.yaml                    ZAP automation plan (Stage 31)
+ │   ├── zap.yaml                    ZAP automation plan (Stage 31)
+ │   └── stage-33-zap-oast-report.html ZAP HTML report (Stage 33)
  ├── semgrep-labs/
  │   ├── vulnerable.py               Sample vulnerable code for Semgrep (Stage 26, not tracked)
  │   ├── sneaky.py                   Sample code for false-negative test (Stage 26, not tracked)
@@ -235,7 +240,7 @@ appsec-messenger-flask/
  │       ├── docker-compose/         Stage 25 PoC screenshots
  │       ├── semgrep/                Stage 26–28 PoC screenshots
  │       ├── burp-suite/             Stage 29 PoC screenshots
- │       └── owasp-zap/              Stage 30–31 PoC screenshots
+ │       └── owasp-zap/              Stage 30–33 PoC screenshots
  ├── writeups/
  │   ├── stage-6-sqli.md             SQL Injection report (Stage 6)
  │   ├── stage-8-xss.md              Stored XSS report (Stage 8)
@@ -262,7 +267,8 @@ appsec-messenger-flask/
  │   ├── stage-29-burp-http-modification.md Burp Suite HTTP Modification report (Stage 29)
  │   ├── stage-30-zap-scanning.md    OWASP ZAP Scanning report (Stage 30)
  │   ├── stage-31-zap-container.md   OWASP ZAP in Docker report (Stage 31)
- │   └── stage-32-zap-report-analysis.md OWASP ZAP Report Analysis report (Stage 32)
+ │   ├── stage-32-zap-report-analysis.md OWASP ZAP Report Analysis report (Stage 32)
+ │   └── stage-33-oast-zap.md        OAST Integration with ZAP report (Stage 33)
  └── venv/                           (not tracked)
 ```
 
@@ -382,6 +388,7 @@ All vulnerabilities introduced during the roadmap have been patched using best p
 - **DAST with OWASP ZAP (Stage 30):** Ran an automated scan. Found incomplete CSP directives, missing `X-Content-Type-Options`, and server version disclosure. A CSRF alert on the registration form was marked as a false positive. The scan covered only public routes because authentication was not configured.
 - **DAST with OWASP ZAP in Docker (Stage 31):** Deployed ZAP as a Docker service. Ran `zap-baseline.py` against `http://app:5000` (service name). Result: 6 WARN-NEW, 55 PASS, 0 FAIL. The report was saved to a mounted volume (`zap-reports/`). The `--autooff` and `-P 8080` flags were used to work around ZAP Docker quirks.
 - **DAST Report Analysis (Stage 32):** Analyzed `zap-report.html` and triaged 6 WARN-NEW alerts. Real issues: missing `X-Content-Type-Options`, incomplete CSP, server version leak, 500 error disclosure on `/login`. False positive: CSRF tokens on registration/login forms (state-changing routes already protected). Recommendations deferred to hardening stages (43–44).
+- **DAST OAST Integration (Stage 33):** Configured Interactsh in ZAP, verified OAST listener via browser callback and egress check. Ran authenticated Active Scan with an active HTTP session. No application OOB callbacks were recorded; blind SSRF/XXE/command injection/SQLi were not confirmed on the covered surface.
 
 The malicious XSS payload remains in the database to demonstrate that safe rendering prevents execution even if malicious data is stored.
 
@@ -389,6 +396,7 @@ The malicious XSS payload remains in the database to demonstrate that safe rende
 
 - Client-side validation is intended for UX only — it can be bypassed via DevTools. Real validation is implemented on the server (see `app.py`). This is the core principle of AppSec: never trust the client.
 - Security headers like `HttpOnly` cookies, safe DOM rendering, and frame-embedding restrictions provide Defense in Depth against session hijacking, XSS, and Clickjacking.
+- Rate limiter on `/login` was temporarily disabled during Stage 33 scanning; it must be re-enabled afterward.
 
 ## Author
 
