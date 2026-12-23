@@ -4,7 +4,7 @@
 
 Server-side messenger built with Python and Flask. Part of a self-paced AppSec learning roadmap.
 
-This is the main project of the roadmap, where vulnerabilities are intentionally introduced, exploited, and then mitigated. Stages 1-34 are completed.
+This is the main project of the roadmap, where vulnerabilities are intentionally introduced, exploited, and then mitigated. Stages 1-35 are completed.
 
 ## 🎯 Roadmap Progress
 
@@ -42,6 +42,7 @@ This is the main project of the roadmap, where vulnerabilities are intentionally
 - [x] Stage 32: DAST — OWASP ZAP Report Analysis
 - [x] Stage 33: DAST — OAST Integration with ZAP
 - [x] Stage 34: DAST — Introduction to Nuclei
+- [x] Stage 35: DAST — Nuclei Report Analysis
 
 ## 📝 Security Writeups
 
@@ -73,6 +74,7 @@ This is the main project of the roadmap, where vulnerabilities are intentionally
 - [Stage 32: OWASP ZAP Report Analysis](writeups/stage-32-zap-report-analysis.md)
 - [Stage 33: OAST Integration with ZAP](writeups/stage-33-oast-zap.md)
 - [Stage 34: Introduction to Nuclei](writeups/stage-34-nuclei.md)
+- [Stage 35: Nuclei Report Analysis](writeups/stage-35-nuclei-report-analysis.md)
 
 👉 [View all PortSwigger labs and external writeups in the appsec-writeups repository](https://github.com/foxxxymiron/appsec-writeups-part1)
 
@@ -94,7 +96,7 @@ Login & Chat Interface
 - Burp Suite (DAST tool, Stage 29)
 - OWASP ZAP (DAST tool, Stage 30–33)
 - Interactsh (OAST, Stage 33)
-- Nuclei (DAST tool, Stage 34)
+- Nuclei (DAST tool, Stage 34–35)
 
 ## Features
 
@@ -157,7 +159,8 @@ Login & Chat Interface
 - DAST Containerization (ZAP): ZAP was deployed as a Docker service alongside the application. Baseline scan ran via `zap-baseline.py` against `http://app:5000` (service name). Result: 6 WARN-NEW, 55 PASS, 0 FAIL. The report was saved to a mounted volume.
 - DAST Report Analysis: Analyzed the ZAP HTML report from Stage 31 and triaged 6 WARN-NEW alerts. Recommended header hardening (X-Content-Type-Options, CSP), custom error handling, and hiding the Server header. CSRF alert on registration/login forms was marked as a false positive.
 - DAST OAST Integration: Configured Interactsh in ZAP, verified OAST listener via browser callback and egress check. Ran authenticated Active Scan with an active HTTP session. No application OOB callbacks were recorded; blind SSRF/XXE/command injection/SQLi were not confirmed on the covered surface.
-- DAST Nuclei: Installed Nuclei v3.11.1, updated templates to v10.5.4 (7147 loaded), ran a scan against `http://127.0.0.1:5000` with `-severity critical,high,medium -etags fuzz,dos`. Result: 0 matches found. Expected outcome: no known signature-based vulnerabilities on the covered surface; logic flaws are outside Nuclei's scope.
+- DAST Nuclei (Stage 34): Installed Nuclei v3.11.1, updated templates to v10.5.4 (7147 loaded), ran a scan against `http://127.0.0.1:5000` with `-severity critical,high,medium -etags fuzz,dos`. Result: 0 matches found. Expected outcome: no known signature-based vulnerabilities on the covered surface; logic flaws are outside Nuclei's scope.
+- DAST Nuclei Report Analysis (Stage 35): Ran an authenticated Nuclei scan with a session cookie (`-header "Cookie: session=..."`). Both scans (unauthenticated and authenticated) returned 0 matches. Confirmed that logic flaws (CWE-639, CWE-840, CWE-362) are outside the scope of template-based scanning and were verified manually in earlier stages.
 
 ## Limitations (by design)
 
@@ -169,8 +172,9 @@ Login & Chat Interface
 - Semgrep is used exclusively for educational purposes (Stage 26–28) and is not integrated into a CI/CD pipeline yet.
 - Burp Suite is used for manual testing (Stage 29) and is not integrated into an automated pipeline.
 - ZAP was run with an authenticated session (Stage 33), but blind OAST sinks were not confirmed on the covered surface. The rate limiter on `/login` was temporarily disabled during scanning; it must be re-enabled afterward.
-- Nuclei was run without authentication (Stage 34); it scans only the public surface and known signatures. Logic flaws are outside its scope.
+- Nuclei was run both unauthenticated and authenticated (Stages 34–35); both scans returned 0 matches. Logic flaws are outside its scope.
 - Stage 32 recommendations are deferred to the hardening stages (43–44); no code changes were made for header hardening.
+- **Repository structure recommendation:** This project keeps both vulnerable and mitigated code in a single repository. A better practice for a learning roadmap is to maintain **two separate repositories** — one with intentionally vulnerable code (for exploitation labs) and one with secured code (for mitigation labs). This avoids confusion and keeps the vulnerable surface clearly separated from the hardened one.
 
 ## Project Structure
 
@@ -195,7 +199,8 @@ appsec-messenger-flask/
  │   ├── zap.yaml                    ZAP automation plan (Stage 31)
  │   └── stage-33-zap-oast-report.html ZAP HTML report (Stage 33)
  ├── nuclei-reports/
- │   └── nuclei-report.txt           Nuclei report (Stage 34, ignored in .gitignore)
+ │   ├── nuclei-report.txt           Nuclei report (Stage 34, ignored in .gitignore)
+ │   └── nuclei-auth-report.txt      Nuclei authenticated report (Stage 35, ignored in .gitignore)
  ├── semgrep-labs/
  │   ├── vulnerable.py               Sample vulnerable code for Semgrep (Stage 26, not tracked)
  │   ├── sneaky.py                   Sample code for false-negative test (Stage 26, not tracked)
@@ -248,7 +253,7 @@ appsec-messenger-flask/
  │       ├── semgrep/                Stage 26–28 PoC screenshots
  │       ├── burp-suite/             Stage 29 PoC screenshots
  │       ├── owasp-zap/              Stage 30–33 PoC screenshots
- │       └── nuclei/                 Stage 34 PoC screenshots
+ │       └── nuclei/                 Stage 34–35 PoC screenshots
  ├── writeups/
  │   ├── stage-6-sqli.md             SQL Injection report (Stage 6)
  │   ├── stage-8-xss.md              Stored XSS report (Stage 8)
@@ -277,7 +282,8 @@ appsec-messenger-flask/
  │   ├── stage-31-zap-container.md   OWASP ZAP in Docker report (Stage 31)
  │   ├── stage-32-zap-report-analysis.md OWASP ZAP Report Analysis report (Stage 32)
  │   ├── stage-33-oast-zap.md        OAST Integration with ZAP report (Stage 33)
- │   └── stage-34-nuclei.md          Nuclei report (Stage 34)
+ │   ├── stage-34-nuclei.md          Nuclei report (Stage 34)
+ │   └── stage-35-nuclei-report-analysis.md Nuclei Report Analysis report (Stage 35)
  └── venv/                           (not tracked)
 ```
 
@@ -398,7 +404,8 @@ All vulnerabilities introduced during the roadmap have been patched using best p
 - **DAST with OWASP ZAP in Docker (Stage 31):** Deployed ZAP as a Docker service. Ran `zap-baseline.py` against `http://app:5000` (service name). Result: 6 WARN-NEW, 55 PASS, 0 FAIL. The report was saved to a mounted volume (`zap-reports/`). The `--autooff` and `-P 8080` flags were used to work around ZAP Docker quirks.
 - **DAST Report Analysis (Stage 32):** Analyzed `zap-report.html` and triaged 6 WARN-NEW alerts. Real issues: missing `X-Content-Type-Options`, incomplete CSP, server version leak, 500 error disclosure on `/login`. False positive: CSRF tokens on registration/login forms (state-changing routes already protected). Recommendations deferred to hardening stages (43–44).
 - **DAST OAST Integration (Stage 33):** Configured Interactsh in ZAP, verified OAST listener via browser callback and egress check. Ran authenticated Active Scan with an active HTTP session. No application OOB callbacks were recorded; blind SSRF/XXE/command injection/SQLi were not confirmed on the covered surface.
-- **DAST with Nuclei (Stage 34):** Installed Nuclei v3.11.1, updated templates to v10.5.4 (7147 loaded), ran a scan against `http://127.0.0.1:5000` with `-severity critical,high,medium -etags fuzz,dos`. Result: 0 matches found (10,603 HTTP connections). Expected: no known signature-based vulnerabilities on the covered surface; logic flaws are outside Nuclei's scope.
+- **DAST Nuclei (Stage 34):** Installed Nuclei v3.11.1, updated templates to v10.5.4 (7147 loaded), ran a scan against `http://127.0.0.1:5000` with `-severity critical,high,medium -etags fuzz,dos`. Result: 0 matches found (10,603 HTTP connections). Expected: no known signature-based vulnerabilities on the covered surface; logic flaws are outside Nuclei's scope.
+- **DAST Nuclei Report Analysis (Stage 35):** Ran an authenticated Nuclei scan with a session cookie (`-header "Cookie: session=..."`). Both scans (unauthenticated and authenticated) returned 0 matches (10,851 HTTP connections with session). Confirmed that logic flaws (CWE-639, CWE-840, CWE-362) are outside the scope of template-based scanning and were verified manually in earlier stages.
 
 The malicious XSS payload remains in the database to demonstrate that safe rendering prevents execution even if malicious data is stored.
 
