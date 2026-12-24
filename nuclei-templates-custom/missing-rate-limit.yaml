@@ -1,0 +1,34 @@
+id: missing-rate-limit-login
+
+info:
+  name: Missing Rate Limiting on Login
+  author: foxxxymiron
+  severity: medium
+  description: Detects absence of rate limiting on /login by sending multiple failed login requests.
+  tags: rate-limit,login,bruteforce,misconfig
+
+http:
+  - method: POST
+    path:
+      - "{{BaseURL}}/login"
+    headers:
+      Content-Type: application/x-www-form-urlencoded
+    body: "username=invalid_user_{{attempt}}&password=invalid_password"
+    payloads:
+      attempt:
+        - "1"
+        - "2"
+        - "3"
+        - "4"
+        - "5"
+        - "6"
+        - "7"
+        - "8"
+        - "9"
+        - "10"
+    attack: pitchfork
+    matchers:
+      - type: dsl
+        dsl:
+          - "status_code != 429"
+          - "contains(body, 'Неверный логин или пароль')"

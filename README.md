@@ -4,7 +4,7 @@
 
 Server-side messenger built with Python and Flask. Part of a self-paced AppSec learning roadmap.
 
-This is the main project of the roadmap, where vulnerabilities are intentionally introduced, exploited, and then mitigated. Stages 1-35 are completed.
+This is the main project of the roadmap, where vulnerabilities are intentionally introduced, exploited, and then mitigated. Stages 1-36 are completed.
 
 ## 🎯 Roadmap Progress
 
@@ -43,6 +43,7 @@ This is the main project of the roadmap, where vulnerabilities are intentionally
 - [x] Stage 33: DAST — OAST Integration with ZAP
 - [x] Stage 34: DAST — Introduction to Nuclei
 - [x] Stage 35: DAST — Nuclei Report Analysis
+- [x] Stage 36: DAST — Writing Custom Nuclei Templates
 
 ## 📝 Security Writeups
 
@@ -75,6 +76,7 @@ This is the main project of the roadmap, where vulnerabilities are intentionally
 - [Stage 33: OAST Integration with ZAP](writeups/stage-33-oast-zap.md)
 - [Stage 34: Introduction to Nuclei](writeups/stage-34-nuclei.md)
 - [Stage 35: Nuclei Report Analysis](writeups/stage-35-nuclei-report-analysis.md)
+- [Stage 36: Custom Nuclei Templates](writeups/stage-36-nuclei-custom-template.md)
 
 👉 [View all PortSwigger labs and external writeups in the appsec-writeups repository](https://github.com/foxxxymiron/appsec-writeups-part1)
 
@@ -96,7 +98,7 @@ Login & Chat Interface
 - Burp Suite (DAST tool, Stage 29)
 - OWASP ZAP (DAST tool, Stage 30–33)
 - Interactsh (OAST, Stage 33)
-- Nuclei (DAST tool, Stage 34–35)
+- Nuclei (DAST tool, Stage 34–36)
 
 ## Features
 
@@ -159,8 +161,9 @@ Login & Chat Interface
 - DAST Containerization (ZAP): ZAP was deployed as a Docker service alongside the application. Baseline scan ran via `zap-baseline.py` against `http://app:5000` (service name). Result: 6 WARN-NEW, 55 PASS, 0 FAIL. The report was saved to a mounted volume.
 - DAST Report Analysis: Analyzed the ZAP HTML report from Stage 31 and triaged 6 WARN-NEW alerts. Recommended header hardening (X-Content-Type-Options, CSP), custom error handling, and hiding the Server header. CSRF alert on registration/login forms was marked as a false positive.
 - DAST OAST Integration: Configured Interactsh in ZAP, verified OAST listener via browser callback and egress check. Ran authenticated Active Scan with an active HTTP session. No application OOB callbacks were recorded; blind SSRF/XXE/command injection/SQLi were not confirmed on the covered surface.
-- DAST Nuclei (Stage 34): Installed Nuclei v3.11.1, updated templates to v10.5.4 (7147 loaded), ran a scan against `http://127.0.0.1:5000` with `-severity critical,high,medium -etags fuzz,dos`. Result: 0 matches found. Expected outcome: no known signature-based vulnerabilities on the covered surface; logic flaws are outside Nuclei's scope.
-- DAST Nuclei Report Analysis (Stage 35): Ran an authenticated Nuclei scan with a session cookie (`-header "Cookie: session=..."`). Both scans (unauthenticated and authenticated) returned 0 matches. Confirmed that logic flaws (CWE-639, CWE-840, CWE-362) are outside the scope of template-based scanning and were verified manually in earlier stages.
+- DAST Nuclei (Stage 34): Installed Nuclei v3.11.1, updated templates to v10.5.4 (7147 loaded), ran a scan against `http://127.0.0.1:5000` with `-severity critical,high,medium -etags fuzz,dos`. Result: 0 matches found (10,603 HTTP connections). Expected outcome: no known signature-based vulnerabilities on the covered surface; logic flaws are outside Nuclei's scope.
+- DAST Nuclei Report Analysis (Stage 35): Ran an authenticated Nuclei scan with a session cookie (`-header "Cookie: session=..."`). Both scans (unauthenticated and authenticated) returned 0 matches (10,851 HTTP connections with session). Confirmed that logic flaws (CWE-639, CWE-840, CWE-362) are outside the scope of template-based scanning and were verified manually in earlier stages.
+- DAST Custom Nuclei Template (Stage 36): Wrote a custom Nuclei template `missing-rate-limit.yaml` that detects the absence of rate limiting on `/login`. Validated the template, tested with rate limiting disabled (10 matches), and tested with rate limiting enabled (5 matches, 429 on the rest).
 
 ## Limitations (by design)
 
@@ -200,7 +203,11 @@ appsec-messenger-flask/
  │   └── stage-33-zap-oast-report.html ZAP HTML report (Stage 33)
  ├── nuclei-reports/
  │   ├── nuclei-report.txt           Nuclei report (Stage 34, ignored in .gitignore)
- │   └── nuclei-auth-report.txt      Nuclei authenticated report (Stage 35, ignored in .gitignore)
+ │   ├── nuclei-auth-report.txt      Nuclei authenticated report (Stage 35, ignored in .gitignore)
+ │   ├── stage-36-nuclei-template-scan-report.txt Nuclei custom template report (Stage 36, ignored in .gitignore)
+ │   └── stage-36-nuclei-template-scan-report-with-limit.txt Nuclei custom template report with limit (Stage 36, ignored in .gitignore)
+ ├── nuclei-templates-custom/
+ │   └── missing-rate-limit.yaml     Custom Nuclei template (Stage 36)
  ├── semgrep-labs/
  │   ├── vulnerable.py               Sample vulnerable code for Semgrep (Stage 26, not tracked)
  │   ├── sneaky.py                   Sample code for false-negative test (Stage 26, not tracked)
@@ -253,7 +260,7 @@ appsec-messenger-flask/
  │       ├── semgrep/                Stage 26–28 PoC screenshots
  │       ├── burp-suite/             Stage 29 PoC screenshots
  │       ├── owasp-zap/              Stage 30–33 PoC screenshots
- │       └── nuclei/                 Stage 34–35 PoC screenshots
+ │       └── nuclei/                 Stage 34–36 PoC screenshots
  ├── writeups/
  │   ├── stage-6-sqli.md             SQL Injection report (Stage 6)
  │   ├── stage-8-xss.md              Stored XSS report (Stage 8)
@@ -283,7 +290,8 @@ appsec-messenger-flask/
  │   ├── stage-32-zap-report-analysis.md OWASP ZAP Report Analysis report (Stage 32)
  │   ├── stage-33-oast-zap.md        OAST Integration with ZAP report (Stage 33)
  │   ├── stage-34-nuclei.md          Nuclei report (Stage 34)
- │   └── stage-35-nuclei-report-analysis.md Nuclei Report Analysis report (Stage 35)
+ │   ├── stage-35-nuclei-report-analysis.md Nuclei Report Analysis report (Stage 35)
+ │   └── stage-36-nuclei-custom-template.md Custom Nuclei Templates report (Stage 36)
  └── venv/                           (not tracked)
 ```
 
@@ -406,6 +414,7 @@ All vulnerabilities introduced during the roadmap have been patched using best p
 - **DAST OAST Integration (Stage 33):** Configured Interactsh in ZAP, verified OAST listener via browser callback and egress check. Ran authenticated Active Scan with an active HTTP session. No application OOB callbacks were recorded; blind SSRF/XXE/command injection/SQLi were not confirmed on the covered surface.
 - **DAST Nuclei (Stage 34):** Installed Nuclei v3.11.1, updated templates to v10.5.4 (7147 loaded), ran a scan against `http://127.0.0.1:5000` with `-severity critical,high,medium -etags fuzz,dos`. Result: 0 matches found (10,603 HTTP connections). Expected: no known signature-based vulnerabilities on the covered surface; logic flaws are outside Nuclei's scope.
 - **DAST Nuclei Report Analysis (Stage 35):** Ran an authenticated Nuclei scan with a session cookie (`-header "Cookie: session=..."`). Both scans (unauthenticated and authenticated) returned 0 matches (10,851 HTTP connections with session). Confirmed that logic flaws (CWE-639, CWE-840, CWE-362) are outside the scope of template-based scanning and were verified manually in earlier stages.
+- **DAST Custom Nuclei Template (Stage 36):** Wrote a custom Nuclei template `missing-rate-limit.yaml` that detects the absence of rate limiting on `/login`. Validated the template, tested with rate limiting disabled (10 matches), and tested with rate limiting enabled (5 matches, 429 on the rest).
 
 The malicious XSS payload remains in the database to demonstrate that safe rendering prevents execution even if malicious data is stored.
 
@@ -413,7 +422,7 @@ The malicious XSS payload remains in the database to demonstrate that safe rende
 
 - Client-side validation is intended for UX only — it can be bypassed via DevTools. Real validation is implemented on the server (see `app.py`). This is the core principle of AppSec: never trust the client.
 - Security headers like `HttpOnly` cookies, safe DOM rendering, and frame-embedding restrictions provide Defense in Depth against session hijacking, XSS, and Clickjacking.
-- Rate limiter on `/login` was temporarily disabled during Stage 33 scanning; it must be re-enabled afterward.
+- Rate limiter on `/login` was temporarily disabled during Stage 33 scanning; it was re-enabled and verified in Stage 36.
 
 ## Author
 

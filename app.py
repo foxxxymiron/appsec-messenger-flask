@@ -83,7 +83,7 @@ def index():
 
 
 @app.route('/login', methods=['GET', 'POST'])
-# @limiter.limit("5 per minute")
+@limiter.limit("5 per minute")
 def login():
     if request.method == 'GET' and 'username' in session:
         return redirect(url_for('chat'))
