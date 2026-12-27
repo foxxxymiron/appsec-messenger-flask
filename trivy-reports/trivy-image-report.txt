@@ -1,0 +1,668 @@
+
+Report Summary
+
+┌──────────────────────────────────────────────────────────────────────────────────┬────────────┬─────────────────┬─────────┐
+│                                      Target                                      │    Type    │ Vulnerabilities │ Secrets │
+├──────────────────────────────────────────────────────────────────────────────────┼────────────┼─────────────────┼─────────┤
+│ foxxxymiron/appsec-messenger:latest (alpine 3.24.2)                              │   alpine   │       86        │    -    │
+├──────────────────────────────────────────────────────────────────────────────────┼────────────┼─────────────────┼─────────┤
+│ Python                                                                           │ python-pkg │        9        │    -    │
+├──────────────────────────────────────────────────────────────────────────────────┼────────────┼─────────────────┼─────────┤
+│ app/venv/Lib/site-packages/aiohappyeyeballs-2.7.1.dist-info/METADATA             │ python-pkg │        0        │    -    │
+├──────────────────────────────────────────────────────────────────────────────────┼────────────┼─────────────────┼─────────┤
+│ app/venv/Lib/site-packages/aiohttp-3.14.5.dist-info/METADATA                     │ python-pkg │        0        │    -    │
+├──────────────────────────────────────────────────────────────────────────────────┼────────────┼─────────────────┼─────────┤
+│ app/venv/Lib/site-packages/aiosignal-1.4.0.dist-info/METADATA                    │ python-pkg │        0        │    -    │
+├──────────────────────────────────────────────────────────────────────────────────┼────────────┼─────────────────┼─────────┤
+│ app/venv/Lib/site-packages/attrs-26.1.0.dist-info/METADATA                       │ python-pkg │        0        │    -    │
+├──────────────────────────────────────────────────────────────────────────────────┼────────────┼─────────────────┼─────────┤
+│ app/venv/Lib/site-packages/blinker-1.9.0.dist-info/METADATA                      │ python-pkg │        0        │    -    │
+├──────────────────────────────────────────────────────────────────────────────────┼────────────┼─────────────────┼─────────┤
+│ app/venv/Lib/site-packages/certifi-2026.11.20.dist-info/METADATA                 │ python-pkg │        0        │    -    │
+├──────────────────────────────────────────────────────────────────────────────────┼────────────┼─────────────────┼─────────┤
+│ app/venv/Lib/site-packages/charset_normalizer-3.5.3.dist-info/METADATA           │ python-pkg │        0        │    -    │
+├──────────────────────────────────────────────────────────────────────────────────┼────────────┼─────────────────┼─────────┤
+│ app/venv/Lib/site-packages/click-8.5.1.dist-info/METADATA                        │ python-pkg │        0        │    -    │
+├──────────────────────────────────────────────────────────────────────────────────┼────────────┼─────────────────┼─────────┤
+│ app/venv/Lib/site-packages/deprecated-3.0.1.dist-info/METADATA                   │ python-pkg │        0        │    -    │
+├──────────────────────────────────────────────────────────────────────────────────┼────────────┼─────────────────┼─────────┤
+│ app/venv/Lib/site-packages/flask-3.1.3.dist-info/METADATA                        │ python-pkg │        0        │    -    │
+├──────────────────────────────────────────────────────────────────────────────────┼────────────┼─────────────────┼─────────┤
+│ app/venv/Lib/site-packages/flask_limiter-4.1.1.dist-info/METADATA                │ python-pkg │        0        │    -    │
+├──────────────────────────────────────────────────────────────────────────────────┼────────────┼─────────────────┼─────────┤
+│ app/venv/Lib/site-packages/frozenlist-1.8.0.dist-info/METADATA                   │ python-pkg │        0        │    -    │
+├──────────────────────────────────────────────────────────────────────────────────┼────────────┼─────────────────┼─────────┤
+│ app/venv/Lib/site-packages/idna-3.20.dist-info/METADATA                          │ python-pkg │        0        │    -    │
+├──────────────────────────────────────────────────────────────────────────────────┼────────────┼─────────────────┼─────────┤
+│ app/venv/Lib/site-packages/itsdangerous-2.2.0.dist-info/METADATA                 │ python-pkg │        0        │    -    │
+├──────────────────────────────────────────────────────────────────────────────────┼────────────┼─────────────────┼─────────┤
+│ app/venv/Lib/site-packages/jinja2-3.1.6.dist-info/METADATA                       │ python-pkg │        0        │    -    │
+├──────────────────────────────────────────────────────────────────────────────────┼────────────┼─────────────────┼─────────┤
+│ app/venv/Lib/site-packages/limits-5.8.0.dist-info/METADATA                       │ python-pkg │        0        │    -    │
+├──────────────────────────────────────────────────────────────────────────────────┼────────────┼─────────────────┼─────────┤
+│ app/venv/Lib/site-packages/lxml-6.1.3.dist-info/METADATA                         │ python-pkg │        0        │    -    │
+├──────────────────────────────────────────────────────────────────────────────────┼────────────┼─────────────────┼─────────┤
+│ app/venv/Lib/site-packages/markupsafe-3.0.4.dist-info/METADATA                   │ python-pkg │        0        │    -    │
+├──────────────────────────────────────────────────────────────────────────────────┼────────────┼─────────────────┼─────────┤
+│ app/venv/Lib/site-packages/multidict-7.2.1.dist-info/METADATA                    │ python-pkg │        0        │    -    │
+├──────────────────────────────────────────────────────────────────────────────────┼────────────┼─────────────────┼─────────┤
+│ app/venv/Lib/site-packages/ordered_set-4.1.0.dist-info/METADATA                  │ python-pkg │        0        │    -    │
+├──────────────────────────────────────────────────────────────────────────────────┼────────────┼─────────────────┼─────────┤
+│ app/venv/Lib/site-packages/packaging-26.4.dist-info/METADATA                     │ python-pkg │        0        │    -    │
+├──────────────────────────────────────────────────────────────────────────────────┼────────────┼─────────────────┼─────────┤
+│ app/venv/Lib/site-packages/pip-26.2.1.dist-info/METADATA                         │ python-pkg │        0        │    -    │
+├──────────────────────────────────────────────────────────────────────────────────┼────────────┼─────────────────┼─────────┤
+│ app/venv/Lib/site-packages/propcache-0.5.4.dist-info/METADATA                    │ python-pkg │        0        │    -    │
+├──────────────────────────────────────────────────────────────────────────────────┼────────────┼─────────────────┼─────────┤
+│ app/venv/Lib/site-packages/requests-2.34.2.dist-info/METADATA                    │ python-pkg │        0        │    -    │
+├──────────────────────────────────────────────────────────────────────────────────┼────────────┼─────────────────┼─────────┤
+│ app/venv/Lib/site-packages/sqlmap-1.10.12.dist-info/METADATA                     │ python-pkg │        0        │    -    │
+├──────────────────────────────────────────────────────────────────────────────────┼────────────┼─────────────────┼─────────┤
+│ app/venv/Lib/site-packages/typing_extensions-4.16.0.dist-info/METADATA           │ python-pkg │        0        │    -    │
+├──────────────────────────────────────────────────────────────────────────────────┼────────────┼─────────────────┼─────────┤
+│ app/venv/Lib/site-packages/urllib3-2.8.0.dist-info/METADATA                      │ python-pkg │        0        │    -    │
+├──────────────────────────────────────────────────────────────────────────────────┼────────────┼─────────────────┼─────────┤
+│ app/venv/Lib/site-packages/werkzeug-3.1.9.dist-info/METADATA                     │ python-pkg │        0        │    -    │
+├──────────────────────────────────────────────────────────────────────────────────┼────────────┼─────────────────┼─────────┤
+│ app/venv/Lib/site-packages/wrapt-2.5.2.dist-info/METADATA                        │ python-pkg │        0        │    -    │
+├──────────────────────────────────────────────────────────────────────────────────┼────────────┼─────────────────┼─────────┤
+│ app/venv/Lib/site-packages/yarl-1.25.1.dist-info/METADATA                        │ python-pkg │        0        │    -    │
+├──────────────────────────────────────────────────────────────────────────────────┼────────────┼─────────────────┼─────────┤
+│ usr/local/lib/python3.10/site-packages/blinker-1.9.0.dist-info/METADATA          │ python-pkg │        0        │    -    │
+├──────────────────────────────────────────────────────────────────────────────────┼────────────┼─────────────────┼─────────┤
+│ usr/local/lib/python3.10/site-packages/click-8.5.0.dist-info/METADATA            │ python-pkg │        0        │    -    │
+├──────────────────────────────────────────────────────────────────────────────────┼────────────┼─────────────────┼─────────┤
+│ usr/local/lib/python3.10/site-packages/deprecated-1.3.1.dist-info/METADATA       │ python-pkg │        0        │    -    │
+├──────────────────────────────────────────────────────────────────────────────────┼────────────┼─────────────────┼─────────┤
+│ usr/local/lib/python3.10/site-packages/flask-3.1.3.dist-info/METADATA            │ python-pkg │        0        │    -    │
+├──────────────────────────────────────────────────────────────────────────────────┼────────────┼─────────────────┼─────────┤
+│ usr/local/lib/python3.10/site-packages/flask_limiter-4.1.1.dist-info/METADATA    │ python-pkg │        0        │    -    │
+├──────────────────────────────────────────────────────────────────────────────────┼────────────┼─────────────────┼─────────┤
+│ usr/local/lib/python3.10/site-packages/itsdangerous-2.2.0.dist-info/METADATA     │ python-pkg │        0        │    -    │
+├──────────────────────────────────────────────────────────────────────────────────┼────────────┼─────────────────┼─────────┤
+│ usr/local/lib/python3.10/site-packages/jinja2-3.1.6.dist-info/METADATA           │ python-pkg │        0        │    -    │
+├──────────────────────────────────────────────────────────────────────────────────┼────────────┼─────────────────┼─────────┤
+│ usr/local/lib/python3.10/site-packages/limits-5.8.0.dist-info/METADATA           │ python-pkg │        0        │    -    │
+├──────────────────────────────────────────────────────────────────────────────────┼────────────┼─────────────────┼─────────┤
+│ usr/local/lib/python3.10/site-packages/lxml-6.2.1.dist-info/METADATA             │ python-pkg │        0        │    -    │
+├──────────────────────────────────────────────────────────────────────────────────┼────────────┼─────────────────┼─────────┤
+│ usr/local/lib/python3.10/site-packages/markupsafe-3.0.4.dist-info/METADATA       │ python-pkg │        0        │    -    │
+├──────────────────────────────────────────────────────────────────────────────────┼────────────┼─────────────────┼─────────┤
+│ usr/local/lib/python3.10/site-packages/ordered_set-4.1.0.dist-info/METADATA      │ python-pkg │        0        │    -    │
+├──────────────────────────────────────────────────────────────────────────────────┼────────────┼─────────────────┼─────────┤
+│ usr/local/lib/python3.10/site-packages/packaging-26.3.dist-info/METADATA         │ python-pkg │        0        │    -    │
+├──────────────────────────────────────────────────────────────────────────────────┼────────────┼─────────────────┼─────────┤
+│ usr/local/lib/python3.10/site-packages/pip-23.0.1.dist-info/METADATA             │ python-pkg │        7        │    -    │
+├──────────────────────────────────────────────────────────────────────────────────┼────────────┼─────────────────┼─────────┤
+│ usr/local/lib/python3.10/site-packages/setuptools-79.0.1.dist-info/METADATA      │ python-pkg │        2        │    -    │
+├──────────────────────────────────────────────────────────────────────────────────┼────────────┼─────────────────┼─────────┤
+│ usr/local/lib/python3.10/site-packages/setuptools/_vendor/autocommand-2.2.2.dis- │ python-pkg │        0        │    -    │
+│ t-info/METADATA                                                                  │            │                 │         │
+├──────────────────────────────────────────────────────────────────────────────────┼────────────┼─────────────────┼─────────┤
+│ usr/local/lib/python3.10/site-packages/setuptools/_vendor/backports.tarfile-1.2- │ python-pkg │        0        │    -    │
+│ .0.dist-info/METADATA                                                            │            │                 │         │
+├──────────────────────────────────────────────────────────────────────────────────┼────────────┼─────────────────┼─────────┤
+│ usr/local/lib/python3.10/site-packages/setuptools/_vendor/importlib_metadata-8.- │ python-pkg │        0        │    -    │
+│ 0.0.dist-info/METADATA                                                           │            │                 │         │
+├──────────────────────────────────────────────────────────────────────────────────┼────────────┼─────────────────┼─────────┤
+│ usr/local/lib/python3.10/site-packages/setuptools/_vendor/inflect-7.3.1.dist-in- │ python-pkg │        0        │    -    │
+│ fo/METADATA                                                                      │            │                 │         │
+├──────────────────────────────────────────────────────────────────────────────────┼────────────┼─────────────────┼─────────┤
+│ usr/local/lib/python3.10/site-packages/setuptools/_vendor/jaraco.collections-5.- │ python-pkg │        0        │    -    │
+│ 1.0.dist-info/METADATA                                                           │            │                 │         │
+├──────────────────────────────────────────────────────────────────────────────────┼────────────┼─────────────────┼─────────┤
+│ usr/local/lib/python3.10/site-packages/setuptools/_vendor/jaraco.context-5.3.0.- │ python-pkg │        1        │    -    │
+│ dist-info/METADATA                                                               │            │                 │         │
+├──────────────────────────────────────────────────────────────────────────────────┼────────────┼─────────────────┼─────────┤
+│ usr/local/lib/python3.10/site-packages/setuptools/_vendor/jaraco.functools-4.0.- │ python-pkg │        0        │    -    │
+│ 1.dist-info/METADATA                                                             │            │                 │         │
+├──────────────────────────────────────────────────────────────────────────────────┼────────────┼─────────────────┼─────────┤
+│ usr/local/lib/python3.10/site-packages/setuptools/_vendor/jaraco.text-3.12.1.di- │ python-pkg │        0        │    -    │
+│ st-info/METADATA                                                                 │            │                 │         │
+├──────────────────────────────────────────────────────────────────────────────────┼────────────┼─────────────────┼─────────┤
+│ usr/local/lib/python3.10/site-packages/setuptools/_vendor/more_itertools-10.3.0- │ python-pkg │        0        │    -    │
+│ .dist-info/METADATA                                                              │            │                 │         │
+├──────────────────────────────────────────────────────────────────────────────────┼────────────┼─────────────────┼─────────┤
+│ usr/local/lib/python3.10/site-packages/setuptools/_vendor/packaging-24.2.dist-i- │ python-pkg │        0        │    -    │
+│ nfo/METADATA                                                                     │            │                 │         │
+├──────────────────────────────────────────────────────────────────────────────────┼────────────┼─────────────────┼─────────┤
+│ usr/local/lib/python3.10/site-packages/setuptools/_vendor/platformdirs-4.2.2.di- │ python-pkg │        0        │    -    │
+│ st-info/METADATA                                                                 │            │                 │         │
+├──────────────────────────────────────────────────────────────────────────────────┼────────────┼─────────────────┼─────────┤
+│ usr/local/lib/python3.10/site-packages/setuptools/_vendor/tomli-2.0.1.dist-info- │ python-pkg │        0        │    -    │
+│ /METADATA                                                                        │            │                 │         │
+├──────────────────────────────────────────────────────────────────────────────────┼────────────┼─────────────────┼─────────┤
+│ usr/local/lib/python3.10/site-packages/setuptools/_vendor/typeguard-4.3.0.dist-- │ python-pkg │        0        │    -    │
+│ info/METADATA                                                                    │            │                 │         │
+├──────────────────────────────────────────────────────────────────────────────────┼────────────┼─────────────────┼─────────┤
+│ usr/local/lib/python3.10/site-packages/setuptools/_vendor/typing_extensions-4.1- │ python-pkg │        0        │    -    │
+│ 2.2.dist-info/METADATA                                                           │            │                 │         │
+├──────────────────────────────────────────────────────────────────────────────────┼────────────┼─────────────────┼─────────┤
+│ usr/local/lib/python3.10/site-packages/setuptools/_vendor/wheel-0.45.1.dist-inf- │ python-pkg │        1        │    -    │
+│ o/METADATA                                                                       │            │                 │         │
+├──────────────────────────────────────────────────────────────────────────────────┼────────────┼─────────────────┼─────────┤
+│ usr/local/lib/python3.10/site-packages/setuptools/_vendor/zipp-3.19.2.dist-info- │ python-pkg │        0        │    -    │
+│ /METADATA                                                                        │            │                 │         │
+├──────────────────────────────────────────────────────────────────────────────────┼────────────┼─────────────────┼─────────┤
+│ usr/local/lib/python3.10/site-packages/typing_extensions-4.16.0.dist-info/METAD- │ python-pkg │        0        │    -    │
+│ ATA                                                                              │            │                 │         │
+├──────────────────────────────────────────────────────────────────────────────────┼────────────┼─────────────────┼─────────┤
+│ usr/local/lib/python3.10/site-packages/werkzeug-3.1.9.dist-info/METADATA         │ python-pkg │        0        │    -    │
+├──────────────────────────────────────────────────────────────────────────────────┼────────────┼─────────────────┼─────────┤
+│ usr/local/lib/python3.10/site-packages/wheel-0.46.3.dist-info/METADATA           │ python-pkg │        0        │    -    │
+├──────────────────────────────────────────────────────────────────────────────────┼────────────┼─────────────────┼─────────┤
+│ usr/local/lib/python3.10/site-packages/wrapt-2.5.2.dist-info/METADATA            │ python-pkg │        0        │    -    │
+├──────────────────────────────────────────────────────────────────────────────────┼────────────┼─────────────────┼─────────┤
+│ /app/venv/Lib/site-packages/sqlmap/lib/utils/__pycache__/jwt.cpython-314.pyc     │    text    │        -        │    3    │
+├──────────────────────────────────────────────────────────────────────────────────┼────────────┼─────────────────┼─────────┤
+│ /app/venv/Lib/site-packages/sqlmap/lib/utils/jwt.py                              │    text    │        -        │    3    │
+└──────────────────────────────────────────────────────────────────────────────────┴────────────┴─────────────────┴─────────┘
+Legend:
+- '-': Not scanned
+- '0': Clean (no security findings detected)
+
+
+foxxxymiron/appsec-messenger:latest (alpine 3.24.2)
+===================================================
+Total: 86 (UNKNOWN: 1, LOW: 14, MEDIUM: 33, HIGH: 38, CRITICAL: 0)
+
+┌───────────────┬─────────────────┬──────────┬────────┬───────────────────┬───────────────┬──────────────────────────────────────────────────────────────┐
+│    Library    │  Vulnerability  │ Severity │ Status │ Installed Version │ Fixed Version │                            Title                             │
+├───────────────┼─────────────────┼──────────┼────────┼───────────────────┼───────────────┼──────────────────────────────────────────────────────────────┤
+│ busybox       │ CVE-2026-124747 │ HIGH     │ fixed  │ 1.37.0-r31        │ 1.37.0-r35    │ busybox: Heap buffer overflow in wget FTP resume when the    │
+│               │                 │          │        │                   │               │ resume offset...                                             │
+│               │                 │          │        │                   │               │ https://avd.aquasec.com/nvd/cve-2026-124747                  │
+│               ├─────────────────┤          │        │                   ├───────────────┼──────────────────────────────────────────────────────────────┤
+│               │ CVE-2026-140044 │          │        │                   │ 1.37.0-r32    │ busybox: BusyBox: Information disclosure via unconfigured    │
+│               │                 │          │        │                   │               │ HTTP daemon document root                                    │
+│               │                 │          │        │                   │               │ https://avd.aquasec.com/nvd/cve-2026-140044                  │
+│               ├─────────────────┤          │        │                   ├───────────────┼──────────────────────────────────────────────────────────────┤
+│               │ CVE-2026-38754  │          │        │                   │ 1.37.0-r33    │ busybox: Busybox: Denial of Service via heap overflow in     │
+│               │                 │          │        │                   │               │ ifsbreakup() function                                        │
+│               │                 │          │        │                   │               │ https://avd.aquasec.com/nvd/cve-2026-38754                   │
+│               ├─────────────────┼──────────┤        │                   ├───────────────┼──────────────────────────────────────────────────────────────┤
+│               │ CVE-2026-38753  │ MEDIUM   │        │                   │ 1.37.0-r34    │ busybox: Busybox: Denial of Service via crafted AWK script   │
+│               │                 │          │        │                   │               │ in awk_sub() function...                                     │
+│               │                 │          │        │                   │               │ https://avd.aquasec.com/nvd/cve-2026-38753                   │
+│               ├─────────────────┤          │        │                   ├───────────────┼──────────────────────────────────────────────────────────────┤
+│               │ CVE-2026-38755  │          │        │                   │ 1.37.0-r35    │ busybox: Busybox: Denial of Service via heap overflow in     │
+│               │                 │          │        │                   │               │ evalcommand() function                                       │
+│               │                 │          │        │                   │               │ https://avd.aquasec.com/nvd/cve-2026-38755                   │
+│               ├─────────────────┼──────────┤        │                   │               ├──────────────────────────────────────────────────────────────┤
+│               │ CVE-2025-60876  │ LOW      │        │                   │               │ busybox: BusyBox wget: HTTP request-target allows header     │
+│               │                 │          │        │                   │               │ injection                                                    │
+│               │                 │          │        │                   │               │ https://avd.aquasec.com/nvd/cve-2025-60876                   │
+├───────────────┼─────────────────┼──────────┤        │                   │               ├──────────────────────────────────────────────────────────────┤
+│ busybox-binsh │ CVE-2026-124747 │ HIGH     │        │                   │               │ busybox: Heap buffer overflow in wget FTP resume when the    │
+│               │                 │          │        │                   │               │ resume offset...                                             │
+│               │                 │          │        │                   │               │ https://avd.aquasec.com/nvd/cve-2026-124747                  │
+│               ├─────────────────┤          │        │                   ├───────────────┼──────────────────────────────────────────────────────────────┤
+│               │ CVE-2026-140044 │          │        │                   │ 1.37.0-r32    │ busybox: BusyBox: Information disclosure via unconfigured    │
+│               │                 │          │        │                   │               │ HTTP daemon document root                                    │
+│               │                 │          │        │                   │               │ https://avd.aquasec.com/nvd/cve-2026-140044                  │
+│               ├─────────────────┤          │        │                   ├───────────────┼──────────────────────────────────────────────────────────────┤
+│               │ CVE-2026-38754  │          │        │                   │ 1.37.0-r33    │ busybox: Busybox: Denial of Service via heap overflow in     │
+│               │                 │          │        │                   │               │ ifsbreakup() function                                        │
+│               │                 │          │        │                   │               │ https://avd.aquasec.com/nvd/cve-2026-38754                   │
+│               ├─────────────────┼──────────┤        │                   ├───────────────┼──────────────────────────────────────────────────────────────┤
+│               │ CVE-2026-38753  │ MEDIUM   │        │                   │ 1.37.0-r34    │ busybox: Busybox: Denial of Service via crafted AWK script   │
+│               │                 │          │        │                   │               │ in awk_sub() function...                                     │
+│               │                 │          │        │                   │               │ https://avd.aquasec.com/nvd/cve-2026-38753                   │
+│               ├─────────────────┤          │        │                   ├───────────────┼──────────────────────────────────────────────────────────────┤
+│               │ CVE-2026-38755  │          │        │                   │ 1.37.0-r35    │ busybox: Busybox: Denial of Service via heap overflow in     │
+│               │                 │          │        │                   │               │ evalcommand() function                                       │
+│               │                 │          │        │                   │               │ https://avd.aquasec.com/nvd/cve-2026-38755                   │
+│               ├─────────────────┼──────────┤        │                   │               ├──────────────────────────────────────────────────────────────┤
+│               │ CVE-2025-60876  │ LOW      │        │                   │               │ busybox: BusyBox wget: HTTP request-target allows header     │
+│               │                 │          │        │                   │               │ injection                                                    │
+│               │                 │          │        │                   │               │ https://avd.aquasec.com/nvd/cve-2025-60876                   │
+├───────────────┼─────────────────┼──────────┤        ├───────────────────┼───────────────┼──────────────────────────────────────────────────────────────┤
+│ krb5-libs     │ CVE-2026-107364 │ HIGH     │        │ 1.22.2-r1         │ 1.22.3-r0     │ krb5: Unauthenticated KDC DoS based on ASN.1 decoder read    │
+│               │                 │          │        │                   │               │ overrun                                                      │
+│               │                 │          │        │                   │               │ https://avd.aquasec.com/nvd/cve-2026-107364                  │
+│               ├─────────────────┤          │        │                   │               ├──────────────────────────────────────────────────────────────┤
+│               │ CVE-2026-112315 │          │        │                   │               │ krb5: MIT krb5 kadmind unauthenticated memory leak DoS in    │
+│               │                 │          │        │                   │               │ RPCSEC_GSS buffer decode...                                  │
+│               │                 │          │        │                   │               │ https://avd.aquasec.com/nvd/cve-2026-112315                  │
+│               ├─────────────────┤          │        │                   │               ├──────────────────────────────────────────────────────────────┤
+│               │ CVE-2026-112316 │          │        │                   │               │ krb5: MIT krb5 kadmind authenticated memory leak DoS in      │
+│               │                 │          │        │                   │               │ xdr_krb5_tl_data() decode failure...                         │
+│               │                 │          │        │                   │               │ https://avd.aquasec.com/nvd/cve-2026-112316                  │
+│               ├─────────────────┤          │        │                   │               ├──────────────────────────────────────────────────────────────┤
+│               │ CVE-2026-112317 │          │        │                   │               │ krb5: MIT krb5 KDC unauthenticated memory leak DoS in KDB    │
+│               │                 │          │        │                   │               │ keytab key...                                                │
+│               │                 │          │        │                   │               │ https://avd.aquasec.com/nvd/cve-2026-112317                  │
+│               ├─────────────────┤          │        │                   │               ├──────────────────────────────────────────────────────────────┤
+│               │ CVE-2026-112318 │          │        │                   │               │ krb5: MIT krb5 kadmind authenticated DoS exploiting          │
+│               │                 │          │        │                   │               │ dereference of null policy name...                           │
+│               │                 │          │        │                   │               │ https://avd.aquasec.com/nvd/cve-2026-112318                  │
+│               ├─────────────────┤          │        │                   │               ├──────────────────────────────────────────────────────────────┤
+│               │ CVE-2026-112319 │          │        │                   │               │ krb5: MIT krb5 kadmind authenticated memory exhaustion DoS   │
+│               │                 │          │        │                   │               │ via unbounded RPC XDR...                                     │
+│               │                 │          │        │                   │               │ https://avd.aquasec.com/nvd/cve-2026-112319                  │
+│               ├─────────────────┤          │        │                   │               ├──────────────────────────────────────────────────────────────┤
+│               │ CVE-2026-112320 │          │        │                   │               │ krb5: MIT krb5 kadmind unauthenticated memory leak DoS via   │
+│               │                 │          │        │                   │               │ GSS-RPC auth flavor...                                       │
+│               │                 │          │        │                   │               │ https://avd.aquasec.com/nvd/cve-2026-112320                  │
+│               ├─────────────────┤          │        │                   │               ├──────────────────────────────────────────────────────────────┤
+│               │ CVE-2026-112321 │          │        │                   │               │ krb5: MIT krb5 kadmind unauthenticated memory leak DoS via   │
+│               │                 │          │        │                   │               │ AUTH_GSSAPI_INIT error paths...                              │
+│               │                 │          │        │                   │               │ https://avd.aquasec.com/nvd/cve-2026-112321                  │
+│               ├─────────────────┤          │        │                   │               ├──────────────────────────────────────────────────────────────┤
+│               │ CVE-2026-112322 │          │        │                   │               │ krb5: MIT krb5 kadmind unauthenticated CPU DoS via           │
+│               │                 │          │        │                   │               │ AUTH_GSSAPI client states cleanup...                         │
+│               │                 │          │        │                   │               │ https://avd.aquasec.com/nvd/cve-2026-112322                  │
+│               ├─────────────────┤          │        │                   │               ├──────────────────────────────────────────────────────────────┤
+│               │ CVE-2026-112323 │          │        │                   │               │ krb5: MIT krb5 kadmind unauthenticated memory exhaustion via │
+│               │                 │          │        │                   │               │ failed AUTH_GSSAPI_INIT requests                             │
+│               │                 │          │        │                   │               │ https://avd.aquasec.com/nvd/cve-2026-112323                  │
+│               ├─────────────────┤          │        │                   │               ├──────────────────────────────────────────────────────────────┤
+│               │ CVE-2026-118380 │          │        │                   │               │ krb5: kadmind: request alteration and protected information  │
+│               │                 │          │        │                   │               │ disclosure                                                   │
+│               │                 │          │        │                   │               │ https://avd.aquasec.com/nvd/cve-2026-118380                  │
+│               ├─────────────────┤          │        │                   │               ├──────────────────────────────────────────────────────────────┤
+│               │ CVE-2026-119079 │          │        │                   │               │ krb5: MIT krb5 KDC unauthenticated CPU DoS via quadratic     │
+│               │                 │          │        │                   │               │ ASN.1 SEQUENCE OF...                                         │
+│               │                 │          │        │                   │               │ https://avd.aquasec.com/nvd/cve-2026-119079                  │
+│               ├─────────────────┤          │        │                   ├───────────────┼──────────────────────────────────────────────────────────────┤
+│               │ CVE-2026-137717 │          │        │                   │ 1.22.4-r0     │ krb5: krb5: Denial of Service via KDC stack exhaustion       │
+│               │                 │          │        │                   │               │ https://avd.aquasec.com/nvd/cve-2026-137717                  │
+│               ├─────────────────┤          │        │                   │               ├──────────────────────────────────────────────────────────────┤
+│               │ CVE-2026-144713 │          │        │                   │               │ krb5: krb5: Unauthorized access via improper auth_to_local   │
+│               │                 │          │        │                   │               │ principal matching                                           │
+│               │                 │          │        │                   │               │ https://avd.aquasec.com/nvd/cve-2026-144713                  │
+│               ├─────────────────┤          │        │                   ├───────────────┼──────────────────────────────────────────────────────────────┤
+│               │ CVE-2026-40355  │          │        │                   │ 1.22.3-r0     │ krb5: MIT Kerberos 5: Denial of Service via NULL pointer     │
+│               │                 │          │        │                   │               │ dereference in...                                            │
+│               │                 │          │        │                   │               │ https://avd.aquasec.com/nvd/cve-2026-40355                   │
+│               ├─────────────────┤          │        │                   │               ├──────────────────────────────────────────────────────────────┤
+│               │ CVE-2026-40356  │          │        │                   │               │ krb5: MIT Kerberos 5 (krb5): Denial of Service via integer   │
+│               │                 │          │        │                   │               │ underflow and...                                             │
+│               │                 │          │        │                   │               │ https://avd.aquasec.com/nvd/cve-2026-40356                   │
+│               ├─────────────────┤          │        │                   │               ├──────────────────────────────────────────────────────────────┤
+│               │ CVE-2026-71199  │          │        │                   │               │ krb5: Alteration of authentication indicators in CAMMAC      │
+│               │                 │          │        │                   │               │ container                                                    │
+│               │                 │          │        │                   │               │ https://avd.aquasec.com/nvd/cve-2026-71199                   │
+│               ├─────────────────┤          │        │                   │               ├──────────────────────────────────────────────────────────────┤
+│               │ CVE-2026-71200  │          │        │                   │               │ krb5: Unauthenticated KDC NULL pointer dereference KDC DoS   │
+│               │                 │          │        │                   │               │ via crafted PKINIT pre-auth...                               │
+│               │                 │          │        │                   │               │ https://avd.aquasec.com/nvd/cve-2026-71200                   │
+│               ├─────────────────┼──────────┤        │                   │               ├──────────────────────────────────────────────────────────────┤
+│               │ CVE-2026-107708 │ MEDIUM   │        │                   │               │ krb5: krb5: Denial of Service via malformed PAC in S4U2Proxy │
+│               │                 │          │        │                   │               │ requests                                                     │
+│               │                 │          │        │                   │               │ https://avd.aquasec.com/nvd/cve-2026-107708                  │
+│               ├─────────────────┤          │        │                   │               ├──────────────────────────────────────────────────────────────┤
+│               │ CVE-2026-107778 │          │        │                   │               │ krb5: krb5: Denial of Service via crafted forwarded          │
+│               │                 │          │        │                   │               │ credentials                                                  │
+│               │                 │          │        │                   │               │ https://avd.aquasec.com/nvd/cve-2026-107778                  │
+│               ├─────────────────┤          │        │                   │               ├──────────────────────────────────────────────────────────────┤
+│               │ CVE-2026-107884 │          │        │                   │               │ krb5: Unauthorized key reset of protected principal via      │
+│               │                 │          │        │                   │               │ kpasswd                                                      │
+│               │                 │          │        │                   │               │ https://avd.aquasec.com/nvd/cve-2026-107884                  │
+│               ├─────────────────┤          │        │                   │               ├──────────────────────────────────────────────────────────────┤
+│               │ CVE-2026-111423 │          │        │                   │               │ krb5: Improper authorization via flawed PAC checksum         │
+│               │                 │          │        │                   │               │ verification                                                 │
+│               │                 │          │        │                   │               │ https://avd.aquasec.com/nvd/cve-2026-111423                  │
+│               ├─────────────────┤          │        │                   │               ├──────────────────────────────────────────────────────────────┤
+│               │ CVE-2026-112314 │          │        │                   │               │ krb5: MIT krb5 GSS-RPC client memory leak on XID mismatch    │
+│               │                 │          │        │                   │               │ retries                                                      │
+│               │                 │          │        │                   │               │ https://avd.aquasec.com/nvd/cve-2026-112314                  │
+│               ├─────────────────┤          │        │                   ├───────────────┼──────────────────────────────────────────────────────────────┤
+│               │ CVE-2026-131917 │          │        │                   │ 1.22.4-r0     │ krb5: krb5: Denial of Service via password-change service    │
+│               │                 │          │        │                   │               │ ping-pong loop                                               │
+│               │                 │          │        │                   │               │ https://avd.aquasec.com/nvd/cve-2026-131917                  │
+│               ├─────────────────┤          │        │                   │               ├──────────────────────────────────────────────────────────────┤
+│               │ CVE-2026-131918 │          │        │                   │               │ krb5: krb5: Unauthorized ticket parameter modification via   │
+│               │                 │          │        │                   │               │ skipped authenticator checksum validation                    │
+│               │                 │          │        │                   │               │ https://avd.aquasec.com/nvd/cve-2026-131918                  │
+│               ├─────────────────┤          │        │                   │               ├──────────────────────────────────────────────────────────────┤
+│               │ CVE-2026-138338 │          │        │                   │               │ krb5: krb5: Account lockout bypass via multiple PA-DATA      │
+│               │                 │          │        │                   │               │ elements                                                     │
+│               │                 │          │        │                   │               │ https://avd.aquasec.com/nvd/cve-2026-138338                  │
+│               ├─────────────────┤          │        │                   │               ├──────────────────────────────────────────────────────────────┤
+│               │ CVE-2026-144714 │          │        │                   │               │ krb5: krb5: Denial of service via excessive memory           │
+│               │                 │          │        │                   │               │ consumption during cross-realm principal...                  │
+│               │                 │          │        │                   │               │ https://avd.aquasec.com/nvd/cve-2026-144714                  │
+│               ├─────────────────┤          │        │                   │               ├──────────────────────────────────────────────────────────────┤
+│               │ CVE-2026-144716 │          │        │                   │               │ krb5: krb5: Information disclosure via principal             │
+│               │                 │          │        │                   │               │ impersonation in iprop service                               │
+│               │                 │          │        │                   │               │ https://avd.aquasec.com/nvd/cve-2026-144716                  │
+│               ├─────────────────┼──────────┤        │                   ├───────────────┼──────────────────────────────────────────────────────────────┤
+│               │ CVE-2026-155441 │ UNKNOWN  │        │                   │ 1.22.5-r0     │ In MIT krb5 (aka Kerberos 5) 1.22.4, an authenticated        │
+│               │                 │          │        │                   │               │ attacker ca ......                                           │
+│               │                 │          │        │                   │               │ https://avd.aquasec.com/nvd/cve-2026-155441                  │
+├───────────────┼─────────────────┼──────────┤        ├───────────────────┼───────────────┼──────────────────────────────────────────────────────────────┤
+│ libcrypto3    │ CVE-2026-107494 │ HIGH     │        │ 3.5.9-r0          │ 3.5.10-r0     │ openssl: OpenSSL: Denial of Service via unbounded QUIC frame │
+│               │                 │          │        │                   │               │ queueing                                                     │
+│               │                 │          │        │                   │               │ https://avd.aquasec.com/nvd/cve-2026-107494                  │
+│               ├─────────────────┤          │        │                   ├───────────────┼──────────────────────────────────────────────────────────────┤
+│               │ CVE-2026-124709 │          │        │                   │ 3.5.9-r2      │ openssl: openssl: Denial of Service via memory leak in QUIC  │
+│               │                 │          │        │                   │               │ stream handling...                                           │
+│               │                 │          │        │                   │               │ https://avd.aquasec.com/nvd/cve-2026-124709                  │
+│               ├─────────────────┼──────────┤        │                   ├───────────────┼──────────────────────────────────────────────────────────────┤
+│               │ CVE-2026-107496 │ MEDIUM   │        │                   │ 3.5.9-r1      │ openssl: openssl: Denial of Service via crafted EC           │
+│               │                 │          │        │                   │               │ certificate in CMS encryption...                             │
+│               │                 │          │        │                   │               │ https://avd.aquasec.com/nvd/cve-2026-107496                  │
+│               ├─────────────────┤          │        │                   ├───────────────┼──────────────────────────────────────────────────────────────┤
+│               │ CVE-2026-121482 │          │        │                   │ 3.5.10-r0     │ openssl: openssl: Denial of Service via crafted CMS or       │
+│               │                 │          │        │                   │               │ PKCS#7 SignedData message...                                 │
+│               │                 │          │        │                   │               │ https://avd.aquasec.com/nvd/cve-2026-121482                  │
+│               ├─────────────────┤          │        │                   │               ├──────────────────────────────────────────────────────────────┤
+│               │ CVE-2026-84786  │          │        │                   │               │ openssl: OpenSSL: Denial of Service via NULL pointer         │
+│               │                 │          │        │                   │               │ dereference during DANE TLSA...                              │
+│               │                 │          │        │                   │               │ https://avd.aquasec.com/nvd/cve-2026-84786                   │
+│               ├─────────────────┤          │        │                   ├───────────────┼──────────────────────────────────────────────────────────────┤
+│               │ CVE-2026-95691  │          │        │                   │ 3.5.9-r1      │ openssl: openssl: Denial of Service via overlapping QUIC     │
+│               │                 │          │        │                   │               │ CRYPTO frame processing                                      │
+│               │                 │          │        │                   │               │ https://avd.aquasec.com/nvd/cve-2026-95691                   │
+│               ├─────────────────┤          │        │                   │               ├──────────────────────────────────────────────────────────────┤
+│               │ CVE-2026-95692  │          │        │                   │               │ openssl: OpenSSL: Denial of Service via out-of-bounds read   │
+│               │                 │          │        │                   │               │ in AES-GCM-SIV                                               │
+│               │                 │          │        │                   │               │ https://avd.aquasec.com/nvd/cve-2026-95692                   │
+│               ├─────────────────┼──────────┤        │                   ├───────────────┼──────────────────────────────────────────────────────────────┤
+│               │ CVE-2026-107493 │ LOW      │        │                   │ 3.5.9-r2      │ openssl: openssl: Denial of Service via malformed PEM data   │
+│               │                 │          │        │                   │               │ in PEM_X509_INFO_read_bio_ex                                 │
+│               │                 │          │        │                   │               │ https://avd.aquasec.com/nvd/cve-2026-107493                  │
+│               ├─────────────────┤          │        │                   ├───────────────┼──────────────────────────────────────────────────────────────┤
+│               │ CVE-2026-120666 │          │        │                   │ 3.5.10-r0     │ openssl: openssl: Message forgery via improper processing of │
+│               │                 │          │        │                   │               │ additional authenticated data in...                          │
+│               │                 │          │        │                   │               │ https://avd.aquasec.com/nvd/cve-2026-120666                  │
+│               ├─────────────────┤          │        │                   │               ├──────────────────────────────────────────────────────────────┤
+│               │ CVE-2026-84785  │          │        │                   │               │ openssl: OpenSSL: Denial of Service via unbounded            │
+│               │                 │          │        │                   │               │ out-of-order QUIC stream fragment buffering...               │
+│               │                 │          │        │                   │               │ https://avd.aquasec.com/nvd/cve-2026-84785                   │
+│               ├─────────────────┤          │        │                   ├───────────────┼──────────────────────────────────────────────────────────────┤
+│               │ CVE-2026-88822  │          │        │                   │ 3.5.9-r1      │ openssl: openssl: Information disclosure via uninitialized   │
+│               │                 │          │        │                   │               │ memory in QUIC peer detection                                │
+│               │                 │          │        │                   │               │ https://avd.aquasec.com/nvd/cve-2026-88822                   │
+│               ├─────────────────┤          │        │                   │               ├──────────────────────────────────────────────────────────────┤
+│               │ CVE-2026-88823  │          │        │                   │               │ openssl: OpenSSL: Message authentication bypass via          │
+│               │                 │          │        │                   │               │ zero-length AAD update                                       │
+│               │                 │          │        │                   │               │ https://avd.aquasec.com/nvd/cve-2026-88823                   │
+├───────────────┼─────────────────┼──────────┤        │                   ├───────────────┼──────────────────────────────────────────────────────────────┤
+│ libssl3       │ CVE-2026-107494 │ HIGH     │        │                   │ 3.5.10-r0     │ openssl: OpenSSL: Denial of Service via unbounded QUIC frame │
+│               │                 │          │        │                   │               │ queueing                                                     │
+│               │                 │          │        │                   │               │ https://avd.aquasec.com/nvd/cve-2026-107494                  │
+│               ├─────────────────┤          │        │                   ├───────────────┼──────────────────────────────────────────────────────────────┤
+│               │ CVE-2026-124709 │          │        │                   │ 3.5.9-r2      │ openssl: openssl: Denial of Service via memory leak in QUIC  │
+│               │                 │          │        │                   │               │ stream handling...                                           │
+│               │                 │          │        │                   │               │ https://avd.aquasec.com/nvd/cve-2026-124709                  │
+│               ├─────────────────┼──────────┤        │                   ├───────────────┼──────────────────────────────────────────────────────────────┤
+│               │ CVE-2026-107496 │ MEDIUM   │        │                   │ 3.5.9-r1      │ openssl: openssl: Denial of Service via crafted EC           │
+│               │                 │          │        │                   │               │ certificate in CMS encryption...                             │
+│               │                 │          │        │                   │               │ https://avd.aquasec.com/nvd/cve-2026-107496                  │
+│               ├─────────────────┤          │        │                   ├───────────────┼──────────────────────────────────────────────────────────────┤
+│               │ CVE-2026-121482 │          │        │                   │ 3.5.10-r0     │ openssl: openssl: Denial of Service via crafted CMS or       │
+│               │                 │          │        │                   │               │ PKCS#7 SignedData message...                                 │
+│               │                 │          │        │                   │               │ https://avd.aquasec.com/nvd/cve-2026-121482                  │
+│               ├─────────────────┤          │        │                   │               ├──────────────────────────────────────────────────────────────┤
+│               │ CVE-2026-84786  │          │        │                   │               │ openssl: OpenSSL: Denial of Service via NULL pointer         │
+│               │                 │          │        │                   │               │ dereference during DANE TLSA...                              │
+│               │                 │          │        │                   │               │ https://avd.aquasec.com/nvd/cve-2026-84786                   │
+│               ├─────────────────┤          │        │                   ├───────────────┼──────────────────────────────────────────────────────────────┤
+│               │ CVE-2026-95691  │          │        │                   │ 3.5.9-r1      │ openssl: openssl: Denial of Service via overlapping QUIC     │
+│               │                 │          │        │                   │               │ CRYPTO frame processing                                      │
+│               │                 │          │        │                   │               │ https://avd.aquasec.com/nvd/cve-2026-95691                   │
+│               ├─────────────────┤          │        │                   │               ├──────────────────────────────────────────────────────────────┤
+│               │ CVE-2026-95692  │          │        │                   │               │ openssl: OpenSSL: Denial of Service via out-of-bounds read   │
+│               │                 │          │        │                   │               │ in AES-GCM-SIV                                               │
+│               │                 │          │        │                   │               │ https://avd.aquasec.com/nvd/cve-2026-95692                   │
+│               ├─────────────────┼──────────┤        │                   ├───────────────┼──────────────────────────────────────────────────────────────┤
+│               │ CVE-2026-107493 │ LOW      │        │                   │ 3.5.9-r2      │ openssl: openssl: Denial of Service via malformed PEM data   │
+│               │                 │          │        │                   │               │ in PEM_X509_INFO_read_bio_ex                                 │
+│               │                 │          │        │                   │               │ https://avd.aquasec.com/nvd/cve-2026-107493                  │
+│               ├─────────────────┤          │        │                   ├───────────────┼──────────────────────────────────────────────────────────────┤
+│               │ CVE-2026-120666 │          │        │                   │ 3.5.10-r0     │ openssl: openssl: Message forgery via improper processing of │
+│               │                 │          │        │                   │               │ additional authenticated data in...                          │
+│               │                 │          │        │                   │               │ https://avd.aquasec.com/nvd/cve-2026-120666                  │
+│               ├─────────────────┤          │        │                   │               ├──────────────────────────────────────────────────────────────┤
+│               │ CVE-2026-84785  │          │        │                   │               │ openssl: OpenSSL: Denial of Service via unbounded            │
+│               │                 │          │        │                   │               │ out-of-order QUIC stream fragment buffering...               │
+│               │                 │          │        │                   │               │ https://avd.aquasec.com/nvd/cve-2026-84785                   │
+│               ├─────────────────┤          │        │                   ├───────────────┼──────────────────────────────────────────────────────────────┤
+│               │ CVE-2026-88822  │          │        │                   │ 3.5.9-r1      │ openssl: openssl: Information disclosure via uninitialized   │
+│               │                 │          │        │                   │               │ memory in QUIC peer detection                                │
+│               │                 │          │        │                   │               │ https://avd.aquasec.com/nvd/cve-2026-88822                   │
+│               ├─────────────────┤          │        │                   │               ├──────────────────────────────────────────────────────────────┤
+│               │ CVE-2026-88823  │          │        │                   │               │ openssl: OpenSSL: Message authentication bypass via          │
+│               │                 │          │        │                   │               │ zero-length AAD update                                       │
+│               │                 │          │        │                   │               │ https://avd.aquasec.com/nvd/cve-2026-88823                   │
+├───────────────┼─────────────────┼──────────┤        ├───────────────────┼───────────────┼──────────────────────────────────────────────────────────────┤
+│ musl          │ CVE-2026-107891 │ HIGH     │        │ 1.2.6-r2          │ 1.2.6-r3      │ musl: musl: Arbitrary code execution via integer overflow in │
+│               │                 │          │        │                   │               │ regcomp                                                      │
+│               │                 │          │        │                   │               │ https://avd.aquasec.com/nvd/cve-2026-107891                  │
+├───────────────┤                 │          │        │                   │               │                                                              │
+│ musl-utils    │                 │          │        │                   │               │                                                              │
+│               │                 │          │        │                   │               │                                                              │
+│               │                 │          │        │                   │               │                                                              │
+├───────────────┼─────────────────┤          │        ├───────────────────┼───────────────┼──────────────────────────────────────────────────────────────┤
+│ sqlite-libs   │ CVE-2026-119373 │          │        │ 3.53.4-r0         │ 3.54.1-r0     │ sqlite: sqlite: Denial of service via heap-based buffer      │
+│               │                 │          │        │                   │               │ overflow in FTS5                                             │
+│               │                 │          │        │                   │               │ https://avd.aquasec.com/nvd/cve-2026-119373                  │
+│               ├─────────────────┤          │        │                   │               ├──────────────────────────────────────────────────────────────┤
+│               │ CVE-2026-119374 │          │        │                   │               │ sqlite: sqlite: Arbitrary code execution via corrupted FTS5  │
+│               │                 │          │        │                   │               │ index                                                        │
+│               │                 │          │        │                   │               │ https://avd.aquasec.com/nvd/cve-2026-119374                  │
+│               ├─────────────────┤          │        │                   │               ├──────────────────────────────────────────────────────────────┤
+│               │ CVE-2026-119379 │          │        │                   │               │ sqlite: sqlite: Arbitrary code execution via crafted session │
+│               │                 │          │        │                   │               │ changesets                                                   │
+│               │                 │          │        │                   │               │ https://avd.aquasec.com/nvd/cve-2026-119379                  │
+│               ├─────────────────┤          │        │                   ├───────────────┼──────────────────────────────────────────────────────────────┤
+│               │ CVE-2026-119586 │          │        │                   │ 3.54.1-r1     │ sqlite: sqlite: Arbitrary command execution via .recover     │
+│               │                 │          │        │                   │               │ command                                                      │
+│               │                 │          │        │                   │               │ https://avd.aquasec.com/nvd/cve-2026-119586                  │
+│               ├─────────────────┼──────────┤        │                   ├───────────────┼──────────────────────────────────────────────────────────────┤
+│               │ CVE-2026-119371 │ MEDIUM   │        │                   │ 3.54.1-r0     │ sqlite: sqlite: Denial of Service via stack exhaustion from  │
+│               │                 │          │        │                   │               │ deeply nested Common...                                      │
+│               │                 │          │        │                   │               │ https://avd.aquasec.com/nvd/cve-2026-119371                  │
+│               ├─────────────────┤          │        │                   │               ├──────────────────────────────────────────────────────────────┤
+│               │ CVE-2026-119372 │          │        │                   │               │ sqlite: sqlite: Denial of Service via use-after-free in      │
+│               │                 │          │        │                   │               │ full-text search                                             │
+│               │                 │          │        │                   │               │ https://avd.aquasec.com/nvd/cve-2026-119372                  │
+│               ├─────────────────┤          │        │                   │               ├──────────────────────────────────────────────────────────────┤
+│               │ CVE-2026-119375 │          │        │                   │               │ sqlite: sqlite: Information disclosure via undersized WAL    │
+│               │                 │          │        │                   │               │ page size                                                    │
+│               │                 │          │        │                   │               │ https://avd.aquasec.com/nvd/cve-2026-119375                  │
+│               ├─────────────────┤          │        │                   │               ├──────────────────────────────────────────────────────────────┤
+│               │ CVE-2026-119376 │          │        │                   │               │ sqlite: sqlite: Denial of Service via stack exhaustion from  │
+│               │                 │          │        │                   │               │ chained COLLATE operators...                                 │
+│               │                 │          │        │                   │               │ https://avd.aquasec.com/nvd/cve-2026-119376                  │
+│               ├─────────────────┤          │        │                   │               ├──────────────────────────────────────────────────────────────┤
+│               │ CVE-2026-119378 │          │        │                   │               │ sqlite: sqlite: Denial of Service via use-after-free in      │
+│               │                 │          │        │                   │               │ R-Tree extension                                             │
+│               │                 │          │        │                   │               │ https://avd.aquasec.com/nvd/cve-2026-119378                  │
+│               ├─────────────────┤          │        │                   │               ├──────────────────────────────────────────────────────────────┤
+│               │ CVE-2026-119591 │          │        │                   │               │ sqlite: sqlite: Denial of Service via stack exhaustion in    │
+│               │                 │          │        │                   │               │ countOfViewOptimization()                                    │
+│               │                 │          │        │                   │               │ https://avd.aquasec.com/nvd/cve-2026-119591                  │
+│               ├─────────────────┼──────────┤        │                   │               ├──────────────────────────────────────────────────────────────┤
+│               │ CVE-2026-119377 │ LOW      │        │                   │               │ sqlite: sqlite: Authorization bypass via USING clause in     │
+│               │                 │          │        │                   │               │ JOIN queries                                                 │
+│               │                 │          │        │                   │               │ https://avd.aquasec.com/nvd/cve-2026-119377                  │
+├───────────────┼─────────────────┼──────────┤        ├───────────────────┼───────────────┼──────────────────────────────────────────────────────────────┤
+│ ssl_client    │ CVE-2026-124747 │ HIGH     │        │ 1.37.0-r31        │ 1.37.0-r35    │ busybox: Heap buffer overflow in wget FTP resume when the    │
+│               │                 │          │        │                   │               │ resume offset...                                             │
+│               │                 │          │        │                   │               │ https://avd.aquasec.com/nvd/cve-2026-124747                  │
+│               ├─────────────────┤          │        │                   ├───────────────┼──────────────────────────────────────────────────────────────┤
+│               │ CVE-2026-140044 │          │        │                   │ 1.37.0-r32    │ busybox: BusyBox: Information disclosure via unconfigured    │
+│               │                 │          │        │                   │               │ HTTP daemon document root                                    │
+│               │                 │          │        │                   │               │ https://avd.aquasec.com/nvd/cve-2026-140044                  │
+│               ├─────────────────┤          │        │                   ├───────────────┼──────────────────────────────────────────────────────────────┤
+│               │ CVE-2026-38754  │          │        │                   │ 1.37.0-r33    │ busybox: Busybox: Denial of Service via heap overflow in     │
+│               │                 │          │        │                   │               │ ifsbreakup() function                                        │
+│               │                 │          │        │                   │               │ https://avd.aquasec.com/nvd/cve-2026-38754                   │
+│               ├─────────────────┼──────────┤        │                   ├───────────────┼──────────────────────────────────────────────────────────────┤
+│               │ CVE-2026-38753  │ MEDIUM   │        │                   │ 1.37.0-r34    │ busybox: Busybox: Denial of Service via crafted AWK script   │
+│               │                 │          │        │                   │               │ in awk_sub() function...                                     │
+│               │                 │          │        │                   │               │ https://avd.aquasec.com/nvd/cve-2026-38753                   │
+│               ├─────────────────┤          │        │                   ├───────────────┼──────────────────────────────────────────────────────────────┤
+│               │ CVE-2026-38755  │          │        │                   │ 1.37.0-r35    │ busybox: Busybox: Denial of Service via heap overflow in     │
+│               │                 │          │        │                   │               │ evalcommand() function                                       │
+│               │                 │          │        │                   │               │ https://avd.aquasec.com/nvd/cve-2026-38755                   │
+│               ├─────────────────┼──────────┤        │                   │               ├──────────────────────────────────────────────────────────────┤
+│               │ CVE-2025-60876  │ LOW      │        │                   │               │ busybox: BusyBox wget: HTTP request-target allows header     │
+│               │                 │          │        │                   │               │ injection                                                    │
+│               │                 │          │        │                   │               │ https://avd.aquasec.com/nvd/cve-2025-60876                   │
+├───────────────┼─────────────────┼──────────┤        ├───────────────────┼───────────────┼──────────────────────────────────────────────────────────────┤
+│ zlib          │ CVE-2026-85091  │ HIGH     │        │ 1.3.2-r0          │ 1.3.2-r1      │ zlib: zlib: Heap buffer overflow in gz_vacate() allows       │
+│               │                 │          │        │                   │               │ arbitrary code execution                                     │
+│               │                 │          │        │                   │               │ https://avd.aquasec.com/nvd/cve-2026-85091                   │
+│               ├─────────────────┼──────────┤        │                   ├───────────────┼──────────────────────────────────────────────────────────────┤
+│               │ CVE-2026-4738   │ MEDIUM   │        │                   │ 1.4-r0        │ Improper Restriction of Operations within the Bounds of a    │
+│               │                 │          │        │                   │               │ Memory Buffe ......                                          │
+│               │                 │          │        │                   │               │ https://avd.aquasec.com/nvd/cve-2026-4738                    │
+└───────────────┴─────────────────┴──────────┴────────┴───────────────────┴───────────────┴──────────────────────────────────────────────────────────────┘
+
+Python (python-pkg)
+===================
+Total: 20 (UNKNOWN: 0, LOW: 3, MEDIUM: 9, HIGH: 7, CRITICAL: 1)
+
+┌───────────────────────────┬─────────────────────┬──────────┬────────┬───────────────────┬───────────────┬──────────────────────────────────────────────────────────────┐
+│          Library          │    Vulnerability    │ Severity │ Status │ Installed Version │ Fixed Version │                            Title                             │
+├───────────────────────────┼─────────────────────┼──────────┼────────┼───────────────────┼───────────────┼──────────────────────────────────────────────────────────────┤
+│ certifi                   │ CVE-2026-144304     │ CRITICAL │ fixed  │ 2026.6.17         │ 2026.10.18    │ python-certifi: Certifi: Distrust eMudhra intermediate CA    │
+│                           │                     │          │        │                   │               │ certificates due to security concerns                        │
+│                           │                     │          │        │                   │               │ https://avd.aquasec.com/nvd/cve-2026-144304                  │
+├───────────────────────────┼─────────────────────┼──────────┤        ├───────────────────┼───────────────┼──────────────────────────────────────────────────────────────┤
+│ jaraco.context (METADATA) │ CVE-2026-23949      │ HIGH     │        │ 5.3.0             │ 6.1.0         │ jaraco.context: jaraco.context: Path traversal via malicious │
+│                           │                     │          │        │                   │               │ tar archives                                                 │
+│                           │                     │          │        │                   │               │ https://avd.aquasec.com/nvd/cve-2026-23949                   │
+├───────────────────────────┼─────────────────────┤          │        ├───────────────────┼───────────────┼──────────────────────────────────────────────────────────────┤
+│ msgpack                   │ CVE-2026-114613     │          │        │ 1.1.2             │ 1.2.3         │ msgpack: msgpack: Denial of Service via memory leak during   │
+│                           │                     │          │        │                   │               │ map deserialization                                          │
+│                           │                     │          │        │                   │               │ https://avd.aquasec.com/nvd/cve-2026-114613                  │
+│                           ├─────────────────────┤          │        │                   ├───────────────┼──────────────────────────────────────────────────────────────┤
+│                           │ GHSA-6v7p-g79w-8964 │          │        │                   │ 1.2.1         │ MessagePack for Python: Out-of-bounds read / crash on        │
+│                           │                     │          │        │                   │               │ Unpacker reuse after a...                                    │
+│                           │                     │          │        │                   │               │ https://github.com/advisories/GHSA-6v7p-g79w-8964            │
+├───────────────────────────┼─────────────────────┼──────────┤        ├───────────────────┼───────────────┼──────────────────────────────────────────────────────────────┤
+│ pip (METADATA)            │ CVE-2023-5752       │ MEDIUM   │        │ 23.0.1            │ 23.3          │ pip: Mercurial configuration injectable in repo revision     │
+│                           │                     │          │        │                   │               │ when installing via pip                                      │
+│                           │                     │          │        │                   │               │ https://avd.aquasec.com/nvd/cve-2023-5752                    │
+│                           ├─────────────────────┤          │        │                   ├───────────────┼──────────────────────────────────────────────────────────────┤
+│                           │ CVE-2025-8869       │          │        │                   │ 25.3          │ pip: pip missing checks on symbolic link extraction          │
+│                           │                     │          │        │                   │               │ https://avd.aquasec.com/nvd/cve-2025-8869                    │
+│                           ├─────────────────────┤          │        │                   ├───────────────┼──────────────────────────────────────────────────────────────┤
+│                           │ CVE-2026-13346      │          │        │                   │ 26.2.0        │ pip: pip: Arbitrary file installation via malicious package  │
+│                           │                     │          │        │                   │               │ indexes                                                      │
+│                           │                     │          │        │                   │               │ https://avd.aquasec.com/nvd/cve-2026-13346                   │
+│                           ├─────────────────────┤          │        │                   ├───────────────┼──────────────────────────────────────────────────────────────┤
+│                           │ CVE-2026-3219       │          │        │                   │ 26.1          │ pip: pip: Incorrect file installation due to improper        │
+│                           │                     │          │        │                   │               │ archive handling                                             │
+│                           │                     │          │        │                   │               │ https://avd.aquasec.com/nvd/cve-2026-3219                    │
+│                           ├─────────────────────┤          │        │                   │               ├──────────────────────────────────────────────────────────────┤
+│                           │ CVE-2026-6357       │          │        │                   │               │ pip: pip: Arbitrary code execution or information disclosure │
+│                           │                     │          │        │                   │               │ via malicious wheel package...                               │
+│                           │                     │          │        │                   │               │ https://avd.aquasec.com/nvd/cve-2026-6357                    │
+│                           ├─────────────────────┤          │        │                   ├───────────────┼──────────────────────────────────────────────────────────────┤
+│                           │ CVE-2026-8643       │          │        │                   │ 26.1.2        │ python-pip: Path traversal via malicious entry point name in │
+│                           │                     │          │        │                   │               │ pip wheel installation...                                    │
+│                           │                     │          │        │                   │               │ https://avd.aquasec.com/nvd/cve-2026-8643                    │
+│                           ├─────────────────────┼──────────┤        │                   ├───────────────┼──────────────────────────────────────────────────────────────┤
+│                           │ CVE-2026-1703       │ LOW      │        │                   │ 26.0          │ pip: pip: Information disclosure via path traversal when     │
+│                           │                     │          │        │                   │               │ installing crafted wheel archives...                         │
+│                           │                     │          │        │                   │               │ https://avd.aquasec.com/nvd/cve-2026-1703                    │
+├───────────────────────────┼─────────────────────┼──────────┤        ├───────────────────┼───────────────┼──────────────────────────────────────────────────────────────┤
+│ setuptools (METADATA)     │ CVE-2026-59890      │ MEDIUM   │        │ 79.0.1            │ 83.0.0        │ setuptools: setuptools: MANIFEST.in exclusion bypass in      │
+│                           │                     │          │        │                   │               │ sdist via Unicode normalization collision (NFC/NFD)...       │
+│                           │                     │          │        │                   │               │ https://avd.aquasec.com/nvd/cve-2026-59890                   │
+│                           ├─────────────────────┼──────────┤        │                   ├───────────────┼──────────────────────────────────────────────────────────────┤
+│                           │ GHSA-xmj3-9gf7-h52w │ LOW      │        │                   │ 84.1.0        │ setuptools: Windows path escape via namespace_packages.txt   │
+│                           │                     │          │        │                   │               │ during legacy wheel installation Description...              │
+│                           │                     │          │        │                   │               │ https://github.com/advisories/GHSA-xmj3-9gf7-h52w            │
+├───────────────────────────┼─────────────────────┼──────────┤        ├───────────────────┼───────────────┼──────────────────────────────────────────────────────────────┤
+│ setuptools                │ CVE-2025-47273      │ HIGH     │        │ 70.3.0            │ 78.1.1        │ setuptools: Path Traversal Vulnerability in setuptools       │
+│                           │                     │          │        │                   │               │ PackageIndex                                                 │
+│                           │                     │          │        │                   │               │ https://avd.aquasec.com/nvd/cve-2025-47273                   │
+│                           ├─────────────────────┼──────────┤        │                   ├───────────────┼──────────────────────────────────────────────────────────────┤
+│                           │ CVE-2026-59890      │ MEDIUM   │        │                   │ 83.0.0        │ setuptools: setuptools: MANIFEST.in exclusion bypass in      │
+│                           │                     │          │        │                   │               │ sdist via Unicode normalization collision (NFC/NFD)...       │
+│                           │                     │          │        │                   │               │ https://avd.aquasec.com/nvd/cve-2026-59890                   │
+│                           ├─────────────────────┼──────────┤        │                   ├───────────────┼──────────────────────────────────────────────────────────────┤
+│                           │ GHSA-xmj3-9gf7-h52w │ LOW      │        │                   │ 84.1.0        │ setuptools: Windows path escape via namespace_packages.txt   │
+│                           │                     │          │        │                   │               │ during legacy wheel installation Description...              │
+│                           │                     │          │        │                   │               │ https://github.com/advisories/GHSA-xmj3-9gf7-h52w            │
+├───────────────────────────┼─────────────────────┼──────────┤        ├───────────────────┼───────────────┼──────────────────────────────────────────────────────────────┤
+│ urllib3                   │ CVE-2026-97687      │ HIGH     │        │ 2.7.0             │ 2.8.0         │ urllib3: urllib3: Traffic interception via HTTPS proxy TLS   │
+│                           │                     │          │        │                   │               │ configuration override                                       │
+│                           │                     │          │        │                   │               │ https://avd.aquasec.com/nvd/cve-2026-97687                   │
+│                           ├─────────────────────┤          │        │                   │               ├──────────────────────────────────────────────────────────────┤
+│                           │ CVE-2026-97689      │          │        │                   │               │ urllib3: urllib3: Denial of Service via unbounded memory     │
+│                           │                     │          │        │                   │               │ allocation in chunk parser...                                │
+│                           │                     │          │        │                   │               │ https://avd.aquasec.com/nvd/cve-2026-97689                   │
+│                           ├─────────────────────┼──────────┤        │                   │               ├──────────────────────────────────────────────────────────────┤
+│                           │ CVE-2026-97688      │ MEDIUM   │        │                   │               │ urllib3: urllib3: Denial of Service via infinite loop during │
+│                           │                     │          │        │                   │               │ chunked Deflate decoding...                                  │
+│                           │                     │          │        │                   │               │ https://avd.aquasec.com/nvd/cve-2026-97688                   │
+├───────────────────────────┼─────────────────────┼──────────┤        ├───────────────────┼───────────────┼──────────────────────────────────────────────────────────────┤
+│ wheel (METADATA)          │ CVE-2026-24049      │ HIGH     │        │ 0.45.1            │ 0.46.2        │ wheel: wheel: Privilege Escalation or Arbitrary Code         │
+│                           │                     │          │        │                   │               │ Execution via malicious wheel file...                        │
+│                           │                     │          │        │                   │               │ https://avd.aquasec.com/nvd/cve-2026-24049                   │
+└───────────────────────────┴─────────────────────┴──────────┴────────┴───────────────────┴───────────────┴──────────────────────────────────────────────────────────────┘
+
+/app/venv/Lib/site-packages/sqlmap/lib/utils/__pycache__/jwt.cpython-314.pyc (secrets)
+======================================================================================
+Total: 3 (UNKNOWN: 0, LOW: 0, MEDIUM: 3, HIGH: 0, CRITICAL: 0)
+
+MEDIUM: JWT (jwt-token)
+════════════════════════════════════════
+JWT token
+────────────────────────────────────────
+
+
+MEDIUM: JWT (jwt-token)
+════════════════════════════════════════
+JWT token
+────────────────────────────────────────
+
+
+MEDIUM: JWT (jwt-token)
+════════════════════════════════════════
+JWT token
+────────────────────────────────────────
+
+
+
+/app/venv/Lib/site-packages/sqlmap/lib/utils/jwt.py (secrets)
+=============================================================
+Total: 3 (UNKNOWN: 0, LOW: 0, MEDIUM: 3, HIGH: 0, CRITICAL: 0)
+
+MEDIUM: JWT (jwt-token)
+════════════════════════════════════════
+JWT token
+────────────────────────────────────────
+ /app/venv/Lib/site-packages/sqlmap/lib/utils/jwt.py:32 (offset: 1118 bytes) (added by 'COPY --chown=appuser:appuser . . # build')
+────────────────────────────────────────
+  30       """Split and decode a JWT into its header/payload/signature parts (None if it is not a well-form
+  31   
+  32 [     >>> data = parseJWT("*******************************************")
+  33       >>> data["header"]["alg"] == "none" and data["payload"]["user"] == "admin"
+────────────────────────────────────────
+
+
+MEDIUM: JWT (jwt-token)
+════════════════════════════════════════
+JWT token
+────────────────────────────────────────
+ /app/venv/Lib/site-packages/sqlmap/lib/utils/jwt.py:92 (offset: 3556 bytes) (added by 'COPY --chown=appuser:appuser . . # build')
+────────────────────────────────────────
+  90       >>> crackHMAC(token, ["admin", "letmein"]) is None
+  91       True
+  92 [     >>> crackHMAC("********************************************x", ["secret"]) is None
+  93       True
+────────────────────────────────────────
+
+
+MEDIUM: JWT (jwt-token)
+════════════════════════════════════════
+JWT token
+────────────────────────────────────────
+ /app/venv/Lib/site-packages/sqlmap/lib/utils/jwt.py:124 (offset: 4939 bytes) (added by 'COPY --chown=appuser:appuser . . # build')
+────────────────────────────────────────
+ 122       alg:none / bit-flipped / expired forgery) are layered on top by the caller, which owns response 
+ 123   
+ 124 [     >>> sorted(_[0] for _ in auditJWT("*******************************************"))
+ 125       ['alg-none', 'no-expiry']
+────────────────────────────────────────
+
+
