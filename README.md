@@ -4,7 +4,7 @@
 
 Server-side messenger built with Python and Flask. Part of a self-paced AppSec learning roadmap.
 
-This is the main project of the roadmap, where vulnerabilities are intentionally introduced, exploited, and then mitigated. Stages 1-37 are completed.
+This is the main project of the roadmap, where vulnerabilities are intentionally introduced, exploited, and then mitigated. Stages 1-38 are completed.
 
 ## 🎯 Roadmap Progress
 
@@ -45,6 +45,7 @@ This is the main project of the roadmap, where vulnerabilities are intentionally
 - [x] Stage 35: DAST — Nuclei Report Analysis
 - [x] Stage 36: DAST — Writing Custom Nuclei Templates
 - [x] Stage 37: SCA — Introduction to Trivy
+- [x] Stage 38: SCA — Trivy Report Triage
 
 ## 📝 Security Writeups
 
@@ -79,6 +80,7 @@ This is the main project of the roadmap, where vulnerabilities are intentionally
 - [Stage 35: Nuclei Report Analysis](writeups/stage-35-nuclei-report-analysis.md)
 - [Stage 36: Custom Nuclei Templates](writeups/stage-36-nuclei-custom-template.md)
 - [Stage 37: Trivy SCA](writeups/stage-37-trivy.md)
+- [Stage 38: Trivy Report Triage](writeups/stage-38-trivy-triage.md)
 
 👉 [View all PortSwigger labs and external writeups in the appsec-writeups repository](https://github.com/foxxxymiron/appsec-writeups-part1)
 
@@ -101,7 +103,7 @@ Login & Chat Interface
 - OWASP ZAP (DAST tool, Stage 30–33)
 - Interactsh (OAST, Stage 33)
 - Nuclei (DAST tool, Stage 34–36)
-- Trivy (SCA tool, Stage 37)
+- Trivy (SCA tool, Stage 37–38)
 
 ## Features
 
@@ -168,6 +170,9 @@ Login & Chat Interface
 - DAST Nuclei Report Analysis (Stage 35): Ran an authenticated Nuclei scan with a session cookie (`-header "Cookie: session=..."`). Both scans (unauthenticated and authenticated) returned 0 matches (10,851 HTTP connections with session). Confirmed that logic flaws (CWE-639, CWE-840, CWE-362) are outside the scope of template-based scanning and were verified manually in earlier stages.
 - DAST Custom Nuclei Template (Stage 36): Wrote a custom Nuclei template `missing-rate-limit.yaml` that detects the absence of rate limiting on `/login`. Validated the template, tested with rate limiting disabled (10 matches), and tested with rate limiting enabled (5 matches, 429 on the rest).
 - SCA Trivy (Stage 37): Installed Trivy v0.77.0. Scanned `requirements.txt` (0 vulnerabilities in direct dependencies) and the Docker image. Result: Alpine 3.24.2 — 86 findings (HIGH 38, MEDIUM 33, LOW 14, CRITICAL 0); Python packages — 20 findings (CRITICAL 1, HIGH 7, MEDIUM 9, LOW 3); Secrets — 3 false positives (JWT examples in `sqlmap` docstrings). Prioritized CRITICAL/HIGH: `certifi` CVE-2026-144304 (reachable via `requests`/`urllib3`), `krb5`, `openssl`, `busybox`, `urllib3`, `wheel`, `setuptools`.
+- SCA Trivy Triage (Stage 38): Triaged the Trivy report. Classified findings as Fix (CRITICAL/HIGH), Acknowledge (UNKNOWN severity), and False Positive (JWT docstrings). Produced a remediation plan: update `certifi`, `urllib3`, `wheel`, `setuptools`; rebuild the base image; add `.trivyignore`; integrate `trivy image --severity HIGH,CRITICAL --exit-code 1` into CI/CD.
+
+The malicious XSS payload remains in the database to demonstrate that safe rendering prevents execution even if malicious data is stored.
 
 ## Limitations (by design)
 
@@ -269,7 +274,7 @@ appsec-messenger-flask/
  │       ├── burp-suite/             Stage 29 PoC screenshots
  │       ├── owasp-zap/              Stage 30–33 PoC screenshots
  │       ├── nuclei/                 Stage 34–36 PoC screenshots
- │       └── trivy/                  Stage 37 PoC screenshots
+ │       └── trivy/                  Stage 37–38 PoC screenshots
  ├── writeups/
  │   ├── stage-6-sqli.md             SQL Injection report (Stage 6)
  │   ├── stage-8-xss.md              Stored XSS report (Stage 8)
@@ -301,7 +306,8 @@ appsec-messenger-flask/
  │   ├── stage-34-nuclei.md          Nuclei report (Stage 34)
  │   ├── stage-35-nuclei-report-analysis.md Nuclei Report Analysis report (Stage 35)
  │   ├── stage-36-nuclei-custom-template.md Custom Nuclei Templates report (Stage 36)
- │   └── stage-37-trivy.md           Trivy SCA report (Stage 37)
+ │   ├── stage-37-trivy.md           Trivy SCA report (Stage 37)
+ │   └── stage-38-trivy-triage.md    Trivy Report Triage report (Stage 38)
  └── venv/                           (not tracked)
 ```
 
@@ -426,6 +432,7 @@ All vulnerabilities introduced during the roadmap have been patched using best p
 - **DAST Nuclei Report Analysis (Stage 35):** Ran an authenticated Nuclei scan with a session cookie (`-header "Cookie: session=..."`). Both scans (unauthenticated and authenticated) returned 0 matches (10,851 HTTP connections with session). Confirmed that logic flaws (CWE-639, CWE-840, CWE-362) are outside the scope of template-based scanning and were verified manually in earlier stages.
 - **DAST Custom Nuclei Template (Stage 36):** Wrote a custom Nuclei template `missing-rate-limit.yaml` that detects the absence of rate limiting on `/login`. Validated the template, tested with rate limiting disabled (10 matches), and tested with rate limiting enabled (5 matches, 429 on the rest).
 - **SCA with Trivy (Stage 37):** Installed Trivy v0.77.0. Scanned `requirements.txt` (0 vulnerabilities in direct dependencies) and the Docker image. Result: Alpine 3.24.2 — 86 findings (HIGH 38, MEDIUM 33, LOW 14, CRITICAL 0); Python packages — 20 findings (CRITICAL 1, HIGH 7, MEDIUM 9, LOW 3); Secrets — 3 false positives (JWT examples in `sqlmap` docstrings). Prioritized CRITICAL/HIGH: `certifi` CVE-2026-144304 (reachable via `requests`/`urllib3`), `krb5`, `openssl`, `busybox`, `urllib3`, `wheel`, `setuptools`.
+- **SCA Trivy Triage (Stage 38):** Triaged the Trivy report. Classified findings as Fix (CRITICAL/HIGH), Acknowledge (UNKNOWN severity), and False Positive (JWT docstrings). Produced a remediation plan: update `certifi`, `urllib3`, `wheel`, `setuptools`; rebuild the base image; add `.trivyignore`; integrate `trivy image --severity HIGH,CRITICAL --exit-code 1` into CI/CD.
 
 The malicious XSS payload remains in the database to demonstrate that safe rendering prevents execution even if malicious data is stored.
 
@@ -435,6 +442,7 @@ The malicious XSS payload remains in the database to demonstrate that safe rende
 - Security headers like `HttpOnly` cookies, safe DOM rendering, and frame-embedding restrictions provide Defense in Depth against session hijacking, XSS, and Clickjacking.
 - Rate limiter on `/login` was temporarily disabled during Stage 33 scanning; it was re-enabled and verified in Stage 36.
 - Trivy `requirements.txt` scan covers only direct dependencies; image scan covers transitive dependencies and base image packages. Base image CVE fixes require rebuilding with a newer digest (Stage 37).
+- Trivy triage (Stage 38) classified false positives (JWT docstrings) and accepted risk (UNKNOWN severity) separately from fixable findings.
 
 ## Author
 
