@@ -12,7 +12,7 @@ from flask_limiter.util import get_remote_address
 
 app = Flask(__name__)
 app.secret_key = 'dev-secret-key-change-me'
-
+ALLOWED_ORIGINS = {'http://app.localhost:5000'}
 
 limiter = Limiter(
     get_remote_address,
@@ -23,9 +23,11 @@ limiter = Limiter(
 
 
 @app.after_request
-def add_security_headers(response):
-    response.headers['X-Frame-Options'] = 'DENY'
-    response.headers['Content-Security-Policy'] = "frame-ancestors 'none'"
+def add_cors_headers(response):
+    origin = request.headers.get('Origin')
+    if origin in ALLOWED_ORIGINS:
+        response.headers['Access-Control-Allow-Origin'] = origin
+        response.headers['Access-Control-Allow-Credentials'] = 'true'
     return response
 
 

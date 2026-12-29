@@ -4,7 +4,7 @@
 
 Server-side messenger built with Python and Flask. Part of a self-paced AppSec learning roadmap.
 
-This is the main project of the roadmap, where vulnerabilities are intentionally introduced, exploited, and then mitigated. Stages 1-38 are completed.
+This is the main project of the roadmap, where vulnerabilities are intentionally introduced, exploited, and then mitigated. Stages 1-39 are completed.
 
 ## 🎯 Roadmap Progress
 
@@ -46,6 +46,7 @@ This is the main project of the roadmap, where vulnerabilities are intentionally
 - [x] Stage 36: DAST — Writing Custom Nuclei Templates
 - [x] Stage 37: SCA — Introduction to Trivy
 - [x] Stage 38: SCA — Trivy Report Triage
+- [x] Stage 39: CORS — Misconfigured CORS Policy & Mitigation
 
 ## 📝 Security Writeups
 
@@ -81,6 +82,7 @@ This is the main project of the roadmap, where vulnerabilities are intentionally
 - [Stage 36: Custom Nuclei Templates](writeups/stage-36-nuclei-custom-template.md)
 - [Stage 37: Trivy SCA](writeups/stage-37-trivy.md)
 - [Stage 38: Trivy Report Triage](writeups/stage-38-trivy-triage.md)
+- [Stage 39: CORS](writeups/stage-39-cors.md)
 
 👉 [View all PortSwigger labs and external writeups in the appsec-writeups repository](https://github.com/foxxxymiron/appsec-writeups-part1)
 
@@ -104,6 +106,7 @@ Login & Chat Interface
 - Interactsh (OAST, Stage 33)
 - Nuclei (DAST tool, Stage 34–36)
 - Trivy (SCA tool, Stage 37–38)
+- CORS (Stage 39)
 
 ## Features
 
@@ -171,6 +174,7 @@ Login & Chat Interface
 - DAST Custom Nuclei Template (Stage 36): Wrote a custom Nuclei template `missing-rate-limit.yaml` that detects the absence of rate limiting on `/login`. Validated the template, tested with rate limiting disabled (10 matches), and tested with rate limiting enabled (5 matches, 429 on the rest).
 - SCA Trivy (Stage 37): Installed Trivy v0.77.0. Scanned `requirements.txt` (0 vulnerabilities in direct dependencies) and the Docker image. Result: Alpine 3.24.2 — 86 findings (HIGH 38, MEDIUM 33, LOW 14, CRITICAL 0); Python packages — 20 findings (CRITICAL 1, HIGH 7, MEDIUM 9, LOW 3); Secrets — 3 false positives (JWT examples in `sqlmap` docstrings). Prioritized CRITICAL/HIGH: `certifi` CVE-2026-144304 (reachable via `requests`/`urllib3`), `krb5`, `openssl`, `busybox`, `urllib3`, `wheel`, `setuptools`.
 - SCA Trivy Triage (Stage 38): Triaged the Trivy report. Classified findings as Fix (CRITICAL/HIGH), Acknowledge (UNKNOWN severity), and False Positive (JWT docstrings). Produced a remediation plan: update `certifi`, `urllib3`, `wheel`, `setuptools`; rebuild the base image; add `.trivyignore`; integrate `trivy image --severity HIGH,CRITICAL --exit-code 1` into CI/CD.
+- CORS Misconfiguration (Stage 39): Demonstrated a misconfigured CORS policy (origin reflection + credentials) and fixed it with an allowlist. Confirmed that the browser's `SameSite`/port-binding layer limited exploitation in the lab, but the misconfiguration remains a latent vulnerability.
 
 The malicious XSS payload remains in the database to demonstrate that safe rendering prevents execution even if malicious data is stored.
 
@@ -187,6 +191,7 @@ The malicious XSS payload remains in the database to demonstrate that safe rende
 - Nuclei was run both unauthenticated and authenticated (Stages 34–35); both scans returned 0 matches. Logic flaws are outside its scope.
 - Trivy scans `requirements.txt` (direct dependencies only) and the Docker image; transitive dependencies are covered only via the image scan. Base image CVE fixes require rebuilding with a newer digest (Stage 37).
 - Stage 32 recommendations are deferred to the hardening stages (43–44); no code changes were made for header hardening.
+- CORS misconfiguration (Stage 39) is fixed with an allowlist, but exploitation was limited by the browser's `SameSite`/port-binding layer in the lab.
 - **Repository structure recommendation:** This project keeps both vulnerable and mitigated code in a single repository. A better practice for a learning roadmap is to maintain **two separate repositories** — one with intentionally vulnerable code (for exploitation labs) and one with secured code (for mitigation labs). This avoids confusion and keeps the vulnerable surface clearly separated from the hardened one.
 
 ## Project Structure
@@ -207,6 +212,8 @@ appsec-messenger-flask/
  ├── README.docker.md                Docker run instructions
  ├── secrets/
  │   └── db_password.txt             PostgreSQL password (not tracked, Stage 25)
+ ├── cors-lab/
+ │   └── evil.html                   CORS lab test page (Stage 39)
  ├── zap-reports/
  │   ├── zap-report.html             ZAP HTML report (Stage 31)
  │   ├── zap.yaml                    ZAP automation plan (Stage 31)
@@ -274,7 +281,8 @@ appsec-messenger-flask/
  │       ├── burp-suite/             Stage 29 PoC screenshots
  │       ├── owasp-zap/              Stage 30–33 PoC screenshots
  │       ├── nuclei/                 Stage 34–36 PoC screenshots
- │       └── trivy/                  Stage 37–38 PoC screenshots
+ │       ├── trivy/                  Stage 37–38 PoC screenshots
+ │       └── cors/                   Stage 39 PoC screenshots
  ├── writeups/
  │   ├── stage-6-sqli.md             SQL Injection report (Stage 6)
  │   ├── stage-8-xss.md              Stored XSS report (Stage 8)
@@ -307,7 +315,8 @@ appsec-messenger-flask/
  │   ├── stage-35-nuclei-report-analysis.md Nuclei Report Analysis report (Stage 35)
  │   ├── stage-36-nuclei-custom-template.md Custom Nuclei Templates report (Stage 36)
  │   ├── stage-37-trivy.md           Trivy SCA report (Stage 37)
- │   └── stage-38-trivy-triage.md    Trivy Report Triage report (Stage 38)
+ │   ├── stage-38-trivy-triage.md    Trivy Report Triage report (Stage 38)
+ │   └── stage-39-cors.md            CORS report (Stage 39)
  └── venv/                           (not tracked)
 ```
 
@@ -433,6 +442,7 @@ All vulnerabilities introduced during the roadmap have been patched using best p
 - **DAST Custom Nuclei Template (Stage 36):** Wrote a custom Nuclei template `missing-rate-limit.yaml` that detects the absence of rate limiting on `/login`. Validated the template, tested with rate limiting disabled (10 matches), and tested with rate limiting enabled (5 matches, 429 on the rest).
 - **SCA with Trivy (Stage 37):** Installed Trivy v0.77.0. Scanned `requirements.txt` (0 vulnerabilities in direct dependencies) and the Docker image. Result: Alpine 3.24.2 — 86 findings (HIGH 38, MEDIUM 33, LOW 14, CRITICAL 0); Python packages — 20 findings (CRITICAL 1, HIGH 7, MEDIUM 9, LOW 3); Secrets — 3 false positives (JWT examples in `sqlmap` docstrings). Prioritized CRITICAL/HIGH: `certifi` CVE-2026-144304 (reachable via `requests`/`urllib3`), `krb5`, `openssl`, `busybox`, `urllib3`, `wheel`, `setuptools`.
 - **SCA Trivy Triage (Stage 38):** Triaged the Trivy report. Classified findings as Fix (CRITICAL/HIGH), Acknowledge (UNKNOWN severity), and False Positive (JWT docstrings). Produced a remediation plan: update `certifi`, `urllib3`, `wheel`, `setuptools`; rebuild the base image; add `.trivyignore`; integrate `trivy image --severity HIGH,CRITICAL --exit-code 1` into CI/CD.
+- **CORS Misconfiguration (Stage 39):** Demonstrated a misconfigured CORS policy (origin reflection + credentials) and fixed it with an allowlist. Confirmed that the browser's `SameSite`/port-binding layer limited exploitation in the lab, but the misconfiguration remains a latent vulnerability.
 
 The malicious XSS payload remains in the database to demonstrate that safe rendering prevents execution even if malicious data is stored.
 
@@ -443,6 +453,7 @@ The malicious XSS payload remains in the database to demonstrate that safe rende
 - Rate limiter on `/login` was temporarily disabled during Stage 33 scanning; it was re-enabled and verified in Stage 36.
 - Trivy `requirements.txt` scan covers only direct dependencies; image scan covers transitive dependencies and base image packages. Base image CVE fixes require rebuilding with a newer digest (Stage 37).
 - Trivy triage (Stage 38) classified false positives (JWT docstrings) and accepted risk (UNKNOWN severity) separately from fixable findings.
+- CORS misconfiguration (Stage 39) was fixed with an allowlist; exploitation was limited by the browser's `SameSite`/port-binding layer.
 
 ## Author
 

