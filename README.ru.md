@@ -4,7 +4,7 @@
 
 Серверный мессенджер на Python и Flask. Часть самостоятельного учебного плана по AppSec.
 
-Это основной проект роадмапа, в котором уязвимости намеренно внедряются, эксплуатируются, а затем исправляются. Этапы 1–39 завершены.
+Это основной проект роадмапа, в котором уязвимости намеренно внедряются, эксплуатируются, а затем исправляются. Этапы 1–40 завершены.
 
 ## 🎯 Прогресс роадмапа
 
@@ -47,6 +47,7 @@
 - [x] Этап 37: SCA — Знакомство с Trivy
 - [x] Этап 38: SCA — Разбор отчёта Trivy
 - [x] Этап 39: CORS — Неправильная политика CORS и её последствия
+- [x] Этап 40: JWT — Структура и подделка через утёкший секрет
 
 ## 📝 Отчёты по безопасности
 
@@ -83,6 +84,7 @@
 - [Этап 37: Trivy SCA](writeups/stage-37-trivy.ru.md)
 - [Этап 38: Разбор отчёта Trivy](writeups/stage-38-trivy-triage.ru.md)
 - [Этап 39: CORS](writeups/stage-39-cors.ru.md)
+- [Этап 40: JWT подделка](writeups/stage-40-jwt-forgery.ru.md)
 
 👉 [Посмотреть все лабораторные PortSwigger и внешние отчёты в репозитории appsec-writeups-part1](https://github.com/foxxxymiron/appsec-writeups-part1)
 
@@ -97,6 +99,7 @@
 - Jinja2 (шаблоны)
 - SQLite (база данных)
 - PostgreSQL (контейнер с БД, Этап 25)
+- PyJWT (JWT-стенд, Этап 40)
 - HTML5, CSS3, Vanilla JavaScript
 - Docker (контейнеризация)
 - Docker Compose (оркестрация нескольких контейнеров)
@@ -175,6 +178,7 @@
 - SCA Trivy (Этап 37): Установлен Trivy v0.77.0. Просканирован `requirements.txt` (0 уязвимостей в прямых зависимостях) и Docker-образ. Результат: Alpine 3.24.2 — 86 находок (HIGH 38, MEDIUM 33, LOW 14, CRITICAL 0); Python-пакеты — 20 находок (CRITICAL 1, HIGH 7, MEDIUM 9, LOW 3); Секреты — 3 ложных срабатывания (примеры JWT в docstring'ах `sqlmap`). Приоритизированы CRITICAL/HIGH: `certifi` CVE-2026-144304 (достижимо через `requests`/`urllib3`), `krb5`, `openssl`, `busybox`, `urllib3`, `wheel`, `setuptools`.
 - SCA Trivy Triage (Этап 38): Проведён триаж отчёта Trivy. Находки классифицированы как Fix (CRITICAL/HIGH), Acknowledge (UNKNOWN severity) и False Positive (JWT в docstring'ах). Составлен план исправления: обновить `certifi`, `urllib3`, `wheel`, `setuptools`; пересобрать базовый образ; добавить `.trivyignore`; интегрировать `trivy image --severity HIGH,CRITICAL --exit-code 1` в CI/CD.
 - Неправильная политика CORS (Этап 39): Продемонстрирована неправильная политика CORS (отражение Origin + credentials) и исправление через allowlist. Подтверждено, что браузерный слой `SameSite`/port-binding ограничил эксплуатацию в лабе, но мисконфиг остаётся спящей уязвимостью.
+- JWT подделка (Этап 40): Создан отдельный стенд (`labs/jwt-lab/`) на Flask + PyJWT (HS256). Секрет подписи утёк в `leaked_secret.txt`. Стенд демонстрирует подделку токена для несуществующего пользователя `guest / admin` — сервер доверяет claims из JWT без проверки БД. Меры: секрет в env/secrets manager, стойкий ключ + ротация, серверная проверка claims, allowlist алгоритмов, HttpOnly cookies.
 
 Вредоносный XSS-пейлоад остается в базе данных, чтобы продемонстрировать, что безопасный рендеринг предотвращает выполнение, даже если вредоносные данные сохранены.
 
@@ -192,6 +196,7 @@
 - Trivy сканирует `requirements.txt` (только прямые зависимости) и Docker-образ; транзитивные зависимости покрываются только сканированием образа. Исправление CVE базового образа требует пересборки с более новым дайджестом (Этап 37).
 - Рекомендации Stage 32 отложены до этапов харденинга (43–44); код для заголовков безопасности не менялся.
 - Неправильная политика CORS (Этап 39) исправлена через allowlist, но эксплуатация была ограничена браузерным слоем `SameSite`/port-binding в лабе.
+- JWT-стенд (Этап 40) — **отдельная лаборатория** в `labs/jwt-lab/`, не часть основного мессенджера. Основное приложение продолжает использовать session-based аутентификацию.
 - **Рекомендация по структуре репозитория:** В этом проекте уязвимый и исправленный код живут в одном репозитории. Для учебного роадмапа лучше вести **два отдельных репозитория** — один с намеренно уязвимым кодом (для лабораторий эксплуатации), другой с защищённым (для лабораторий митигации). Это снимает путаницу и чётко разделяет уязвимую поверхность и укреплённую.
 
 ## Структура проекта
@@ -204,42 +209,55 @@ appsec-messenger-flask/
  ├── inject_clickjacking.py          Скрипт для внедрения вредоносной ссылки в БД (Этап 15)
  ├── exploit_rc.py                   Скрипт для эксплуатации Race Condition (Этап 17)
  ├── bruteforce_test.py              Скрипт для брутфорса логина (Этап 20)
+ ├── crud_test.py                    Скрипт для тестирования CRUD
  ├── requirements.txt                Python зависимости
  ├── app.db                          База данных SQLite (не отслеживается)
  ├── Dockerfile                      Инструкции сборки Docker
  ├── .dockerignore                   Исключения контекста Docker
  ├── docker-compose.yml              Оркестрация контейнеров (Этап 25, 31)
+ ├── .gitignore                      Правила игнорирования Git
+ ├── .editorconfig                   Конфигурация редактора
+ ├── LICENSE                         Лицензия
+ ├── README.md                       Английский README
+ ├── README.ru.md                    Этот файл
  ├── README.docker.md                Инструкции по запуску Docker
+ ├── README.docker.ru.md             Инструкции по запуску Docker (RU)
  ├── secrets/
  │   └── db_password.txt             Пароль PostgreSQL (не отслеживается, Этап 25)
- ├── cors-lab/
- │   └── evil.html                   Тестовая страница CORS-лабы (Этап 39)
- ├── zap-reports/
- │   ├── zap-report.html             HTML-отчёт ZAP (Этап 31)
- │   ├── zap.yaml                    План автоматизации ZAP (Этап 31)
- │   └── stage-33-zap-oast-report.html HTML-отчёт ZAP (Этап 33)
+ ├── labs/
+ │   ├── cors-lab/
+ │   │   └── evil.html               Тестовая страница CORS-лабы (Этап 39)
+ │   ├── jwt-lab/
+ │   │   ├── app.py                  Flask-приложение JWT-лабы (Этап 40)
+ │   │   ├── attack.py               Скрипт подделки JWT (Этап 40)
+ │   │   ├── leaked_secret.txt       Утёкший секрет HS256 (Этап 40)
+ │   │   └── templates/
+ │   │       ├── register.html       Страница регистрации
+ │   │       └── chat.html           Страница чата
+ │   ├── nuclei-templates-custom/
+ │   │   └── missing-rate-limit.yaml Кастомный шаблон Nuclei (Этап 36)
+ │   └── semgrep-labs/
+ │       ├── vulnerable.py           Пример уязвимого кода для Semgrep (Этап 26, не отслеживается)
+ │       ├── sneaky.py               Пример кода для теста false-negative (Этап 26, не отслеживается)
+ │       ├── result.json             Файл вывода Semgrep (Этап 26, не отслеживается)
+ │       ├── custom-rules/
+ │       │   ├── rules.yml           Кастомные правила Semgrep (Этап 28)
+ │       │   └── test_custom.py      Тестовый файл для кастомных правил (Этап 28)
+ │       └── reports/
+ │           ├── stage-27-semgrep-app-before-annotations.txt
+ │           ├── stage-27-semgrep-app-after-annotations.txt
+ │           ├── stage-28-semgrep-custom-test.txt
+ │           └── stage-28-semgrep-custom-app.txt
  ├── nuclei-reports/
  │   ├── nuclei-report.txt           Отчёт Nuclei (Этап 34, игнорируется в .gitignore)
  │   ├── nuclei-auth-report.txt      Аутентифицированный отчёт Nuclei (Этап 35, игнорируется в .gitignore)
  │   ├── stage-36-nuclei-template-scan-report.txt Отчёт кастомного шаблона Nuclei (Этап 36, игнорируется в .gitignore)
  │   └── stage-36-nuclei-template-scan-report-with-limit.txt Отчёт кастомного шаблона Nuclei с лимитером (Этап 36, игнорируется в .gitignore)
- ├── nuclei-templates-custom/
- │   └── missing-rate-limit.yaml     Кастомный шаблон Nuclei (Этап 36)
  ├── trivy-reports/
  │   ├── trivy-fs-report.txt         Отчёт Trivy по зависимостям (Этап 37)
  │   └── trivy-image-report.txt      Отчёт Trivy по образу (Этап 37)
- ├── semgrep-labs/
- │   ├── vulnerable.py               Пример уязвимого кода для Semgrep (Этап 26, не отслеживается)
- │   ├── sneaky.py                   Пример кода для теста false-negative (Этап 26, не отслеживается)
- │   ├── result.json                 Файл вывода Semgrep (Этап 26, не отслеживается)
- │   ├── custom-rules/
- │   │   ├── rules.yml               Кастомные правила Semgrep (Этап 28)
- │   │   └── test_custom.py          Тестовый файл для кастомных правил (Этап 28)
- │   └── reports/
- │       ├── stage-27-semgrep-app-before-annotations.txt
- │       ├── stage-27-semgrep-app-after-annotations.txt
- │       ├── stage-28-semgrep-custom-test.txt
- │       └── stage-28-semgrep-custom-app.txt
+ ├── static_old/
+ │   └── secret.txt                  Старые статические файлы (тест Этапа 19)
  ├── attack/
  │   ├── clickjacking_realisation.html   PoC эксплуатации Clickjacking (Этап 15)
  │   └── xxe_realisation.xml             Пейлоад эксплуатации XXE (Этап 16)
@@ -282,7 +300,8 @@ appsec-messenger-flask/
  │       ├── owasp-zap/              Скриншоты PoC Этапов 30–33
  │       ├── nuclei/                 Скриншоты PoC Этапов 34–36
  │       ├── trivy/                  Скриншоты PoC Этапов 37–38
- │       └── cors/                   Скриншоты PoC Этапа 39
+ │       ├── cors/                   Скриншоты PoC Этапа 39
+ │       └── jwt/                    Скриншоты PoC Этапа 40
  ├── writeups/
  │   ├── stage-6-sqli.ru.md          Отчёт по SQL-инъекциям (Этап 6)
  │   ├── stage-8-xss.ru.md           Отчёт по Stored XSS (Этап 8)
@@ -316,7 +335,8 @@ appsec-messenger-flask/
  │   ├── stage-36-nuclei-custom-template.ru.md Отчёт по кастомным шаблонам Nuclei (Этап 36)
  │   ├── stage-37-trivy.ru.md        Отчёт по Trivy SCA (Этап 37)
  │   ├── stage-38-trivy-triage.ru.md Отчёт по разбору отчёта Trivy (Этап 38)
- │   └── stage-39-cors.ru.md         Отчёт по CORS (Этап 39)
+ │   ├── stage-39-cors.ru.md         Отчёт по CORS (Этап 39)
+ │   └── stage-40-jwt-forgery.ru.md  Отчёт по JWT подделке (Этап 40)
  └── venv/                           (не отслеживается)
 ```
 
@@ -402,6 +422,17 @@ appsec-messenger-flask/
    docker compose down -v
    ```
 
+### Альтернатива: Запуск JWT-лабы (Этап 40)
+
+JWT-лаба — отдельное Flask-приложение в `labs/jwt-lab/`:
+
+```bash
+cd labs/jwt-lab
+python app.py
+```
+
+Откройте `http://127.0.0.1:5001/` в браузере.
+
 ## Заметки по безопасности (Mitigation Notes)
 
 Все уязвимости, внедренные в ходе роадмапа, были исправлены с использованием лучших практик:
@@ -443,6 +474,7 @@ appsec-messenger-flask/
 - **SCA Trivy (Этап 37):** Установлен Trivy v0.77.0. Просканирован `requirements.txt` (0 уязвимостей в прямых зависимостях) и Docker-образ. Результат: Alpine 3.24.2 — 86 находок (HIGH 38, MEDIUM 33, LOW 14, CRITICAL 0); Python-пакеты — 20 находок (CRITICAL 1, HIGH 7, MEDIUM 9, LOW 3); Секреты — 3 ложных срабатывания (примеры JWT в docstring'ах `sqlmap`). Приоритизированы CRITICAL/HIGH: `certifi` CVE-2026-144304 (достижимо через `requests`/`urllib3`), `krb5`, `openssl`, `busybox`, `urllib3`, `wheel`, `setuptools`.
 - **SCA Trivy Triage (Этап 38):** Проведён триаж отчёта Trivy. Находки классифицированы как Fix (CRITICAL/HIGH), Acknowledge (UNKNOWN severity) и False Positive (JWT в docstring'ах). Составлен план исправления: обновить `certifi`, `urllib3`, `wheel`, `setuptools`; пересобрать базовый образ; добавить `.trivyignore`; интегрировать `trivy image --severity HIGH,CRITICAL --exit-code 1` в CI/CD.
 - **Неправильная политика CORS (Этап 39):** Продемонстрирована неправильная политика CORS (отражение `Origin` + credentials) и исправление через allowlist. Подтверждено, что браузерный слой `SameSite`/port-binding ограничил эксплуатацию в лабе, но мисконфиг остаётся спящей уязвимостью.
+- **JWT подделка (Этап 40):** Создан отдельный стенд (`labs/jwt-lab/`) на Flask + PyJWT (HS256). Секрет подписи утёк в `leaked_secret.txt`. Стенд демонстрирует подделку токена для несуществующего пользователя `guest / admin` — сервер доверяет claims из JWT без проверки БД. Меры: секрет в env/secrets manager, стойкий ключ + ротация, серверная проверка claims, allowlist алгоритмов, HttpOnly cookies.
 
 Вредоносный XSS-пейлоад остается в базе данных, чтобы продемонстрировать, что безопасный рендеринг предотвращает выполнение, даже если вредоносные данные сохранены.
 
@@ -454,6 +486,7 @@ appsec-messenger-flask/
 - Trivy `requirements.txt` покрывает только прямые зависимости; сканирование образа покрывает транзитивные зависимости и пакеты базового образа. Исправление CVE базового образа требует пересборки с более новым дайджестом (Этап 37).
 - Триаж Trivy (Этап 38) классифицировал ложные срабатывания (JWT в docstring'ах) и принятый риск (UNKNOWN severity) отдельно от исправимых находок.
 - Неправильная политика CORS (Этап 39) исправлена через allowlist; эксплуатация была ограничена браузерным слоем `SameSite`/port-binding.
+- JWT-стенд (Этап 40) — отдельная лаборатория в `labs/jwt-lab/`; основной мессенджер продолжает использовать session-based аутентификацию.
 
 ## Автор
 

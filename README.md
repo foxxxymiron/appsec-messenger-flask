@@ -4,7 +4,7 @@
 
 Server-side messenger built with Python and Flask. Part of a self-paced AppSec learning roadmap.
 
-This is the main project of the roadmap, where vulnerabilities are intentionally introduced, exploited, and then mitigated. Stages 1-39 are completed.
+This is the main project of the roadmap, where vulnerabilities are intentionally introduced, exploited, and then mitigated. Stages 1-40 are completed.
 
 ## 🎯 Roadmap Progress
 
@@ -47,6 +47,7 @@ This is the main project of the roadmap, where vulnerabilities are intentionally
 - [x] Stage 37: SCA — Introduction to Trivy
 - [x] Stage 38: SCA — Trivy Report Triage
 - [x] Stage 39: CORS — Misconfigured CORS Policy & Mitigation
+- [x] Stage 40: JWT — Structure and Forgery via Leaked Secret
 
 ## 📝 Security Writeups
 
@@ -83,6 +84,7 @@ This is the main project of the roadmap, where vulnerabilities are intentionally
 - [Stage 37: Trivy SCA](writeups/stage-37-trivy.md)
 - [Stage 38: Trivy Report Triage](writeups/stage-38-trivy-triage.md)
 - [Stage 39: CORS](writeups/stage-39-cors.md)
+- [Stage 40: JWT Forgery](writeups/stage-40-jwt-forgery.md)
 
 👉 [View all PortSwigger labs and external writeups in the appsec-writeups repository](https://github.com/foxxxymiron/appsec-writeups-part1)
 
@@ -97,6 +99,7 @@ Login & Chat Interface
 - Jinja2 (templates)
 - SQLite (database)
 - PostgreSQL (database container, Stage 25)
+- PyJWT (JWT lab, Stage 40)
 - HTML5, CSS3, Vanilla JavaScript
 - Docker (containerization)
 - Docker Compose (multi-container orchestration)
@@ -175,6 +178,7 @@ Login & Chat Interface
 - SCA Trivy (Stage 37): Installed Trivy v0.77.0. Scanned `requirements.txt` (0 vulnerabilities in direct dependencies) and the Docker image. Result: Alpine 3.24.2 — 86 findings (HIGH 38, MEDIUM 33, LOW 14, CRITICAL 0); Python packages — 20 findings (CRITICAL 1, HIGH 7, MEDIUM 9, LOW 3); Secrets — 3 false positives (JWT examples in `sqlmap` docstrings). Prioritized CRITICAL/HIGH: `certifi` CVE-2026-144304 (reachable via `requests`/`urllib3`), `krb5`, `openssl`, `busybox`, `urllib3`, `wheel`, `setuptools`.
 - SCA Trivy Triage (Stage 38): Triaged the Trivy report. Classified findings as Fix (CRITICAL/HIGH), Acknowledge (UNKNOWN severity), and False Positive (JWT docstrings). Produced a remediation plan: update `certifi`, `urllib3`, `wheel`, `setuptools`; rebuild the base image; add `.trivyignore`; integrate `trivy image --severity HIGH,CRITICAL --exit-code 1` into CI/CD.
 - CORS Misconfiguration (Stage 39): Demonstrated a misconfigured CORS policy (origin reflection + credentials) and fixed it with an allowlist. Confirmed that the browser's `SameSite`/port-binding layer limited exploitation in the lab, but the misconfiguration remains a latent vulnerability.
+- JWT Forgery (Stage 40): Built a standalone lab (`labs/jwt-lab/`) with Flask + PyJWT (HS256). The signing secret is leaked in `leaked_secret.txt`. The lab demonstrates forging a token for a non-existent `guest / admin` user — the server trusts JWT claims without checking the database. Mitigation: secret in env/secrets manager, strong key + rotation, server-side claim validation, algorithm allowlist, HttpOnly cookies.
 
 The malicious XSS payload remains in the database to demonstrate that safe rendering prevents execution even if malicious data is stored.
 
@@ -192,6 +196,7 @@ The malicious XSS payload remains in the database to demonstrate that safe rende
 - Trivy scans `requirements.txt` (direct dependencies only) and the Docker image; transitive dependencies are covered only via the image scan. Base image CVE fixes require rebuilding with a newer digest (Stage 37).
 - Stage 32 recommendations are deferred to the hardening stages (43–44); no code changes were made for header hardening.
 - CORS misconfiguration (Stage 39) is fixed with an allowlist, but exploitation was limited by the browser's `SameSite`/port-binding layer in the lab.
+- The JWT lab (Stage 40) is a **standalone lab** in `labs/jwt-lab/`, not part of the main messenger. The main app continues to use session-based auth.
 - **Repository structure recommendation:** This project keeps both vulnerable and mitigated code in a single repository. A better practice for a learning roadmap is to maintain **two separate repositories** — one with intentionally vulnerable code (for exploitation labs) and one with secured code (for mitigation labs). This avoids confusion and keeps the vulnerable surface clearly separated from the hardened one.
 
 ## Project Structure
@@ -204,42 +209,55 @@ appsec-messenger-flask/
  ├── inject_clickjacking.py          Script to inject malicious link into DB (Stage 15)
  ├── exploit_rc.py                   Script to exploit Race Condition (Stage 17)
  ├── bruteforce_test.py              Script to brute-force login (Stage 20)
+ ├── crud_test.py                    CRUD test script
  ├── requirements.txt                Python dependencies
  ├── app.db                          SQLite database (not tracked)
  ├── Dockerfile                      Docker build instructions
  ├── .dockerignore                   Docker context exclusions
  ├── docker-compose.yml              Multi-container orchestration (Stage 25, 31)
+ ├── .gitignore                      Git ignore rules
+ ├── .editorconfig                   Editor configuration
+ ├── LICENSE                         License file
+ ├── README.md                       This file
+ ├── README.ru.md                    Russian README
  ├── README.docker.md                Docker run instructions
+ ├── README.docker.ru.md             Docker run instructions (RU)
  ├── secrets/
  │   └── db_password.txt             PostgreSQL password (not tracked, Stage 25)
- ├── cors-lab/
- │   └── evil.html                   CORS lab test page (Stage 39)
- ├── zap-reports/
- │   ├── zap-report.html             ZAP HTML report (Stage 31)
- │   ├── zap.yaml                    ZAP automation plan (Stage 31)
- │   └── stage-33-zap-oast-report.html ZAP HTML report (Stage 33)
+ ├── labs/
+ │   ├── cors-lab/
+ │   │   └── evil.html               CORS lab test page (Stage 39)
+ │   ├── jwt-lab/
+ │   │   ├── app.py                  JWT lab Flask app (Stage 40)
+ │   │   ├── attack.py               JWT forgery script (Stage 40)
+ │   │   ├── leaked_secret.txt       Leaked HS256 secret (Stage 40)
+ │   │   └── templates/
+ │   │       ├── register.html       Registration page
+ │   │       └── chat.html           Chat page
+ │   ├── nuclei-templates-custom/
+ │   │   └── missing-rate-limit.yaml Custom Nuclei template (Stage 36)
+ │   └── semgrep-labs/
+ │       ├── vulnerable.py           Sample vulnerable code for Semgrep (Stage 26, not tracked)
+ │       ├── sneaky.py               Sample code for false-negative test (Stage 26, not tracked)
+ │       ├── result.json             Semgrep output file (Stage 26, not tracked)
+ │       ├── custom-rules/
+ │       │   ├── rules.yml           Custom Semgrep rules (Stage 28)
+ │       │   └── test_custom.py      Test file for custom rules (Stage 28)
+ │       └── reports/
+ │           ├── stage-27-semgrep-app-before-annotations.txt
+ │           ├── stage-27-semgrep-app-after-annotations.txt
+ │           ├── stage-28-semgrep-custom-test.txt
+ │           └── stage-28-semgrep-custom-app.txt
  ├── nuclei-reports/
  │   ├── nuclei-report.txt           Nuclei report (Stage 34, ignored in .gitignore)
  │   ├── nuclei-auth-report.txt      Nuclei authenticated report (Stage 35, ignored in .gitignore)
  │   ├── stage-36-nuclei-template-scan-report.txt Nuclei custom template report (Stage 36, ignored in .gitignore)
  │   └── stage-36-nuclei-template-scan-report-with-limit.txt Nuclei custom template report with limit (Stage 36, ignored in .gitignore)
- ├── nuclei-templates-custom/
- │   └── missing-rate-limit.yaml     Custom Nuclei template (Stage 36)
  ├── trivy-reports/
  │   ├── trivy-fs-report.txt         Trivy fs report (Stage 37)
  │   └── trivy-image-report.txt      Trivy image report (Stage 37)
- ├── semgrep-labs/
- │   ├── vulnerable.py               Sample vulnerable code for Semgrep (Stage 26, not tracked)
- │   ├── sneaky.py                   Sample code for false-negative test (Stage 26, not tracked)
- │   ├── result.json                 Semgrep output file (Stage 26, not tracked)
- │   ├── custom-rules/
- │   │   ├── rules.yml               Custom Semgrep rules (Stage 28)
- │   │   └── test_custom.py          Test file for custom rules (Stage 28)
- │   └── reports/
- │       ├── stage-27-semgrep-app-before-annotations.txt
- │       ├── stage-27-semgrep-app-after-annotations.txt
- │       ├── stage-28-semgrep-custom-test.txt
- │       └── stage-28-semgrep-custom-app.txt
+ ├── static_old/
+ │   └── secret.txt                  Old static files (Stage 19 test)
  ├── attack/
  │   ├── clickjacking_realisation.html   Clickjacking exploit PoC (Stage 15)
  │   └── xxe_realisation.xml             XXE exploit payload (Stage 16)
@@ -282,7 +300,8 @@ appsec-messenger-flask/
  │       ├── owasp-zap/              Stage 30–33 PoC screenshots
  │       ├── nuclei/                 Stage 34–36 PoC screenshots
  │       ├── trivy/                  Stage 37–38 PoC screenshots
- │       └── cors/                   Stage 39 PoC screenshots
+ │       ├── cors/                   Stage 39 PoC screenshots
+ │       └── jwt/                    Stage 40 PoC screenshots
  ├── writeups/
  │   ├── stage-6-sqli.md             SQL Injection report (Stage 6)
  │   ├── stage-8-xss.md              Stored XSS report (Stage 8)
@@ -316,7 +335,8 @@ appsec-messenger-flask/
  │   ├── stage-36-nuclei-custom-template.md Custom Nuclei Templates report (Stage 36)
  │   ├── stage-37-trivy.md           Trivy SCA report (Stage 37)
  │   ├── stage-38-trivy-triage.md    Trivy Report Triage report (Stage 38)
- │   └── stage-39-cors.md            CORS report (Stage 39)
+ │   ├── stage-39-cors.md            CORS report (Stage 39)
+ │   └── stage-40-jwt-forgery.md     JWT Forgery report (Stage 40)
  └── venv/                           (not tracked)
 ```
 
@@ -402,6 +422,17 @@ To run the application alongside a PostgreSQL container with network segmentatio
    docker compose down -v
    ```
 
+### Alternative: Run the JWT Lab (Stage 40)
+
+The JWT lab is a standalone Flask app in `labs/jwt-lab/`:
+
+```bash
+cd labs/jwt-lab
+python app.py
+```
+
+Open `http://127.0.0.1:5001/` in your browser.
+
 ## Mitigation Notes
 
 All vulnerabilities introduced during the roadmap have been patched using best practices:
@@ -434,7 +465,7 @@ All vulnerabilities introduced during the roadmap have been patched using best p
 - **SAST Custom Rules (Stage 28):** Wrote two custom Semgrep rules on YAML. The SQL rule detects unsafe f-string usage in `execute()` calls while ignoring parameterized queries. The HTML rule detects manual HTML construction via `return f"..."`. Both rules were tested against sample code and applied to the real application code, demonstrating their precision and usefulness for CI/CD integration.
 - **DAST with Burp Suite (Stage 29):** Intercepted and modified a `POST /api/messages` request using Burp Repeater, demonstrating that client-side data can be tampered before reaching the server. Confirmed the principle that all validation and authorization must be enforced on the server side.
 - **DAST with OWASP ZAP (Stage 30):** Ran an automated scan. Found incomplete CSP directives, missing `X-Content-Type-Options`, and server version disclosure. A CSRF alert on the registration form was marked as a false positive. The scan covered only public routes because authentication was not configured.
-- **DAST with OWASP ZAP in Docker (Stage 31):** Deployed ZAP as a Docker service. Ran `zap-baseline.py` against `http://app:5000` (service name). Result: 6 WARN-NEW, 55 PASS, 0 FAIL. The report was saved to a mounted volume (`zap-reports/`). The `--autooff` and `-P 8080` flags were used to work around ZAP Docker quirks.
+- **DAST with OWASP ZAP in Docker (Stage 31):** Deployed ZAP as a Docker service. Ran `zap-baseline.py` against `http://app:5000` (service name). Result: 6 WARN-NEW, 55 PASS, 0 FAIL. The report was saved to a mounted volume.
 - **DAST Report Analysis (Stage 32):** Analyzed `zap-report.html` and triaged 6 WARN-NEW alerts. Real issues: missing `X-Content-Type-Options`, incomplete CSP, server version leak, 500 error disclosure on `/login`. False positive: CSRF tokens on registration/login forms (state-changing routes already protected). Recommendations deferred to hardening stages (43–44).
 - **DAST OAST Integration (Stage 33):** Configured Interactsh in ZAP, verified OAST listener via browser callback and egress check. Ran authenticated Active Scan with an active HTTP session. No application OOB callbacks were recorded; blind SSRF/XXE/command injection/SQLi were not confirmed on the covered surface.
 - **DAST Nuclei (Stage 34):** Installed Nuclei v3.11.1, updated templates to v10.5.4 (7147 loaded), ran a scan against `http://127.0.0.1:5000` with `-severity critical,high,medium -etags fuzz,dos`. Result: 0 matches found (10,603 HTTP connections). Expected: no known signature-based vulnerabilities on the covered surface; logic flaws are outside Nuclei's scope.
@@ -443,6 +474,7 @@ All vulnerabilities introduced during the roadmap have been patched using best p
 - **SCA with Trivy (Stage 37):** Installed Trivy v0.77.0. Scanned `requirements.txt` (0 vulnerabilities in direct dependencies) and the Docker image. Result: Alpine 3.24.2 — 86 findings (HIGH 38, MEDIUM 33, LOW 14, CRITICAL 0); Python packages — 20 findings (CRITICAL 1, HIGH 7, MEDIUM 9, LOW 3); Secrets — 3 false positives (JWT examples in `sqlmap` docstrings). Prioritized CRITICAL/HIGH: `certifi` CVE-2026-144304 (reachable via `requests`/`urllib3`), `krb5`, `openssl`, `busybox`, `urllib3`, `wheel`, `setuptools`.
 - **SCA Trivy Triage (Stage 38):** Triaged the Trivy report. Classified findings as Fix (CRITICAL/HIGH), Acknowledge (UNKNOWN severity), and False Positive (JWT docstrings). Produced a remediation plan: update `certifi`, `urllib3`, `wheel`, `setuptools`; rebuild the base image; add `.trivyignore`; integrate `trivy image --severity HIGH,CRITICAL --exit-code 1` into CI/CD.
 - **CORS Misconfiguration (Stage 39):** Demonstrated a misconfigured CORS policy (origin reflection + credentials) and fixed it with an allowlist. Confirmed that the browser's `SameSite`/port-binding layer limited exploitation in the lab, but the misconfiguration remains a latent vulnerability.
+- **JWT Forgery (Stage 40):** Built a standalone lab (`labs/jwt-lab/`) with Flask + PyJWT (HS256). The signing secret is leaked in `leaked_secret.txt`. The lab demonstrates forging a token for a non-existent `guest / admin` user — the server trusts JWT claims without checking the database. Mitigation: secret in env/secrets manager, strong key + rotation, server-side claim validation, algorithm allowlist, HttpOnly cookies.
 
 The malicious XSS payload remains in the database to demonstrate that safe rendering prevents execution even if malicious data is stored.
 
@@ -454,6 +486,7 @@ The malicious XSS payload remains in the database to demonstrate that safe rende
 - Trivy `requirements.txt` scan covers only direct dependencies; image scan covers transitive dependencies and base image packages. Base image CVE fixes require rebuilding with a newer digest (Stage 37).
 - Trivy triage (Stage 38) classified false positives (JWT docstrings) and accepted risk (UNKNOWN severity) separately from fixable findings.
 - CORS misconfiguration (Stage 39) was fixed with an allowlist; exploitation was limited by the browser's `SameSite`/port-binding layer.
+- JWT lab (Stage 40) is standalone in `labs/jwt-lab/`; the main messenger keeps session-based auth.
 
 ## Author
 
