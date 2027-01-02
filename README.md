@@ -4,7 +4,7 @@
 
 Server-side messenger built with Python and Flask. Part of a self-paced AppSec learning roadmap.
 
-This is the main project of the roadmap, where vulnerabilities are intentionally introduced, exploited, and then mitigated. Stages 1-40 are completed.
+This is the main project of the roadmap, where vulnerabilities are intentionally introduced, exploited, and then mitigated. Stages 1-41 are completed.
 
 ## 🎯 Roadmap Progress
 
@@ -48,6 +48,7 @@ This is the main project of the roadmap, where vulnerabilities are intentionally
 - [x] Stage 38: SCA — Trivy Report Triage
 - [x] Stage 39: CORS — Misconfigured CORS Policy & Mitigation
 - [x] Stage 40: JWT — Structure and Forgery via Leaked Secret
+- [x] Stage 41: Authentication — Session vs JWT vs OAuth 2.0
 
 ## 📝 Security Writeups
 
@@ -85,6 +86,7 @@ This is the main project of the roadmap, where vulnerabilities are intentionally
 - [Stage 38: Trivy Report Triage](writeups/stage-38-trivy-triage.md)
 - [Stage 39: CORS](writeups/stage-39-cors.md)
 - [Stage 40: JWT Forgery](writeups/stage-40-jwt-forgery.md)
+- [Stage 41: Session vs JWT vs OAuth 2.0](writeups/stage-41-session-vs-jwt-vs-oauth.md)
 
 👉 [View all PortSwigger labs and external writeups in the appsec-writeups repository](https://github.com/foxxxymiron/appsec-writeups-part1)
 
@@ -110,6 +112,7 @@ Login & Chat Interface
 - Nuclei (DAST tool, Stage 34–36)
 - Trivy (SCA tool, Stage 37–38)
 - CORS (Stage 39)
+- Session/JWT/OAuth 2.0 (authentication comparison, Stage 41)
 
 ## Features
 
@@ -179,6 +182,7 @@ Login & Chat Interface
 - SCA Trivy Triage (Stage 38): Triaged the Trivy report. Classified findings as Fix (CRITICAL/HIGH), Acknowledge (UNKNOWN severity), and False Positive (JWT docstrings). Produced a remediation plan: update `certifi`, `urllib3`, `wheel`, `setuptools`; rebuild the base image; add `.trivyignore`; integrate `trivy image --severity HIGH,CRITICAL --exit-code 1` into CI/CD.
 - CORS Misconfiguration (Stage 39): Demonstrated a misconfigured CORS policy (origin reflection + credentials) and fixed it with an allowlist. Confirmed that the browser's `SameSite`/port-binding layer limited exploitation in the lab, but the misconfiguration remains a latent vulnerability.
 - JWT Forgery (Stage 40): Built a standalone lab (`labs/jwt-lab/`) with Flask + PyJWT (HS256). The signing secret is leaked in `leaked_secret.txt`. The lab demonstrates forging a token for a non-existent `guest / admin` user — the server trusts JWT claims without checking the database. Mitigation: secret in env/secrets manager, strong key + rotation, server-side claim validation, algorithm allowlist, HttpOnly cookies.
+- Authentication Comparison (Stage 41): Compared session-based, JWT, and OAuth 2.0 schemes. Verified that the session-based scheme is resistant to authentication bypass and privilege escalation: `/chat` without a session redirects to `/login` (302); CSRF (Stage 10), IDOR (Stage 18), and rate limiting (Stage 20) are already in place. Session-based remains the correct choice for the monolithic app; JWT is confined to `labs/jwt-lab/`; OAuth 2.0 is not required.
 
 The malicious XSS payload remains in the database to demonstrate that safe rendering prevents execution even if malicious data is stored.
 
@@ -301,7 +305,8 @@ appsec-messenger-flask/
  │       ├── nuclei/                 Stage 34–36 PoC screenshots
  │       ├── trivy/                  Stage 37–38 PoC screenshots
  │       ├── cors/                   Stage 39 PoC screenshots
- │       └── jwt/                    Stage 40 PoC screenshots
+ │       ├── jwt/                    Stage 40 PoC screenshots
+ │       └── authorization/          Stage 41 PoC screenshots
  ├── writeups/
  │   ├── stage-6-sqli.md             SQL Injection report (Stage 6)
  │   ├── stage-8-xss.md              Stored XSS report (Stage 8)
@@ -336,7 +341,8 @@ appsec-messenger-flask/
  │   ├── stage-37-trivy.md           Trivy SCA report (Stage 37)
  │   ├── stage-38-trivy-triage.md    Trivy Report Triage report (Stage 38)
  │   ├── stage-39-cors.md            CORS report (Stage 39)
- │   └── stage-40-jwt-forgery.md     JWT Forgery report (Stage 40)
+ │   ├── stage-40-jwt-forgery.md     JWT Forgery report (Stage 40)
+ │   └── stage-41-session-vs-jwt-vs-oauth.md Session vs JWT vs OAuth 2.0 report (Stage 41)
  └── venv/                           (not tracked)
 ```
 
@@ -475,6 +481,7 @@ All vulnerabilities introduced during the roadmap have been patched using best p
 - **SCA Trivy Triage (Stage 38):** Triaged the Trivy report. Classified findings as Fix (CRITICAL/HIGH), Acknowledge (UNKNOWN severity), and False Positive (JWT docstrings). Produced a remediation plan: update `certifi`, `urllib3`, `wheel`, `setuptools`; rebuild the base image; add `.trivyignore`; integrate `trivy image --severity HIGH,CRITICAL --exit-code 1` into CI/CD.
 - **CORS Misconfiguration (Stage 39):** Demonstrated a misconfigured CORS policy (origin reflection + credentials) and fixed it with an allowlist. Confirmed that the browser's `SameSite`/port-binding layer limited exploitation in the lab, but the misconfiguration remains a latent vulnerability.
 - **JWT Forgery (Stage 40):** Built a standalone lab (`labs/jwt-lab/`) with Flask + PyJWT (HS256). The signing secret is leaked in `leaked_secret.txt`. The lab demonstrates forging a token for a non-existent `guest / admin` user — the server trusts JWT claims without checking the database. Mitigation: secret in env/secrets manager, strong key + rotation, server-side claim validation, algorithm allowlist, HttpOnly cookies.
+- **Authentication Comparison (Stage 41):** Compared session-based, JWT, and OAuth 2.0 schemes. Verified that the session-based scheme is resistant to authentication bypass and privilege escalation: `/chat` without a session redirects to `/login` (302); CSRF (Stage 10), IDOR (Stage 18), and rate limiting (Stage 20) are already in place. Session-based remains the correct choice for the monolithic app; JWT is confined to `labs/jwt-lab/`; OAuth 2.0 is not required.
 
 The malicious XSS payload remains in the database to demonstrate that safe rendering prevents execution even if malicious data is stored.
 
@@ -487,6 +494,7 @@ The malicious XSS payload remains in the database to demonstrate that safe rende
 - Trivy triage (Stage 38) classified false positives (JWT docstrings) and accepted risk (UNKNOWN severity) separately from fixable findings.
 - CORS misconfiguration (Stage 39) was fixed with an allowlist; exploitation was limited by the browser's `SameSite`/port-binding layer.
 - JWT lab (Stage 40) is standalone in `labs/jwt-lab/`; the main messenger keeps session-based auth.
+- Stage 41 verified the session-based scheme: `/chat` without a session redirects to `/login` (302); no code changes were made.
 
 ## Author
 
